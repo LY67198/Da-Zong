@@ -1,6 +1,7 @@
 """报告 API 路由 — 异步报告生成、状态查询和文件下载。"""
 
 import asyncio
+from typing import Optional
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
