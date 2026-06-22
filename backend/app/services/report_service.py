@@ -4,7 +4,6 @@ POST 创建报告任务后立即返回（status=处理中），
 后台 asyncio.task 异步生成报告文件，完成后更新任务状态。
 """
 
-import asyncio
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -134,6 +133,9 @@ class ReportService:
             file_path: 输出文件路径
         """
         contract = store.get("contracts", contract_id)
+        if not contract:
+            file_path.write_text("# 合同审查报告\n\n合同不存在。", encoding="utf-8")
+            return
         clauses = store.find("clauses", "contract_id", contract_id)
         results = store.find("review_results", "contract_id", contract_id)
         checklists = store.find("checklists", "contract_id", contract_id)
@@ -232,6 +234,8 @@ class ReportService:
         from docx.enum.table import WD_TABLE_ALIGNMENT
 
         contract = store.get("contracts", contract_id)
+        if not contract:
+            return
         results = store.find("review_results", "contract_id", contract_id)
         clauses = store.find("clauses", "contract_id", contract_id)
         checklists = store.find("checklists", "contract_id", contract_id)
