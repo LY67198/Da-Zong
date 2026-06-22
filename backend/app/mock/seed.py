@@ -1,22 +1,13 @@
-"""MVP 演示用种子数据填充模块。
-
-在应用启动时由 lifespan 调用，仅在 mock 数据文件为空时插入初始数据。
-"""
+"""MVP 演示用种子数据填充模块。"""
 
 from app.mock.data import store
 
 
-def seed_demo_data() -> None:
-    """向空的 mock 表中插入演示数据（已有数据时跳过）。
-
-    插入的数据包括：
-    - 4 个演示用户（法务、采购、财务、管理员）
-    - 1 份示例合同（山西焦煤集团煤炭采购合同）
-    - 3 份知识库文档（采购审查指引、民法典合同编、煤炭纠纷案例汇编）
-    """
+async def seed_demo_data() -> None:
+    """向空的 mock 表中插入演示数据（已有数据时跳过）。"""
 
     # ── 演示用户 ──
-    store.seed_if_empty("users", [
+    await store.seed_if_empty("users", [
         {"id": "USER-001", "name": "李法务", "role": "legal"},
         {"id": "USER-002", "name": "张采购", "role": "procurement"},
         {"id": "USER-003", "name": "王财务", "role": "finance"},
@@ -24,7 +15,7 @@ def seed_demo_data() -> None:
     ])
 
     # ── 示例合同（待解析状态） ──
-    store.seed_if_empty("contracts", [
+    await store.seed_if_empty("contracts", [
         {
             "id": "CT-0001",
             "title": "山西焦煤集团煤炭采购合同",
@@ -37,7 +28,7 @@ def seed_demo_data() -> None:
     ])
 
     # ── 知识库文档（待索引状态） ──
-    store.seed_if_empty("knowledge_documents", [
+    await store.seed_if_empty("knowledge_documents", [
         {
             "id": "KD-0001",
             "title": "大宗商品采购合同审查指引",
