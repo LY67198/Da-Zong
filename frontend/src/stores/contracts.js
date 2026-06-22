@@ -50,9 +50,14 @@ export const useContractsStore = defineStore('contracts', () => {
     return c
   }
 
+  async function deleteContract(id) {
+    await api.deleteContract(id)
+    list.value = list.value.filter(c => c.id !== id)
+  }
+
   async function fetchClauses(id) {
     clauses.value = await api.getClauses(id)
   }
 
-  return { list, current, clauses, loading, error, fetchList, fetchOne, create, setText, uploadFile, fetchClauses }
+  return { list, current, clauses, loading, error, fetchList, fetchOne, create, setText, uploadFile, fetchClauses, deleteContract }
 })
