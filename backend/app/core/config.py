@@ -15,10 +15,14 @@ class Settings(BaseSettings):
     app_host: str = "127.0.0.1"
     app_port: int = 8000
 
-    # ── 千问 (Qwen) 模型配置 ──
+    # ── 千问 (Qwen) 嵌入模型配置（DashScope）──
     qwen_api_key: str = ""
     qwen_embedding_model: str = ""
-    qwen_chat_model: str = ""
+
+    # ── Chat 模型配置（DeepSeek / OpenAI 兼容接口）──
+    api_key: str = ""
+    base_url: str = ""
+    model: str = ""
 
     # ── 向量数据库 & Mock 数据路径 ──
     chroma_persist_dir: str = "storage/chroma"

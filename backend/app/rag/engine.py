@@ -74,22 +74,24 @@ class RAGEngine:
             filter_dict = {"clause_type": clause_type}
 
         try:
-            docs = self._vector_store.similarity_search(
+            docs_with_scores = self._vector_store.similarity_search_with_score(
                 query, k=top_k, filter=filter_dict
             )
         except Exception:
             # 元数据过滤可能因 Chroma 版本不支持而失败，回退到无过滤检索
-            docs = self._vector_store.similarity_search(query, k=top_k)
+            docs_with_scores = self._vector_store.similarity_search_with_score(
+                query, k=top_k
+            )
 
         results: list[dict] = []
-        for doc in docs:
+        for doc, score in docs_with_scores:
             results.append({
                 "chunk_id": doc.metadata.get("chunk_id", ""),
                 "document_id": doc.metadata.get("document_id", ""),
                 "source_type": doc.metadata.get("source_type", ""),
                 "source_title": doc.metadata.get("source_title", ""),
                 "chunk_text": doc.page_content,
-                "similarity": round(doc.metadata.get("score", 0.0), 4),
+                "similarity": round(score, 4),
             })
         return results
 
