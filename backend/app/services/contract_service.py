@@ -74,21 +74,19 @@ def delete_contract(contract_id: str) -> bool:
     if not contract:
         return False
 
-    # 级联删除各表的关联记录
+    # 先收集报告文件路径（在删除记录前，否则 find 查不到）
+    report_tasks = store.find("report_tasks", "contract_id", contract_id)
+    report_file_paths = [rt["file_path"] for rt in report_tasks if rt.get("file_path")]
+
+    # 级联删除各表的关联记录（含 report_tasks 记录本身）
     for table in ["clauses", "review_tasks", "review_results", "checklists", "report_tasks"]:
         related = store.find(table, "contract_id", contract_id)
         for item in related:
             store.delete(table, item["id"])
 
     # 删除对应的报告文件
-    report_tasks = store.find("report_tasks", "contract_id", contract_id)
-    reports_dir = Path(__file__).parent.parent.parent / "reports"
-    for rt in report_tasks:
-        fp = rt.get("file_path")
-        if fp:
-            fpath = Path(fp)
-            if fpath.exists():
-                fpath.unlink(missing_ok=True)
+    for fp in report_file_paths:
+        Path(fp).unlink(missing_ok=True)
 
     # 删除合同本身
     return store.delete("contracts", contract_id)
