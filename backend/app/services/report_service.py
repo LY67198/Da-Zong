@@ -72,6 +72,70 @@ class ReportService:
         items = store.find(self.TABLE, "contract_id", contract_id)
         return [ReportTaskResponse(**item) for item in items]
 
+    def get_all_reports(
+        self,
+        limit: int = 20,
+        offset: int = 0,
+        status_filter: Optional[str] = None,
+        contract_id_filter: Optional[str] = None,
+    ) -> dict:
+        """获取全局报告聚合数据，包含统计和列表。
+
+        遍历所有合同和报告任务，返回统计摘要和报告列表。
+        列表项补齐 contract_title 方便前端展示。
+
+        Args:
+            limit: 返回条数上限
+            offset: 跳过条数
+            status_filter: 按状态筛选（可选）
+            contract_id_filter: 按合同 ID 筛选（可选）
+
+        Returns:
+            {"stats": {...}, "items": [...]}
+        """
+        all_tasks = store.all(self.TABLE)
+        contracts = store.all("contracts")
+        contract_map = {c["id"]: c for c in contracts}
+
+        # 按合同筛选
+        if contract_id_filter:
+            all_tasks = [t for t in all_tasks if t.get("contract_id") == contract_id_filter]
+        # 按状态筛选
+        if status_filter:
+            all_tasks = [t for t in all_tasks if t.get("status") == status_filter]
+
+        # 统计
+        completed = sum(1 for t in all_tasks if t.get("status") == "已完成")
+        processing = sum(1 for t in all_tasks if t.get("status") == "处理中")
+        failed = sum(1 for t in all_tasks if t.get("status") == "失败")
+
+        stats = {
+            "total": len(all_tasks),
+            "completed": completed,
+            "processing": processing,
+            "failed": failed,
+        }
+
+        # 排序：最新在前
+        all_tasks.sort(key=lambda t: t.get("created_at", ""), reverse=True)
+
+        # 分页 + 补齐 contract_title
+        items = []
+        for t in all_tasks[offset:offset + limit]:
+            c = contract_map.get(t.get("contract_id", ""), {})
+            items.append({
+                "id": t["id"],
+                "contract_id": t.get("contract_id", ""),
+                "contract_title": c.get("title", ""),
+                "format": t.get("format", "md"),
+                "status": t.get("status", ""),
+                "generated_by": t.get("generated_by", ""),
+                "created_at": t.get("created_at", ""),
+                "updated_at": t.get("updated_at", ""),
+            })
+
+        return {"stats": stats, "items": items}
+
     # ── 异步生成入口 ──
 
     async def generate_report(self, task_id: str) -> None:
