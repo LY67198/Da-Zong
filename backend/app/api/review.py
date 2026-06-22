@@ -82,15 +82,24 @@ def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
 
 @router.patch("/api/review-results/{result_id}", response_model=ReviewResultResponse)
 def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResultResponse:
-    """更新审查结果的人工复核状态。
+    """更新审查结果的人工复核状态（含角色权限校验）。
 
-    供法务/采购/财务人员对审查结果进行确认、标为误报或要求修改。
+    操作人权限不足时返回 403，human_status 无效时返回 400。
 
     Args:
         result_id: 审查结果唯一标识
-        data: 包含 human_status 和可选 note 的请求体
+        data: 包含 human_status、reviewer_id 和可选 note 的请求体
     """
-    result = review_service.update_review_result(result_id, data.human_status, data.note)
+    if data.human_status not in ("已确认", "误报", "需修改", "已修改"):
+        raise HTTPException(status_code=400, detail="无效的 human_status，应为：已确认/误报/需修改/已修改")
+
+    try:
+        result = review_service.update_review_result(
+            result_id, data.human_status, data.reviewer_id, data.note,
+        )
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+
     if not result:
         raise HTTPException(status_code=404, detail="审查结果不存在")
     return result
@@ -108,13 +117,21 @@ def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
 
 @router.patch("/api/checklists/{item_id}", response_model=ChecklistItemResponse)
 def update_checklist_item(item_id: str, data: ChecklistItemUpdate) -> ChecklistItemResponse:
-    """更新审查清单项的复核状态。
+    """更新审查清单项的复核状态（含角色权限校验）。
+
+    操作人权限不足时返回 403。
 
     Args:
         item_id: 清单项唯一标识
-        data: 包含更新后 status 的请求体
+        data: 包含 status、reviewer_id 和可选 note 的请求体
     """
-    result = review_service.update_checklist_item(item_id, data.status.value)
+    try:
+        result = review_service.update_checklist_item(
+            item_id, data.status.value, data.reviewer_id, data.note,
+        )
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e))
+
     if not result:
         raise HTTPException(status_code=404, detail="清单项不存在")
     return result

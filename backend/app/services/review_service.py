@@ -17,6 +17,8 @@ from app.core.config import settings
 from app.mock.data import store
 from app.rag.engine import rag_engine
 from app.services.sse_service import sse_manager
+from app.services.audit_service import audit_service
+from app.schemas.audit import AuditEventType
 from app.schemas.review import (
     ReviewTaskResponse, ReviewTaskStatus, ReviewResultResponse,
     RiskLevel, EvidenceSource, RoleChecklistRef,
@@ -277,6 +279,45 @@ def _classify_default_risk(clause_type: str) -> dict:
     }
 
 
+def _check_role_permission(reviewer_id: str, entity: dict, entity_type: str) -> None:
+    """校验操作人是否有权限复核该实体，无权限时抛出 PermissionError。
+
+    法务 (USER-001): 只可复核关联 legal 清单的结果/清单项
+    采购 (USER-002): 只可复核关联 procurement 清单的结果/清单项
+    财务 (USER-003): 只可复核关联 finance 清单的结果/清单项
+    管理员 (USER-004): 可复核全部
+
+    Args:
+        reviewer_id: 操作人 ID
+        entity: 待复核的实体数据（review_result 或 checklist）
+        entity_type: 实体类型 "review_result" 或 "checklist"
+
+    Raises:
+        PermissionError: 操作人无权限
+    """
+    if reviewer_id == "USER-004":
+        return  # 管理员可复核全部
+
+    user = store.get("users", reviewer_id)
+    if not user:
+        raise PermissionError(f"操作人 {reviewer_id} 不存在")
+
+    user_role = user.get("role", "")
+    role_to_user_id = {"legal": "USER-001", "procurement": "USER-002", "finance": "USER-003"}
+
+    if reviewer_id != role_to_user_id.get(user_role):
+        raise PermissionError(f"操作人 {reviewer_id} 的角色 {user_role} 与预设 ID 不匹配")
+
+    if entity_type == "review_result":
+        role_checklist = entity.get("role_checklist", {})
+        if not role_checklist.get(user_role):
+            raise PermissionError(f"操作人 {reviewer_id}（{user_role}）无权限复核该审查结果")
+    elif entity_type == "checklist":
+        entity_role = entity.get("role", "")
+        if entity_role != user_role:
+            raise PermissionError(f"操作人 {reviewer_id}（{user_role}）无权限复核该清单项（{entity_role}）")
+
+
 def _build_evidence(clause_text: str, clause_type: str) -> list[EvidenceSource]:
     """从 RAG 检索结果构建 EvidenceSource 列表。
 
@@ -376,6 +417,17 @@ def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
     })
     # 更新合同状态为"审查中"
     store.update("contracts", contract_id, {"status": "审查中"})
+
+    # ── 审计埋点 ──
+    audit_service.log_event(
+        event_type=AuditEventType.TASK_CREATED,
+        entity_type="review_task",
+        entity_id=task["id"],
+        actor_id="system",
+        contract_id=contract_id,
+        new_value={"total_clauses": len(clauses)},
+    )
+
     return ReviewTaskResponse(**task)
 
 
@@ -408,23 +460,55 @@ def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
 def update_review_result(
     result_id: str,
     human_status: str,
+    reviewer_id: str,
     note: Optional[str] = None,
 ) -> Optional[ReviewResultResponse]:
-    """更新审查结果的人工复核状态和备注。
+    """更新审查结果的人工复核状态（含角色权限校验和审计埋点）。
 
     Args:
         result_id: 审查结果唯一标识
         human_status: 人工复核标记（已确认/误报/需修改/已修改）
+        reviewer_id: 复核人 ID
         note: 可选复核备注
 
     Returns:
         更新后的审查结果，不存在时返回 None
+
+    Raises:
+        PermissionError: 操作人无权限
     """
+    if human_status not in ("已确认", "误报", "需修改", "已修改"):
+        return None
+
+    current = store.get("review_results", result_id)
+    if not current:
+        return None
+
+    # ── 角色权限校验 ──
+    _check_role_permission(reviewer_id, current, "review_result")
+
+    old_status = current.get("human_status")
+    old_note = current.get("note")
+
     updates: dict = {"human_status": human_status}
     if note:
         updates["note"] = note
     item = store.update("review_results", result_id, updates)
-    return ReviewResultResponse(**item) if item else None
+    if not item:
+        return None
+
+    # ── 审计埋点 ──
+    audit_service.log_event(
+        event_type=AuditEventType.REVIEW_RESULT_UPDATED,
+        entity_type="review_result",
+        entity_id=result_id,
+        actor_id=reviewer_id,
+        contract_id=current.get("contract_id"),
+        old_value={"human_status": old_status, "note": old_note},
+        new_value={"human_status": human_status, "note": note},
+    )
+
+    return ReviewResultResponse(**item)
 
 
 # =====================================================================
@@ -457,106 +541,132 @@ async def run_review_task(task_id: str) -> None:
         return
 
     contract_id: str = task["contract_id"]
-    clauses = sorted(
-        store.find("clauses", "contract_id", contract_id),
-        key=lambda x: x["clause_no"],
-    )
-
-    # 更新任务状态 → 审查中
-    store.update("review_tasks", task_id, {"status": ReviewTaskStatus.RUNNING})
-    await sse_manager.publish(task_id, "task_started", {
-        "task_id": task_id,
-        "contract_id": contract_id,
-        "total_clauses": len(clauses),
-    })
-
-    high, medium, low = 0, 0, 0
-
-    for clause in clauses:
-        # 通知前端：开始审查当前条款
-        await sse_manager.publish(task_id, "clause_started", {
-            "clause_id": clause["id"],
-            "clause_no": clause["clause_no"],
-            "clause_type": clause["clause_type"],
-        })
-
-        # ── RAG 检索 + LLM 风险审查（Week 2）──
-        risks = _llm_review(
-            clause["original_text"], clause["clause_type"],
-            evidence=_retrieve_evidence(clause["original_text"], clause["clause_type"]),
+    try:
+        clauses = sorted(
+            store.find("clauses", "contract_id", contract_id),
+            key=lambda x: x["clause_no"],
         )
-        if not risks:
-            risks = [_classify_default_risk(clause["clause_type"])]
 
-        # 取最优先生效的风险项（按 HIGH > MEDIUM > LOW > NONE 排序）
-        risk_order = {RiskLevel.HIGH: 0, RiskLevel.MEDIUM: 1, RiskLevel.LOW: 2, RiskLevel.NONE: 3}
-        risks.sort(key=lambda r: risk_order.get(r["risk_level"], 99))
-        primary = risks[0]
-
-        # ── 生成证据和清单 ──
-        evidence = _build_evidence(clause["original_text"], clause["clause_type"])
-        role_checklist = _build_role_checklist(clause["clause_type"], risks)
-
-        # ── 持久化审查结果 ──
-        result = store.insert("review_results", {
+        # 更新任务状态 → 审查中
+        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.RUNNING})
+        await sse_manager.publish(task_id, "task_started", {
             "task_id": task_id,
             "contract_id": contract_id,
-            "clause_id": clause["id"],
-            "clause_type": clause["clause_type"],
-            "risk_level": primary["risk_level"],
-            "risk_type": primary["risk_type"],
-            "issue_summary": primary["issue_summary"],
-            "compliance_basis": [e.model_dump() for e in evidence],
-            "suggestion": primary["suggestion"],
-            "suggested_text": primary["suggested_text"],
-            "role_checklist": role_checklist.model_dump(),
-            "need_human_review": primary["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM),
-            "human_status": None,
+            "total_clauses": len(clauses),
         })
 
-        # ── 更新风险计数 ──
-        if primary["risk_level"] == RiskLevel.HIGH:
-            high += 1
-        elif primary["risk_level"] == RiskLevel.MEDIUM:
-            medium += 1
-        elif primary["risk_level"] == RiskLevel.LOW:
-            low += 1
+        high, medium, low = 0, 0, 0
 
-        # 更新任务统计进度
-        completed = store.count("review_results")
-        store.update("review_tasks", task_id, {
-            "completed_clauses": completed,
+        for clause in clauses:
+            # 通知前端：开始审查当前条款
+            await sse_manager.publish(task_id, "clause_started", {
+                "clause_id": clause["id"],
+                "clause_no": clause["clause_no"],
+                "clause_type": clause["clause_type"],
+            })
+
+            # ── RAG 检索 + LLM 风险审查（Week 2）──
+            risks = _llm_review(
+                clause["original_text"], clause["clause_type"],
+                evidence=_retrieve_evidence(clause["original_text"], clause["clause_type"]),
+            )
+            if not risks:
+                risks = [_classify_default_risk(clause["clause_type"])]
+
+            # 取最优先生效的风险项（按 HIGH > MEDIUM > LOW > NONE 排序）
+            risk_order = {RiskLevel.HIGH: 0, RiskLevel.MEDIUM: 1, RiskLevel.LOW: 2, RiskLevel.NONE: 3}
+            risks.sort(key=lambda r: risk_order.get(r["risk_level"], 99))
+            primary = risks[0]
+
+            # ── 生成证据和清单 ──
+            evidence = _build_evidence(clause["original_text"], clause["clause_type"])
+            role_checklist = _build_role_checklist(clause["clause_type"], risks)
+
+            # ── 持久化审查结果 ──
+            result = store.insert("review_results", {
+                "task_id": task_id,
+                "contract_id": contract_id,
+                "clause_id": clause["id"],
+                "clause_type": clause["clause_type"],
+                "risk_level": primary["risk_level"],
+                "risk_type": primary["risk_type"],
+                "issue_summary": primary["issue_summary"],
+                "compliance_basis": [e.model_dump() for e in evidence],
+                "suggestion": primary["suggestion"],
+                "suggested_text": primary["suggested_text"],
+                "role_checklist": role_checklist.model_dump(),
+                "need_human_review": primary["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM),
+                "human_status": None,
+            })
+
+            # ── 更新风险计数 ──
+            if primary["risk_level"] == RiskLevel.HIGH:
+                high += 1
+            elif primary["risk_level"] == RiskLevel.MEDIUM:
+                medium += 1
+            elif primary["risk_level"] == RiskLevel.LOW:
+                low += 1
+
+            # 更新任务统计进度
+            completed = store.count("review_results")
+            store.update("review_tasks", task_id, {
+                "completed_clauses": completed,
+                "high_risk_count": high,
+                "medium_risk_count": medium,
+                "low_risk_count": low,
+            })
+
+            # 通知前端：当前条款审查完成
+            await sse_manager.publish(task_id, "clause_completed", {
+                "clause_id": clause["id"],
+                "clause_no": clause["clause_no"],
+                "review_result_id": result["id"],
+                "risk_level": primary["risk_level"],
+                "risk_type": primary["risk_type"],
+                "issue_summary": primary["issue_summary"],
+                "suggestion": primary["suggestion"],
+            })
+
+        # ── 生成多角色审查清单 ──
+        _generate_checklists(contract_id)
+
+        # ── 审计埋点：审查完成 ──
+        audit_service.log_event(
+            event_type=AuditEventType.TASK_COMPLETED,
+            entity_type="review_task",
+            entity_id=task_id,
+            actor_id="system",
+            contract_id=contract_id,
+            new_value={"high_risk_count": high, "medium_risk_count": medium, "low_risk_count": low},
+        )
+
+        # ── 更新最终状态 ──
+        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.COMPLETED})
+        store.update("contracts", contract_id, {"status": "审查完成"})
+
+        # 通知前端：审查任务完成
+        await sse_manager.publish(task_id, "task_completed", {
+            "task_id": task_id,
+            "contract_id": contract_id,
             "high_risk_count": high,
             "medium_risk_count": medium,
             "low_risk_count": low,
         })
-
-        # 通知前端：当前条款审查完成
-        await sse_manager.publish(task_id, "clause_completed", {
-            "clause_id": clause["id"],
-            "clause_no": clause["clause_no"],
-            "review_result_id": result["id"],
-            "risk_level": primary["risk_level"],
-            "risk_type": primary["risk_type"],
-            "issue_summary": primary["issue_summary"],
-            "suggestion": primary["suggestion"],
+    except Exception as e:
+        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.FAILED})
+        store.update("contracts", contract_id, {"status": "审查失败"})
+        audit_service.log_event(
+            event_type=AuditEventType.TASK_FAILED,
+            entity_type="review_task",
+            entity_id=task_id,
+            actor_id="system",
+            contract_id=contract_id,
+            note=str(e),
+        )
+        await sse_manager.publish(task_id, "task_failed", {
+            "task_id": task_id,
+            "error": str(e),
         })
-
-    # ── 生成多角色审查清单 ──
-    _generate_checklists(contract_id)
-
-    # ── 更新最终状态 ──
-    store.update("review_tasks", task_id, {"status": ReviewTaskStatus.COMPLETED})
-    store.update("contracts", contract_id, {"status": "审查完成"})
-
-    # 通知前端：审查任务完成
-    await sse_manager.publish(task_id, "task_completed", {
-        "task_id": task_id,
-        "contract_id": contract_id,
-        "high_risk_count": high,
-        "medium_risk_count": medium,
-        "low_risk_count": low,
-    })
 
 
 # =====================================================================
@@ -613,15 +723,52 @@ def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
     return result
 
 
-def update_checklist_item(item_id: str, status: str) -> Optional[ChecklistItemResponse]:
-    """更新审查清单项的复核状态。
+def update_checklist_item(
+    item_id: str,
+    status: str,
+    reviewer_id: str,
+    note: Optional[str] = None,
+) -> Optional[ChecklistItemResponse]:
+    """更新审查清单项的复核状态（含角色权限校验和审计埋点）。
 
     Args:
         item_id: 清单项唯一标识
         status: 新的复核状态值
+        reviewer_id: 复核人 ID
+        note: 可选复核备注
 
     Returns:
         更新后的清单项，不存在时返回 None
+
+    Raises:
+        PermissionError: 操作人无权限
     """
-    item = store.update("checklists", item_id, {"status": status})
-    return ChecklistItemResponse(**item) if item else None
+    current = store.get("checklists", item_id)
+    if not current:
+        return None
+
+    # ── 角色权限校验 ──
+    _check_role_permission(reviewer_id, current, "checklist")
+
+    old_status = current.get("status")
+    old_note = current.get("note")
+
+    updates: dict = {"status": status}
+    if note:
+        updates["note"] = note
+    item = store.update("checklists", item_id, updates)
+    if not item:
+        return None
+
+    # ── 审计埋点 ──
+    audit_service.log_event(
+        event_type=AuditEventType.CHECKLIST_UPDATED,
+        entity_type="checklist",
+        entity_id=item_id,
+        actor_id=reviewer_id,
+        contract_id=current.get("contract_id"),
+        old_value={"status": old_status, "note": old_note},
+        new_value={"status": status, "note": note},
+    )
+
+    return ChecklistItemResponse(**item)
