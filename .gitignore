@@ -13,6 +13,7 @@ env/
 
 # Environment files (contains API keys)
 .env
+.superpowers/
 !.env.example
 
 # IDE
