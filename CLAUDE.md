@@ -120,14 +120,19 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | GET | `/api/knowledge/documents` | 知识文档列表 |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
-| PATCH | `/api/review-results/{id}` | 人工复核结果 |
-| PATCH | `/api/checklists/{item_id}` | 更新清单项状态 |
+| PATCH | `/api/review-results/{id}` | 人工复核结果（含 reviewer_id + 角色校验） |
+| PATCH | `/api/checklists/{item_id}` | 更新清单项状态（含 reviewer_id + 角色校验 + note） |
+| GET | `/api/audit-logs` | 查询审计日志（支持 contract_id / event_type / actor_id 筛选 + 分页） |
+| POST | `/api/contracts/{id}/reports` | 创建报告异步生成任务（md / docx） |
+| GET | `/api/reports/{id}` | 查询报告任务状态 |
+| GET | `/api/reports/{id}/download` | 下载报告文件 |
+| GET | `/api/contracts/{id}/reports` | 该合同的所有报告记录 |
 
 ## 三周开发计划
 
 - **Week 1** (06/22-06/28): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 ✅ 已完成
 - **Week 2** (06/22-06/28): RAG 知识库 + LLM 审查引擎升级 ✅ 已完成
-- **Week 3** (06/29-07/05): 报告导出、人工复核、审计留痕、前端开发
+- **Week 3** (06/29-07/05): 报告导出、人工复核、审计留痕 ✅ 已完成（后端），前端开发 ⬜ 待开始
 
 ## 当前状态
 
@@ -155,16 +160,54 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - **配置** (`core/config.py`): Chat 模型字段 `api_key`/`base_url`/`model`
 - 新增依赖: `dashscope`, `langchain-openai`
 
+### 后端 Week 3（✅ 已完成 — 2026-06-22）
+
+#### 审计留痕服务
+- **`schemas/audit.py`**: `AuditEventType` 枚举（6 种事件）+ `AuditLog` 模型
+- **`services/audit_service.py`**: 追加写入 + 多条件筛选 + 分页查询
+- **`api/audit.py`**: `GET /api/audit-logs` 端点
+- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成
+- 存储: `mock/audit_logs.json`（只追加，不修改不删除）
+
+#### 人工复核增强
+- **`schemas/review.py` / `schemas/checklist.py`**: 新增 `reviewer_id` 字段
+- **`services/review_service.py`**: 新增 `_check_role_permission()` 角色校验
+  - USER-001(法务) / USER-002(采购) / USER-003(财务) / USER-004(管理员)
+  - 校验失败返回 403
+- **`api/review.py`**: PATCH 端点接入角色校验 + 审计埋点 + checklist note 修复
+
+#### 报告导出服务
+- **`schemas/report.py`**: `ReportFormat`(md/docx) + `ReportStatus`(处理中/已完成/失败) + `ReportTaskResponse`
+- **`services/report_service.py`**: 异步报告生成（`asyncio.create_task` fire-and-forget）
+  - Markdown 简洁版: 合同概况 → 风险统计 → 高风险条款 → 角色清单摘要 → 证据来源
+  - Word 完整版: 封面 + 合同概况 + 风险统计 + 逐条审查明细 + 角色审查清单 + 人工复核记录 + 证据来源清单（含分页）
+- **`api/report.py`**: POST 创建任务 / GET 查询状态 / GET 下载文件 / GET 合同报告列表
+- 存储: `backend/reports/` 目录
+
+#### 新增/修改文件
+```
+新增:
+  backend/app/schemas/audit.py
+  backend/app/schemas/report.py
+  backend/app/services/audit_service.py
+  backend/app/services/report_service.py
+  backend/app/api/audit.py
+  backend/app/api/report.py
+修改:
+  backend/app/main.py              — 注册 audit / report 路由
+  backend/app/schemas/review.py    — 新增 reviewer_id
+  backend/app/schemas/checklist.py — 新增 reviewer_id
+  backend/app/api/review.py        — 角色校验 + 审计埋点 + note 修复
+  backend/app/services/review_service.py — 审计埋点 + 角色校验方法
+```
+
 ### 前端
 - 尚未开始
-
-### Week 3（待实现 — 06/29-07/05）
-- 报告导出、人工复核、审计留痕、前端开发、联调演示
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `1d8271f` — Week 1 + Week 2 完整实现（2026-06-22）
+- 最新提交: `3542d3b` — Week 1 + Week 2 + Week 3 后端收尾（2026-06-22）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
