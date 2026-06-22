@@ -24,34 +24,30 @@
 ## 目录结构
 
 ```
-backend/
-  app/
-    api/          # FastAPI 路由
-    core/         # 配置 (pydantic-settings)
-    mock/         # Mock 数据存储和种子数据
-    rag/          # RAG 引擎 (LangChain + Chroma)
-    review/       # 审查引擎
-    schemas/      # Pydantic 模型
-    services/     # 业务逻辑层
-  mock/           # Mock JSON 数据文件
-  storage/chroma/ # Chroma 持久化目录
-  tests/
-  .env
-  pyproject.toml
-
-frontend/
-  src/
-    api/
-    components/
-    pages/
-    router/
-    stores/
-    types/
-  package.json
-  vite.config.ts
+da-zong-project/          # 仓库根目录
+  .venv/                  # 根虚拟环境（仅 fastapi，IDE 勿选）
+  pyproject.toml          # 根配置
+  frontend/
+    ...
+  backend/                # 后端项目目录（所有开发在这进行）
+    .venv/                # 后端虚拟环境（完整依赖，IDE 选这个）
+    pyproject.toml        # 后端依赖配置（uv sync 在这执行）
+    app/
+      api/          # FastAPI 路由
+      core/         # 配置 (pydantic-settings)
+      mock/         # Mock 数据存储和种子数据
+      rag/          # RAG 引擎 (LangChain + Chroma)
+      review/       # 审查引擎
+      schemas/      # Pydantic 模型
+      services/     # 业务逻辑层
+    mock/           # Mock JSON 数据文件
+    chroma/         # Chroma 持久化目录（CHROMA_PERSIST_DIR=chroma）
+    tests/
+    .env
 
 docs/
-  DEVELOPMENT_DOCUMENT.md  # 990+ 行完整开发文档
+  DEVELOPMENT_DOCUMENT.md
+  WEEKLY_PROGRESS.md
 ```
 
 ## 核心约束
@@ -86,6 +82,9 @@ SSE_HEARTBEAT_SECONDS=15
 ```
 
 ## 常用命令
+
+> **IDE 设置:** 本项目有两个 `.venv`（根目录和 `backend/`），所有依赖装在 `backend/.venv`。
+> VS Code: `Ctrl+Shift+P` → `Python: Select Interpreter` → 选择 `backend\.venv\Scripts\python.exe`
 
 ### 后端
 
@@ -166,7 +165,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
 - 最新提交: `1d8271f` — Week 1 + Week 2 完整实现（2026-06-22）
-- 已排除 `.env`、`chroma/`、`storage/chroma/`、`.venv/`，克隆后按下方步骤即可运行
+- `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
 
