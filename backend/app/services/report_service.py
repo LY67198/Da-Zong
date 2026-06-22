@@ -27,7 +27,7 @@ class ReportService:
 
     TABLE = "report_tasks"
 
-    def create_report_task(self, contract_id: str, format: ReportFormat, generated_by: str) -> ReportTaskResponse:
+    async def create_report_task(self, contract_id: str, format: ReportFormat, generated_by: str) -> ReportTaskResponse:
         """创建报告生成任务，立即返回任务状态（处理中）。
 
         Args:
@@ -38,7 +38,7 @@ class ReportService:
         Returns:
             新创建的报告任务
         """
-        task = store.insert(self.TABLE, {
+        task = await store.insert(self.TABLE, {
             "contract_id": contract_id,
             "format": format.value,
             "status": ReportStatus.PROCESSING.value,
@@ -48,7 +48,7 @@ class ReportService:
         })
         return ReportTaskResponse(**task)
 
-    def get_report_task(self, task_id: str) -> Optional[ReportTaskResponse]:
+    async def get_report_task(self, task_id: str) -> Optional[ReportTaskResponse]:
         """查询报告任务状态。
 
         Args:
@@ -57,10 +57,10 @@ class ReportService:
         Returns:
             报告任务，不存在时返回 None
         """
-        task = store.get(self.TABLE, task_id)
+        task = await store.get(self.TABLE, task_id)
         return ReportTaskResponse(**task) if task else None
 
-    def get_contract_reports(self, contract_id: str) -> list[ReportTaskResponse]:
+    async def get_contract_reports(self, contract_id: str) -> list[ReportTaskResponse]:
         """查询合同的所有报告任务。
 
         Args:
@@ -69,10 +69,10 @@ class ReportService:
         Returns:
             报告任务列表
         """
-        items = store.find(self.TABLE, "contract_id", contract_id)
+        items = await store.find(self.TABLE, "contract_id", contract_id)
         return [ReportTaskResponse(**item) for item in items]
 
-    def get_all_reports(
+    async def get_all_reports(
         self,
         limit: int = 20,
         offset: int = 0,
@@ -93,8 +93,8 @@ class ReportService:
         Returns:
             {"stats": {...}, "items": [...]}
         """
-        all_tasks = store.all(self.TABLE)
-        contracts = store.all("contracts")
+        all_tasks = await store.all(self.TABLE)
+        contracts = await store.all("contracts")
         contract_map = {c["id"]: c for c in contracts}
 
         # 按合同筛选
@@ -147,7 +147,7 @@ class ReportService:
         Args:
             task_id: 报告任务 ID
         """
-        task = store.get(self.TABLE, task_id)
+        task = await store.get(self.TABLE, task_id)
         if not task:
             return
 
@@ -159,18 +159,18 @@ class ReportService:
 
             if format == ReportFormat.MARKDOWN:
                 file_path = REPORTS_DIR / f"{task_id}.md"
-                self._generate_markdown(contract_id, file_path)
+                await self._generate_markdown(contract_id, file_path)
             else:
                 file_path = REPORTS_DIR / f"{task_id}.docx"
-                self._generate_docx(contract_id, file_path)
+                await self._generate_docx(contract_id, file_path)
 
-            store.update(self.TABLE, task_id, {
+            await store.update(self.TABLE, task_id, {
                 "status": ReportStatus.COMPLETED.value,
                 "file_path": str(file_path),
             })
 
             # ── 审计埋点 ──
-            audit_service.log_event(
+            await audit_service.log_event(
                 event_type=AuditEventType.REPORT_GENERATED,
                 entity_type="report",
                 entity_id=task_id,
@@ -180,14 +180,14 @@ class ReportService:
             )
 
         except Exception as e:
-            store.update(self.TABLE, task_id, {
+            await store.update(self.TABLE, task_id, {
                 "status": ReportStatus.FAILED.value,
                 "error_message": str(e),
             })
 
     # ── Markdown 报告生成 ──
 
-    def _generate_markdown(self, contract_id: str, file_path: Path) -> None:
+    async def _generate_markdown(self, contract_id: str, file_path: Path) -> None:
         """生成 Markdown 简洁版报告（~2 页）。
 
         包含：合同概况、风险统计、高风险条款、角色清单摘要、证据来源。
@@ -196,13 +196,13 @@ class ReportService:
             contract_id: 合同 ID
             file_path: 输出文件路径
         """
-        contract = store.get("contracts", contract_id)
+        contract = await store.get("contracts", contract_id)
         if not contract:
             file_path.write_text("# 合同审查报告\n\n合同不存在。", encoding="utf-8")
             return
-        clauses = store.find("clauses", "contract_id", contract_id)
-        results = store.find("review_results", "contract_id", contract_id)
-        checklists = store.find("checklists", "contract_id", contract_id)
+        clauses = await store.find("clauses", "contract_id", contract_id)
+        results = await store.find("review_results", "contract_id", contract_id)
+        checklists = await store.find("checklists", "contract_id", contract_id)
 
         high = sum(1 for r in results if r.get("risk_level") == "高")
         medium = sum(1 for r in results if r.get("risk_level") == "中")
@@ -282,7 +282,7 @@ class ReportService:
 
     # ── Word 报告生成 ──
 
-    def _generate_docx(self, contract_id: str, file_path: Path) -> None:
+    async def _generate_docx(self, contract_id: str, file_path: Path) -> None:
         """生成 Word 完整版报告（含封面、目录、完整明细）。
 
         结构：封面 → 合同概况 → 风险统计 → 逐条审查明细 →
@@ -297,13 +297,13 @@ class ReportService:
         from docx.enum.text import WD_ALIGN_PARAGRAPH
         from docx.enum.table import WD_TABLE_ALIGNMENT
 
-        contract = store.get("contracts", contract_id)
+        contract = await store.get("contracts", contract_id)
         if not contract:
             return
-        results = store.find("review_results", "contract_id", contract_id)
-        clauses = store.find("clauses", "contract_id", contract_id)
-        checklists = store.find("checklists", "contract_id", contract_id)
-        audit_logs = store.find("audit_logs", "contract_id", contract_id)
+        results = await store.find("review_results", "contract_id", contract_id)
+        clauses = await store.find("clauses", "contract_id", contract_id)
+        checklists = await store.find("checklists", "contract_id", contract_id)
+        audit_logs = await store.find("audit_logs", "contract_id", contract_id)
 
         doc = Document()
 
@@ -441,7 +441,7 @@ class ReportService:
 
         # ── 7. 证据来源清单 ──
         doc.add_heading("6. 证据来源清单", level=1)
-        kd_docs = store.all("knowledge_documents")
+        kd_docs = await store.all("knowledge_documents")
         if kd_docs:
             for kd in kd_docs:
                 doc.add_paragraph(f"- [{kd.get('source_type', '')}] {kd.get('title', '')}")
