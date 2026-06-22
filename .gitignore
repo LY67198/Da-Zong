@@ -27,6 +27,7 @@ Thumbs.db
 
 # Chroma persistence (runtime data)
 backend/storage/chroma/
+backend/chroma/
 
 # Jupyter
 .ipynb_checkpoints/

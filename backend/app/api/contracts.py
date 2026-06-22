@@ -134,3 +134,4 @@ def update_clause_type(clause_id: str, data: ClauseTypeUpdate) -> ClauseResponse
     if not result:
         raise HTTPException(status_code=404, detail="条款不存在")
     return result
+
