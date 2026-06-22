@@ -8,7 +8,7 @@ from app.schemas.knowledge import (
 
 
 def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
-    item = store.insert("knowledge_documents", data.model_dump())
+    item = store.insert("knowledge_documents", data.model_dump(mode="json"))
     item.setdefault("indexed", False)
     item.setdefault("chunk_count", 0)
     return KnowledgeDocumentResponse(**item)

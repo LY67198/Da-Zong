@@ -319,13 +319,13 @@ class ReportService:
 
             detail_table = doc.add_table(rows=7, cols=2, style="Table Grid")
             detail_fields = [
-                ("条款原文", clause.get("original_text", "")),
-                ("风险等级", r.get("risk_level", "")),
-                ("风险类型", r.get("risk_type", "")),
-                ("问题说明", r.get("issue_summary", "")),
-                ("修改建议", r.get("suggestion", "")),
-                ("建议改写文本", r.get("suggested_text", "")),
-                ("人工复核状态", r.get("human_status", "未复核")),
+                ("条款原文", clause.get("original_text") or ""),
+                ("风险等级", r.get("risk_level") or ""),
+                ("风险类型", r.get("risk_type") or ""),
+                ("问题说明", r.get("issue_summary") or ""),
+                ("修改建议", r.get("suggestion") or ""),
+                ("建议改写文本", r.get("suggested_text") or ""),
+                ("人工复核状态", r.get("human_status") or "未复核"),
             ]
             for i, (label, value) in enumerate(detail_fields):
                 detail_table.cell(i, 0).text = label

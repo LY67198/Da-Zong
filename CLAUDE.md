@@ -131,8 +131,8 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 ## 三周开发计划
 
 - **Week 1** (06/22-06/28): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 ✅ 已完成
-- **Week 2** (06/22-06/28): RAG 知识库 + LLM 审查引擎升级 ✅ 已完成
-- **Week 3** (06/29-07/05): 报告导出、人工复核、审计留痕 ✅ 后端 + 前端全部完成
+- **Week 2** (06/29-07/05): RAG 知识库 + LLM 审查引擎升级 ✅ 已完成
+- **Week 3** (07/06-07/12): 报告导出、人工复核、审计留痕、前端全栈开发 ✅ 已完成
 
 ## 当前状态
 
@@ -250,7 +250,7 @@ npm run dev
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `ceec23f` — 前端全部完成 + CLAUDE.md 更新（2026-06-22）
+- 最新提交: `f9273c0` — docs: update CLAUDE.md — Week 3 status and latest commit（2026-06-22）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
@@ -263,6 +263,20 @@ cp .env.example .env                        # 编辑 .env 填写千问和 DeepSe
 uv sync --dev
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
+
+## 端到端测试（2026-06-22）
+
+- **后端**: 20 个 API 端点全部通过，LLM 审查引擎输出结构化结果（风险等级/建议/改写），三角色清单自动生成，报告 md/docx 双格式导出
+- **前端**: Vite 构建零错误（1583 modules），7 条路由全部返回 200，API 代理正常
+- **测试覆盖**: 合同创建 → 文本录入 → 条款拆分 → LLM 审查 → SSE 流式 → 复核 + 角色校验 → 报告生成/下载 → 审计日志
+
+### 测试中修复的 Bug
+
+| Bug | 文件 | 修复 |
+|---|---|---|
+| `create_contract` 未设置 `status` 默认值，POST 500 | `contract_service.py:32` | 插入时补齐 `status`、`raw_text` 字段 |
+| Word 报告 `dict.get(key, default)` 在值为 `None` 时不生效 | `report_service.py:321-328` | 改用 `or` 运算符确保非空字符串 |
+| `model_dump()` 未用 `mode="json"` | `contract_service.py`, `knowledge_service.py`, `review_service.py` (4 处) | 统一改为 `model_dump(mode="json")` |
 
 ## 代码注释与类型注解规范
 

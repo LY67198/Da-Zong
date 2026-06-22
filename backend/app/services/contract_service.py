@@ -29,7 +29,11 @@ def create_contract(data: ContractCreate) -> ContractResponse:
     Returns:
         创建后的完整合同对象
     """
-    item = store.insert("contracts", data.model_dump())
+    item = store.insert("contracts", {
+        **data.model_dump(mode="json"),
+        "status": ContractStatus.PENDING_PARSE,
+        "raw_text": None,
+    })
     return ContractResponse(**item)
 
 

@@ -10,7 +10,7 @@
 |---|---|---|---|
 | Week 1 | 06/22 - 06/28 | 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 | ✅ 已完成 |
 | Week 2 | 06/29 - 07/05 | RAG 知识库 + 多角色清单 | ✅ 已完成 |
-| Week 3 | 07/06 - 07/12 | 报告导出、人工复核、审计留痕、联调演示 | ⬜ 待开始 |
+| Week 3 | 07/06 - 07/12 | 报告导出、人工复核、审计留痕、前端全栈开发 | ✅ 已完成 |
 
 ---
 
@@ -199,48 +199,110 @@ langchain-openai>=0.3.0    # OpenAI 兼容 Chat 接口（DeepSeek）
 
 ## Week 3（07/06 - 07/12）：报告导出、人工复核、审计留痕、联调演示
 
-> ⬜ 待开始
+> 提交: `610bb53` → `f9273c0` — 10 commits（后端 5 + 前端 2 + docs 3）
 
-### 计划工作
+### 已完成功能
 
-1. **审查报告导出**
-   - 总体风险统计和重点风险概览
-   - 按角色、风险等级、条款类型筛选
-   - Markdown / Word 报告导出
+#### 1. 审计留痕服务
 
-2. **人工复核**
-   - 审查结果复核状态：已确认、误报、需修改、已修改
-   - 复核备注和复核人记录
+- **`schemas/audit.py`**: `AuditEventType` 枚举（6 种事件）+ `AuditLog` 模型
+- **`services/audit_service.py`**: 追加写入 + 多条件筛选 + 分页查询
+- **`api/audit.py`**: `GET /api/audit-logs` 端点，支持 contract_id / event_type / actor_id 筛选 + 分页
+- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成
+- 存储: `mock/audit_logs.json`（只追加，不修改不删除）
 
-3. **审计留痕**
-   - 记录知识来源、检索结果、模型输出、用户复核动作
-   - Mock 审计日志持久化
+#### 2. 人工复核增强
 
-4. **前端联调**
-   - Vue3 合同列表、上传、条款展示页面
-   - SSE 流式审查进度实时展示
-   - 审查结果和角色清单页面
-   - 知识库管理页面
+- **`schemas/review.py` / `schemas/checklist.py`**: 新增 `reviewer_id` 字段
+- **`services/review_service.py`**: 新增 `_check_role_permission()` 角色校验
+  - USER-001(法务) / USER-002(采购) / USER-003(财务) / USER-004(管理员)
+  - 校验失败返回 403
+- **`api/review.py`**: PATCH 端点接入角色校验 + 审计埋点
+- `PATCH /api/review-results/{id}` — 人工复核（含 reviewer_id + 角色校验）
+- `PATCH /api/checklists/{item_id}` — 更新清单项状态（含 reviewer_id + 角色校验 + note）
 
-5. **端到端测试**
-   - 至少 1 份样例合同完整走通审查流程
-   - 3 份知识文档可被 RAG 检索引用
-   - 系统稳定演示 10 分钟以上
+#### 3. 报告导出服务
 
-6. **演示材料**
-   - 演示数据、演示脚本、项目说明
+- **`schemas/report.py`**: `ReportFormat`(md/docx) + `ReportStatus`(处理中/已完成/失败) + `ReportTaskResponse`
+- **`services/report_service.py`**: 异步报告生成（`asyncio.create_task` fire-and-forget）
+  - Markdown 简洁版: 合同概况 → 风险统计 → 高风险条款 → 角色清单摘要 → 证据来源
+  - Word 完整版: 封面 + 合同概况 + 风险统计 + 逐条审查明细 + 角色审查清单 + 人工复核记录 + 证据来源清单（含分页）
+- **`api/report.py`**: POST 创建任务 / GET 查询状态 / GET 下载文件 / GET 合同报告列表
+- 存储: `backend/reports/` 目录
 
-### 待解决的前端任务
+#### 4. 前端全栈实现（50 文件，构建零错误）
 
-| 页面 | 功能 |
+> 构建: Vite 6.4, 1583 modules, 0 errors
+
+**技术栈**: Vue 3.5 + Vite 6 + Tailwind 3.4 + Pinia + vue-router 4 + @phosphor-icons/vue
+
+**文件结构 (42 源文件)**:
+```
+frontend/src/
+  App.vue, main.js, style.css
+  router/index.js                          # 8 条路由 (含 404)
+  stores/                                  # 7 个 Pinia stores
+    user, contracts, review, checklist, knowledge, reports, audit
+  utils/
+    api.js                                 # fetch 封装 (17 API 端点)
+    sse.js                                 # SSE EventSource 助手
+  components/                              # 20 个共享组件
+    AppLayout, Sidebar, Toast, EmptyState, SkeletonCard, SkeletonTable,
+    SearchBar, ContractCard, ContractInfoBar, ClauseList, ClausePanel,
+    ReviewProgressBar, ReviewDetailPanel, RoleTabNav, ChecklistRow,
+    DocUploadZone, KnowledgeDocCard, ReportCard, AuditFilterBar
+  views/                                   # 11 个页面
+    ContractListPage, ContractNewPage, ContractDetailPage,
+    ClausesTab, ReviewTab, ChecklistTab, ReportsTab,
+    KnowledgePage, ReportsPage, AuditLogPage, NotFoundPage
+```
+
+**页面覆盖**:
+
+| 路由 | 页面 | 核心功能 |
+|---|---|---|
+| `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 + 骨架屏/空状态/错误态 |
+| `/contracts/new` | 新建合同 | 表单 (标题/品类/类型/相对方) + 验证 + 错误 Toast |
+| `/contracts/:id` | 合同详情 | 4 Tab: 条款/审查结果/角色清单/报告 + 文本录入/文件上传 |
+|  - `clauses` | 条款 Tab | 左右分栏 (列表 + 详情原文) |
+|  - `review` | 审查 Tab | SSE 进度条 + 条款面板 + 审查详情 (风险/建议/证据/复核) |
+|  - `checklist` | 清单 Tab | 法务/采购/财务三角色切换 + 行内复核 (状态/备注) |
+|  - `reports` | 报告 Tab | Markdown/Word 生成 + 下载 |
+| `/knowledge` | 知识库 | 拖拽上传区 + 文档创建 + 文件上传 + 索引操作 |
+| `/reports` | 报告中心 | 引导入口 |
+| `/audit-logs` | 审计日志 | 筛选栏 + 表格 + 分页 |
+
+**设计系统**: Apple 风格毛玻璃面板 (`glass-panel`)，低饱和蓝 (`#7ba5c4`)，system-ui / PingFang SC 字体，统一 12/16px 圆角系统，全部页面覆盖 loading / empty / error 三态
+
+#### 5. 新增/修改文件
+
+```
+新增 backend (6):
+  backend/app/schemas/audit.py
+  backend/app/schemas/report.py
+  backend/app/services/audit_service.py
+  backend/app/services/report_service.py
+  backend/app/api/audit.py
+  backend/app/api/report.py
+
+修改 backend (5):
+  backend/app/main.py                     — 注册 audit / report 路由
+  backend/app/schemas/review.py           — 新增 reviewer_id
+  backend/app/schemas/checklist.py        — 新增 reviewer_id
+  backend/app/api/review.py               — 角色校验 + 审计埋点 + note 修复
+  backend/app/services/review_service.py  — 审计埋点 + 角色校验方法
+
+新增 frontend (50): 完整 Vue3 前端项目
+```
+
+### Week 3 遗留 / 待优化
+
+| 项目 | 说明 |
 |---|---|
-| 合同列表页 | 展示合同名称、类型、状态、风险数量、创建时间 |
-| 合同上传页 | 文件上传、文本粘贴、基础信息填写 |
-| 条款拆分页 | 条款列表展示、条款类型人工调整 |
-| 审查结果页 | 左侧条款 + 右侧风险结论，SSE 实时进度，按角色/等级/类型筛选 |
-| 角色清单页 | 法务/采购/财务三视角切换，确认/需修改/不适用 |
-| 报告页 | 风险概览、重点问题、引用来源、导出 |
-| 知识库管理页 | 上传知识文档、查看切分/索引状态 |
+| 端到端联调 | 前后端可独立构建运行，需在同一环境启动联调验证 |
+| Chroma 版本警告 | `langchain_community.vectorstores.Chroma` 已 deprecate，后续可迁移到 `langchain-chroma` |
+| LLM 审查延迟 | 每次审查调用 DeepSeek API，可优化为批量调用 |
+| 移动端适配 | 已使用 md: 响应式断点，但未进行真机测试 |
 
 ---
 
@@ -300,8 +362,12 @@ SSE_HEARTBEAT_SECONDS=15
 | GET | `/api/knowledge/documents` | 知识文档列表 | ✅ |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 | ✅ |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 | ✅ |
-| PATCH | `/api/review-results/{id}` | 人工复核 | ⬜ |
-| GET | `/api/contracts/{id}/report` | 导出报告 | ⬜ |
+| PATCH | `/api/review-results/{id}` | 人工复核（含角色校验+审计埋点） | ✅ |
+| PATCH | `/api/checklists/{item_id}` | 更新清单项（含角色校验+note） | ✅ |
+| GET | `/api/audit-logs` | 审计日志查询 | ✅ |
+| POST | `/api/contracts/{id}/reports` | 创建报告生成任务 | ✅ |
+| GET | `/api/reports/{id}` | 查询报告状态 | ✅ |
+| GET | `/api/reports/{id}/download` | 下载报告文件 | ✅ |
 
 ### 技术栈
 

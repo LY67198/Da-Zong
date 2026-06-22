@@ -591,10 +591,10 @@ async def run_review_task(task_id: str) -> None:
                 "risk_level": primary["risk_level"],
                 "risk_type": primary["risk_type"],
                 "issue_summary": primary["issue_summary"],
-                "compliance_basis": [e.model_dump() for e in evidence],
+                "compliance_basis": [e.model_dump(mode="json") for e in evidence],
                 "suggestion": primary["suggestion"],
                 "suggested_text": primary["suggested_text"],
-                "role_checklist": role_checklist.model_dump(),
+                "role_checklist": role_checklist.model_dump(mode="json"),
                 "need_human_review": primary["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM),
                 "human_status": None,
             })
