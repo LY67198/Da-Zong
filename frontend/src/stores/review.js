@@ -56,6 +56,10 @@ export const useReviewStore = defineStore('review', () => {
           statusMessage.value = `审查完成 — ${data.high_risk_count} 高风险, ${data.medium_risk_count} 中风险, ${data.low_risk_count} 低风险`
         })
       },
+      onProgressUpdate(data) {
+        progress.value = { completed: data.completed, total: data.total }
+        statusMessage.value = `审查中 ${data.completed} / ${data.total} — ${data.high} 高风险, ${data.medium} 中风险`
+      },
       onError(err) {
         isRunning.value = false
         statusMessage.value = `连接中断: ${err || '未知错误'}`

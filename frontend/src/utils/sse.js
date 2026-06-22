@@ -23,6 +23,9 @@ export function subscribeToReviewEvents(taskId, callbacks) {
   es.addEventListener('clause_completed', (e) => {
     callbacks.onClauseCompleted?.(JSON.parse(e.data))
   })
+  es.addEventListener('progress_update', (e) => {
+    callbacks.onProgressUpdate?.(JSON.parse(e.data))
+  })
   es.addEventListener('task_completed', (e) => {
     callbacks.onTaskCompleted?.(JSON.parse(e.data))
     es.close()
