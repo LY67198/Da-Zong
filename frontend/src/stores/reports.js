@@ -4,6 +4,7 @@ import { api } from '../utils/api'
 
 export const useReportsStore = defineStore('reports', () => {
   const list = ref([])
+  const dashboard = ref({ stats: { total: 0, completed: 0, processing: 0, failed: 0 }, items: [] })
   const loading = ref(false)
 
   async function fetchContractReports(contractId) {
@@ -12,8 +13,8 @@ export const useReportsStore = defineStore('reports', () => {
     finally { loading.value = false }
   }
 
-  async function createReport(contractId, format) {
-    return await api.createReport(contractId, format)
+  async function createReport(contractId, format, generatedBy) {
+    return await api.createReport(contractId, format, generatedBy)
   }
 
   async function checkStatus(id) {
@@ -24,5 +25,11 @@ export const useReportsStore = defineStore('reports', () => {
     return api.getReportDownloadUrl(id)
   }
 
-  return { list, loading, fetchContractReports, createReport, checkStatus, downloadUrl }
+  async function fetchAllReports(params = {}) {
+    loading.value = true
+    try { dashboard.value = await api.getAllReports(params) }
+    finally { loading.value = false }
+  }
+
+  return { list, dashboard, loading, fetchContractReports, createReport, checkStatus, downloadUrl, fetchAllReports }
 })
