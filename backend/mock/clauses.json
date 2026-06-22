@@ -1,0 +1,68 @@
+[
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 1,
+    "clause_type": "主体与资质",
+    "original_text": "第一条 合同双方\n甲方（买方）：大中能源有限公司\n乙方（卖方）：山西焦煤集团有限责任公司\n双方经友好协商，就煤炭买卖事宜达成以下协议。",
+    "start_position": 0,
+    "end_position": 67,
+    "id": "clauses-42196C8A",
+    "created_at": "2026-06-22T07:20:40.496889",
+    "updated_at": "2026-06-22T07:20:40.496889"
+  },
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 2,
+    "clause_type": "标的与数量",
+    "original_text": "第二条 标的与数量\n乙方向甲方出售动力煤5000吨，质量标准为发热量不低于5500大卡/千克，硫分不高于1%。",
+    "start_position": 67,
+    "end_position": 124,
+    "id": "clauses-C84D411D",
+    "created_at": "2026-06-22T07:20:40.497714",
+    "updated_at": "2026-06-22T07:20:40.497714"
+  },
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 3,
+    "clause_type": "价格与结算",
+    "original_text": "第三条 价格与结算\n本合同单价为人民币850元/吨，总金额为人民币425万元。买方应在合同签订后三个工作日内向卖方支付预付款，预付款比例为合同总金额的30%。",
+    "start_position": 124,
+    "end_position": 205,
+    "id": "clauses-D762E070",
+    "created_at": "2026-06-22T07:20:40.498486",
+    "updated_at": "2026-06-22T07:20:40.498486"
+  },
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 4,
+    "clause_type": "交付与验收",
+    "original_text": "第四条 交付与验收\n卖方应在2026年7月31日前将全部货物交付至买方指定场地，验收标准依据双方确认的质量检测报告。",
+    "start_position": 205,
+    "end_position": 265,
+    "id": "clauses-A60FC6B1",
+    "created_at": "2026-06-22T07:20:40.499262",
+    "updated_at": "2026-06-22T07:20:40.499262"
+  },
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 5,
+    "clause_type": "质量与违约",
+    "original_text": "第五条 质量与违约\n若卖方交付的煤炭不符合约定质量标准，买方有权拒收并要求卖方承担概不负责全部损失。违约金按合同总金额的20%计算。",
+    "start_position": 265,
+    "end_position": 333,
+    "id": "clauses-DB8C6AB8",
+    "created_at": "2026-06-22T07:20:40.500050",
+    "updated_at": "2026-06-22T07:20:40.500050"
+  },
+  {
+    "contract_id": "CT-0001",
+    "clause_no": 6,
+    "clause_type": "争议解决",
+    "original_text": "第六条 争议解决\n本合同在履行过程中发生争议的，双方应协商解决；协商不成的，由卖方所在地人民法院管辖。本合同最终解释权归卖方所有。",
+    "start_position": 333,
+    "end_position": 400,
+    "id": "clauses-68D1E41C",
+    "created_at": "2026-06-22T07:20:40.500762",
+    "updated_at": "2026-06-22T07:20:40.500762"
+  }
+]

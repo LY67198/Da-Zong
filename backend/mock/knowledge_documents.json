@@ -1,0 +1,35 @@
+[
+  {
+    "id": "KD-0001",
+    "title": "大宗商品采购合同审查指引",
+    "source_type": "企业合同知识库",
+    "effective_date": "2025-01-01",
+    "scope": "适用于煤炭、钢材、有色金属等大宗商品采购合同审查",
+    "indexed": false,
+    "chunk_count": 0,
+    "created_at": "2026-06-22T07:19:49.250597",
+    "updated_at": "2026-06-22T07:19:49.250601"
+  },
+  {
+    "id": "KD-0002",
+    "title": "中华人民共和国民法典（合同编）相关条款",
+    "source_type": "法规",
+    "effective_date": "2021-01-01",
+    "scope": "合同履行、违约责任、争议解决相关条款",
+    "indexed": false,
+    "chunk_count": 0,
+    "created_at": "2026-06-22T07:19:49.250605",
+    "updated_at": "2026-06-22T07:19:49.250606"
+  },
+  {
+    "id": "KD-0003",
+    "title": "煤炭买卖合同纠纷典型案例汇编",
+    "source_type": "行业案例",
+    "effective_date": "2024-06-01",
+    "scope": "煤炭行业合同纠纷常见风险点和判决要点",
+    "indexed": false,
+    "chunk_count": 0,
+    "created_at": "2026-06-22T07:19:49.250609",
+    "updated_at": "2026-06-22T07:19:49.250610"
+  }
+]

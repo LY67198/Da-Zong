@@ -1,0 +1,120 @@
+"""审查 API 路由 — 审查任务创建、SSE 流式订阅、审查结果查询和人工复核。"""
+
+import asyncio
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
+
+from app.schemas.review import ReviewTaskResponse, ReviewResultResponse, ReviewResultUpdate
+from app.schemas.checklist import ChecklistItemResponse, ChecklistItemUpdate
+from app.services import review_service
+from app.services.sse_service import sse_manager
+
+router = APIRouter(tags=["review"])
+
+
+@router.post("/api/contracts/{contract_id}/review-tasks", response_model=ReviewTaskResponse, status_code=201)
+async def create_review_task(contract_id: str) -> ReviewTaskResponse:
+    """为合同创建审查任务，启动后台异步审查并返回任务信息。
+
+    创建后自动启动 SSE 事件队列，后台执行逐条条款的风险匹配，
+    前端通过 /events 端点实时获取审查进度。
+
+    Args:
+        contract_id: 合同唯一标识
+    """
+    task = review_service.create_review_task(contract_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="合同不存在或无条款可审查")
+
+    # 为任务创建 SSE 队列，然后启动后台异步审查
+    sse_manager.create_queue(task.id)
+    asyncio.create_task(review_service.run_review_task(task.id))
+
+    return task
+
+
+@router.get("/api/review-tasks/{task_id}", response_model=ReviewTaskResponse)
+def get_review_task(task_id: str) -> ReviewTaskResponse:
+    """按 ID 查询审查任务的当前状态和进度。
+
+    Args:
+        task_id: 审查任务唯一标识
+    """
+    task = review_service.get_review_task(task_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="审查任务不存在")
+    return task
+
+
+@router.get("/api/review-tasks/{task_id}/events")
+async def stream_review_events(task_id: str) -> StreamingResponse:
+    """SSE 端点 — 流式推送审查进度事件。
+
+    事件类型包括:
+    - task_started: 审查开始，含条款总数
+    - clause_started: 开始审查某条款
+    - clause_completed: 某条款审查完成，含风险结论
+    - task_completed: 全部审查完成，含风险统计
+
+    Args:
+        task_id: 审查任务唯一标识
+    """
+    return StreamingResponse(
+        sse_manager.subscribe(task_id),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",  # 禁用 nginx 缓冲
+        },
+    )
+
+
+@router.get("/api/contracts/{contract_id}/review-results", response_model=list[ReviewResultResponse])
+def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
+    """查询合同的所有条款审查结果。
+
+    Args:
+        contract_id: 合同唯一标识
+    """
+    return review_service.get_review_results(contract_id)
+
+
+@router.patch("/api/review-results/{result_id}", response_model=ReviewResultResponse)
+def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResultResponse:
+    """更新审查结果的人工复核状态。
+
+    供法务/采购/财务人员对审查结果进行确认、标为误报或要求修改。
+
+    Args:
+        result_id: 审查结果唯一标识
+        data: 包含 human_status 和可选 note 的请求体
+    """
+    result = review_service.update_review_result(result_id, data.human_status, data.note)
+    if not result:
+        raise HTTPException(status_code=404, detail="审查结果不存在")
+    return result
+
+
+@router.get("/api/contracts/{contract_id}/checklists")
+def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
+    """查询合同的多角色审查清单（按 legal/procurement/finance 分组）。
+
+    Args:
+        contract_id: 合同唯一标识
+    """
+    return review_service.get_checklists(contract_id)
+
+
+@router.patch("/api/checklists/{item_id}", response_model=ChecklistItemResponse)
+def update_checklist_item(item_id: str, data: ChecklistItemUpdate) -> ChecklistItemResponse:
+    """更新审查清单项的复核状态。
+
+    Args:
+        item_id: 清单项唯一标识
+        data: 包含更新后 status 的请求体
+    """
+    result = review_service.update_checklist_item(item_id, data.status.value)
+    if not result:
+        raise HTTPException(status_code=404, detail="清单项不存在")
+    return result

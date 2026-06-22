@@ -1,0 +1,75 @@
+from fastapi import APIRouter, UploadFile, File, HTTPException
+from app.schemas.knowledge import (
+    KnowledgeDocumentCreate, KnowledgeDocumentResponse,
+)
+from app.services import knowledge_service
+
+router = APIRouter(prefix="/api/knowledge", tags=["knowledge"])
+
+
+@router.post("/documents", response_model=KnowledgeDocumentResponse, status_code=201)
+def create_knowledge_document(data: KnowledgeDocumentCreate):
+    return knowledge_service.create_document(data)
+
+
+@router.get("/documents", response_model=list[KnowledgeDocumentResponse])
+def list_knowledge_documents():
+    return knowledge_service.list_documents()
+
+
+@router.get("/documents/{doc_id}", response_model=KnowledgeDocumentResponse)
+def get_knowledge_document(doc_id: str):
+    doc = knowledge_service.get_document(doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="知识文档不存在")
+    return doc
+
+
+@router.post("/documents/{doc_id}/upload", response_model=KnowledgeDocumentResponse)
+async def upload_knowledge_file(doc_id: str, file: UploadFile = File(...)):
+    doc = knowledge_service.get_document(doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="知识文档不存在")
+
+    content = await file.read()
+    filename = (file.filename or "").lower()
+
+    if filename.endswith(".txt"):
+        text = content.decode("utf-8", errors="replace")
+    elif filename.endswith(".docx"):
+        try:
+            from io import BytesIO
+            from docx import Document
+            docx = Document(BytesIO(content))
+            text = "\n".join(p.text for p in docx.paragraphs if p.text.strip())
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"Word文档解析失败: {e}")
+    elif filename.endswith(".pdf"):
+        try:
+            from io import BytesIO
+            from pypdf import PdfReader
+            reader = PdfReader(BytesIO(content))
+            text = "\n".join(
+                page.extract_text() or "" for page in reader.pages
+            )
+        except Exception as e:
+            raise HTTPException(status_code=400, detail=f"PDF解析失败: {e}")
+    else:
+        raise HTTPException(status_code=400, detail="不支持的文件格式")
+
+    if not text.strip():
+        raise HTTPException(status_code=400, detail="未能从文件中提取到文本内容")
+
+    result = knowledge_service.set_document_text(doc_id, text)
+    if not result:
+        raise HTTPException(status_code=500, detail="文档处理失败")
+    return result
+
+
+@router.post("/documents/{doc_id}/index", response_model=KnowledgeDocumentResponse)
+def index_knowledge_document(doc_id: str):
+    """Split and vectorize a knowledge document into Chroma."""
+    result = knowledge_service.index_document(doc_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="知识文档不存在或无内容可索引")
+    return result

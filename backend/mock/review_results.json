@@ -1,0 +1,183 @@
+[
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-42196C8A",
+    "clause_type": "主体与资质",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点。",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-2C7E1714",
+    "created_at": "2026-06-22T07:23:02.296905",
+    "updated_at": "2026-06-22T07:23:02.296905"
+  },
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-C84D411D",
+    "clause_type": "标的与数量",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点。",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-BB2191A4",
+    "created_at": "2026-06-22T07:23:02.609334",
+    "updated_at": "2026-06-22T07:23:02.609334"
+  },
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-D762E070",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "预付款风险",
+    "issue_summary": "预付款比例较高或未绑定履约担保条件，买方承担卖方违约时的资金损失风险。",
+    "compliance_basis": [
+      {
+        "source_type": "企业合同知识库",
+        "source_title": "大宗商品采购合同审查指引",
+        "evidence_summary": "关于'预付款风险'的审查要点：相关条款应遵循公平原则和商业惯例。",
+        "similarity": 0.77,
+        "chunk_id": null
+      }
+    ],
+    "suggestion": "设置预付款上限比例，绑定履约担保或保函，明确退款条件和违约责任。",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "评估'预付款风险'的法律风险和应对方案"
+      ],
+      "procurement": [
+        "关注'预付款比例较高或未绑定履约担保条件，买方承担卖方违约时的资金损失风险。'对履约的影响"
+      ],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'预付款风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-61E79014",
+    "created_at": "2026-06-22T07:23:02.921639",
+    "updated_at": "2026-06-22T07:23:02.921639"
+  },
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-A60FC6B1",
+    "clause_type": "交付与验收",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点。",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-CA986B3F",
+    "created_at": "2026-06-22T07:23:03.233005",
+    "updated_at": "2026-06-22T07:23:03.233005"
+  },
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-DB8C6AB8",
+    "clause_type": "质量与违约",
+    "risk_level": "高",
+    "risk_type": "单方免责条款",
+    "issue_summary": "条款包含完全免除一方责任的表述，可能被认定为格式条款无效，或导致风险分配严重失衡。",
+    "compliance_basis": [
+      {
+        "source_type": "企业合同知识库",
+        "source_title": "大宗商品采购合同审查指引",
+        "evidence_summary": "关于'单方免责条款'的审查要点：相关条款应遵循公平原则和商业惯例。",
+        "similarity": 0.81,
+        "chunk_id": null
+      }
+    ],
+    "suggestion": "删除绝对免责表述，明确各方责任范围和限额，设定合理的免责条件和例外情形。",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "评估'单方免责条款'的法律风险和应对方案",
+        "评估'违约金条款'的法律风险和应对方案"
+      ],
+      "procurement": [
+        "确认质量与违约条款的可执行性",
+        "关注'条款包含完全免除一方责任的表述，可能被认定为格式条款无效，或导致风险分配严重失衡。'对履约的影响",
+        "关注'违约金约定需要审查是否过高或过低，以及计算基准是否明确。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-D1A2BDD4",
+    "created_at": "2026-06-22T07:23:03.546880",
+    "updated_at": "2026-06-22T07:23:03.546880"
+  },
+  {
+    "task_id": "review_tasks-1CA37F1A",
+    "contract_id": "CT-0001",
+    "clause_id": "clauses-68D1E41C",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "格式条款无效风险",
+    "issue_summary": "'最终解释权'条款在司法实践中通常被认定为无效格式条款，不利于争议解决中的公平解释。",
+    "compliance_basis": [
+      {
+        "source_type": "企业合同知识库",
+        "source_title": "大宗商品采购合同审查指引",
+        "evidence_summary": "关于'格式条款无效风险'的审查要点：相关条款应遵循公平原则和商业惯例。",
+        "similarity": 0.8,
+        "chunk_id": null
+      }
+    ],
+    "suggestion": "删除'最终解释权'表述，改为'双方协商一致后以书面形式明确'或约定具体解释规则。",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'格式条款无效风险'的法律风险和应对方案"
+      ],
+      "procurement": [
+        "关注''最终解释权'条款在司法实践中通常被认定为无效格式条款，不利于争议解决中的公平解释。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-583E3110",
+    "created_at": "2026-06-22T07:23:03.859751",
+    "updated_at": "2026-06-22T07:23:03.859751"
+  }
+]

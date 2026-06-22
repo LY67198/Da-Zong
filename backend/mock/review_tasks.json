@@ -1,0 +1,62 @@
+[
+  {
+    "contract_id": "CT-0001",
+    "status": "待开始",
+    "total_clauses": 6,
+    "completed_clauses": 0,
+    "high_risk_count": 0,
+    "medium_risk_count": 0,
+    "low_risk_count": 0,
+    "id": "review_tasks-E69B0334",
+    "created_at": "2026-06-22T07:20:54.435965",
+    "updated_at": "2026-06-22T07:20:54.435965"
+  },
+  {
+    "contract_id": "CT-0001",
+    "status": "待开始",
+    "total_clauses": 6,
+    "completed_clauses": 0,
+    "high_risk_count": 0,
+    "medium_risk_count": 0,
+    "low_risk_count": 0,
+    "id": "review_tasks-C3B8F7EA",
+    "created_at": "2026-06-22T07:21:00.210989",
+    "updated_at": "2026-06-22T07:21:00.210989"
+  },
+  {
+    "contract_id": "CT-0001",
+    "status": "待开始",
+    "total_clauses": 6,
+    "completed_clauses": 0,
+    "high_risk_count": 0,
+    "medium_risk_count": 0,
+    "low_risk_count": 0,
+    "id": "review_tasks-C0330544",
+    "created_at": "2026-06-22T07:21:09.337911",
+    "updated_at": "2026-06-22T07:21:09.337911"
+  },
+  {
+    "contract_id": "CT-0001",
+    "status": "待开始",
+    "total_clauses": 6,
+    "completed_clauses": 0,
+    "high_risk_count": 0,
+    "medium_risk_count": 0,
+    "low_risk_count": 0,
+    "id": "review_tasks-02B9446A",
+    "created_at": "2026-06-22T07:22:15.083100",
+    "updated_at": "2026-06-22T07:22:15.083100"
+  },
+  {
+    "contract_id": "CT-0001",
+    "status": "已完成",
+    "total_clauses": 6,
+    "completed_clauses": 6,
+    "high_risk_count": 2,
+    "medium_risk_count": 1,
+    "low_risk_count": 0,
+    "id": "review_tasks-1CA37F1A",
+    "created_at": "2026-06-22T07:23:01.982531",
+    "updated_at": "2026-06-22T07:23:03.878281"
+  }
+]
