@@ -1,0 +1,62 @@
+<template>
+  <div>
+    <ReviewProgressBar />
+
+    <div v-if="store.results.length === 0 && !store.isRunning" class="text-center py-10">
+      <p v-if="!hasStarted" class="text-text-secondary text-[14px] mb-4">尚未开始审查</p>
+      <button
+        v-if="!hasStarted"
+        @click="startReview"
+        :disabled="starting"
+        class="px-5 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
+      >
+        {{ starting ? '启动中...' : '开始审查' }}
+      </button>
+      <p v-else class="text-text-placeholder text-[14px]">暂无审查数据</p>
+    </div>
+
+    <div v-else class="flex gap-6">
+      <div class="w-[38%] shrink-0">
+        <ClausePanel :selected-id="selected?.id" @select="selected = $event" />
+      </div>
+      <div class="flex-1">
+        <ReviewDetailPanel :result="selected" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { useReviewStore } from '../stores/review'
+import ReviewProgressBar from '../components/ReviewProgressBar.vue'
+import ClausePanel from '../components/ClausePanel.vue'
+import ReviewDetailPanel from '../components/ReviewDetailPanel.vue'
+
+const props = defineProps({ contractId: String })
+const store = useReviewStore()
+const selected = ref(null)
+const starting = ref(false)
+const hasStarted = ref(false)
+
+async function startReview() {
+  starting.value = true
+  try {
+    await store.startReview(props.contractId)
+    hasStarted.value = true
+  } finally {
+    starting.value = false
+  }
+}
+
+onMounted(async () => {
+  try {
+    await store.fetchResults(props.contractId)
+    if (store.results.length > 0) hasStarted.value = true
+  } catch { /* no results yet */ }
+})
+
+onBeforeUnmount(() => {
+  store.stopSSE()
+})
+</script>

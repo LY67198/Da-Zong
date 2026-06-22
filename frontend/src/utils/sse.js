@@ -1,0 +1,38 @@
+/**
+ * 连接到审查任务 SSE 流。
+ *
+ * @param {string} taskId - 审查任务 ID
+ * @param {object} callbacks - 事件回调
+ * @param {function} callbacks.onTaskStarted
+ * @param {function} callbacks.onClauseStarted
+ * @param {function} callbacks.onClauseCompleted
+ * @param {function} callbacks.onTaskCompleted
+ * @param {function} callbacks.onError
+ * @returns {{ close: function }}
+ */
+export function subscribeToReviewEvents(taskId, callbacks) {
+  const url = `/api/review-tasks/${taskId}/events`
+  const es = new EventSource(url)
+
+  es.addEventListener('task_started', (e) => {
+    callbacks.onTaskStarted?.(JSON.parse(e.data))
+  })
+  es.addEventListener('clause_started', (e) => {
+    callbacks.onClauseStarted?.(JSON.parse(e.data))
+  })
+  es.addEventListener('clause_completed', (e) => {
+    callbacks.onClauseCompleted?.(JSON.parse(e.data))
+  })
+  es.addEventListener('task_completed', (e) => {
+    callbacks.onTaskCompleted?.(JSON.parse(e.data))
+    es.close()
+  })
+  es.onerror = () => {
+    callbacks.onError?.()
+    es.close()
+  }
+
+  return {
+    close: () => es.close(),
+  }
+}
