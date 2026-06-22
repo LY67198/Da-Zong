@@ -6,6 +6,7 @@ Week 2 将引入 LangChain TextSplitter 替代正则拆分。
 
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import Optional
 
 from app.mock.data import store
@@ -48,6 +49,49 @@ def get_contract(contract_id: str) -> Optional[ContractResponse]:
     """
     item = store.get("contracts", contract_id)
     return ContractResponse(**item) if item else None
+
+
+def delete_contract(contract_id: str) -> bool:
+    """级联删除合同及其所有关联数据。
+
+    删除范围：
+    - 合同本身 (contracts)
+    - 条款 (clauses)
+    - 审查任务 (review_tasks)
+    - 审查结果 (review_results)
+    - 清单 (checklists)
+    - 报告任务 (report_tasks)
+    - 报告文件 (reports/ 目录)
+    - 审计日志 (audit_logs) — 保留不删
+
+    Args:
+        contract_id: 合同唯一标识
+
+    Returns:
+        是否成功删除
+    """
+    contract = store.get("contracts", contract_id)
+    if not contract:
+        return False
+
+    # 级联删除各表的关联记录
+    for table in ["clauses", "review_tasks", "review_results", "checklists", "report_tasks"]:
+        related = store.find(table, "contract_id", contract_id)
+        for item in related:
+            store.delete(table, item["id"])
+
+    # 删除对应的报告文件
+    report_tasks = store.find("report_tasks", "contract_id", contract_id)
+    reports_dir = Path(__file__).parent.parent.parent / "reports"
+    for rt in report_tasks:
+        fp = rt.get("file_path")
+        if fp:
+            fpath = Path(fp)
+            if fpath.exists():
+                fpath.unlink(missing_ok=True)
+
+    # 删除合同本身
+    return store.delete("contracts", contract_id)
 
 
 def list_contracts() -> list[ContractListItem]:
