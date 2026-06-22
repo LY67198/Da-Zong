@@ -126,8 +126,8 @@ JSON 格式：
 ])
 
 
-def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> list[dict]:
-    """使用 DeepSeek Chat + RAG 证据进行条款风险审查。
+async def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> list[dict]:
+    """使用 DeepSeek Chat + RAG 证据进行条款风险审查（异步）。
 
     失败时逐级回退：第一次 JSON 解析失败重试一次，仍失败则回退到关键词规则。
 
@@ -158,10 +158,10 @@ def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> lis
 
     chain = REVIEW_PROMPT | llm | StrOutputParser()
 
-    def _try_parse() -> dict | None:
+    async def _try_parse() -> dict | None:
         """尝试调用 LLM 并解析 JSON，失败返回 None。"""
         try:
-            raw = chain.invoke({
+            raw = await chain.ainvoke({
                 "clause_text": clause_text,
                 "clause_type": clause_type,
                 "evidence_text": evidence_text,
@@ -187,12 +187,12 @@ def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> lis
             return None
 
     # 第一次尝试
-    result = _try_parse()
+    result = await _try_parse()
     if result:
         return [result]
 
     # 重试一次
-    result = _try_parse()
+    result = await _try_parse()
     if result:
         return [result]
 
@@ -318,17 +318,15 @@ def _check_role_permission(reviewer_id: str, entity: dict, entity_type: str) -> 
             raise PermissionError(f"操作人 {reviewer_id}（{user_role}）无权限复核该清单项（{entity_role}）")
 
 
-def _build_evidence(clause_text: str, clause_type: str) -> list[EvidenceSource]:
+def _build_evidence(rag_results: list[dict]) -> list[EvidenceSource]:
     """从 RAG 检索结果构建 EvidenceSource 列表。
 
     Args:
-        clause_text: 条款原文
-        clause_type: 条款类型
+        rag_results: _retrieve_evidence 返回的知识片段列表
 
     Returns:
-        EvidenceSource 列表，RAG 未就绪或无结果时返回空列表
+        EvidenceSource 列表，无结果时返回空列表
     """
-    rag_results = _retrieve_evidence(clause_text, clause_type, top_k=3)
     if rag_results:
         return [
             EvidenceSource(
@@ -516,18 +514,19 @@ def update_review_result(
 # =====================================================================
 
 async def run_review_task(task_id: str) -> None:
-    """后台异步审查任务 — 逐条 RAG 检索 + LLM 审查并通过 SSE 推送事件。
+    """后台并发审查任务 — 多条条款同时 RAG 检索 + LLM 审查，通过 SSE 推送事件。
 
+    并发控制：使用 Semaphore(5) 限制同时进行的 LLM 调用数，避免 API 限流。
     执行流程:
     1. 获取任务和关联条款列表
     2. 发送 task_started SSE 事件
-    3. 逐条条款:
+    3. 并发处理所有条款（Semaphore 控制最多 5 条同时进行）:
        a. 发送 clause_started 事件
        b. RAG 检索相关知识片段
-       c. LLM (DeepSeek) 结合 RAG 证据进行风险审查
+       c. LLM (DeepSeek) 异步调用 ainvoke 进行风险审查
        d. JSON 解析失败时重试一次，仍失败则回退到关键词规则
        e. 取最高严重度风险作为结论
-       f. 持久化审查结果，更新进度统计
+       f. 持久化审查结果，加锁更新进度统计
        g. 发送 clause_completed 事件
     4. 生成角色审查清单
     5. 更新任务和合同状态为"已完成"
@@ -555,77 +554,95 @@ async def run_review_task(task_id: str) -> None:
             "total_clauses": len(clauses),
         })
 
-        high, medium, low = 0, 0, 0
+        # ── 并发控制 ──
+        semaphore = asyncio.Semaphore(5)  # 最多同时 5 条 LLM 调用
+        counter_lock = asyncio.Lock()      # 保护计数器和任务进度更新
+        counts = {"high": 0, "medium": 0, "low": 0, "completed": 0}
 
-        for clause in clauses:
-            # 通知前端：开始审查当前条款
-            await sse_manager.publish(task_id, "clause_started", {
-                "clause_id": clause["id"],
-                "clause_no": clause["clause_no"],
-                "clause_type": clause["clause_type"],
-            })
+        async def _process_clause(clause: dict) -> None:
+            """并发处理单条条款：RAG + LLM + 持久化 + SSE 推送。"""
+            async with semaphore:
+                # 通知前端：开始审查当前条款
+                await sse_manager.publish(task_id, "clause_started", {
+                    "clause_id": clause["id"],
+                    "clause_no": clause["clause_no"],
+                    "clause_type": clause["clause_type"],
+                })
 
-            # ── RAG 检索 + LLM 风险审查（Week 2）──
-            risks = _llm_review(
-                clause["original_text"], clause["clause_type"],
-                evidence=_retrieve_evidence(clause["original_text"], clause["clause_type"]),
-            )
-            if not risks:
-                risks = [_classify_default_risk(clause["clause_type"])]
+                try:
+                    # ── RAG 检索（只调一次，结果复用）──
+                    rag_results = _retrieve_evidence(
+                        clause["original_text"], clause["clause_type"],
+                    )
+                    # ── LLM 风险审查（异步，不阻塞其他协程）──
+                    risks = await _llm_review(
+                        clause["original_text"], clause["clause_type"],
+                        evidence=rag_results,
+                    )
+                except Exception:
+                    # 单条失败不影响其他条款，回退默认判定
+                    risks = [_classify_default_risk(clause["clause_type"])]
+                    rag_results = []
 
-            # 取最优先生效的风险项（按 HIGH > MEDIUM > LOW > NONE 排序）
-            risk_order = {RiskLevel.HIGH: 0, RiskLevel.MEDIUM: 1, RiskLevel.LOW: 2, RiskLevel.NONE: 3}
-            risks.sort(key=lambda r: risk_order.get(r["risk_level"], 99))
-            primary = risks[0]
+                if not risks:
+                    risks = [_classify_default_risk(clause["clause_type"])]
 
-            # ── 生成证据和清单 ──
-            evidence = _build_evidence(clause["original_text"], clause["clause_type"])
-            role_checklist = _build_role_checklist(clause["clause_type"], risks)
+                # 取最优先生效的风险项（按 HIGH > MEDIUM > LOW > NONE 排序）
+                risk_order = {RiskLevel.HIGH: 0, RiskLevel.MEDIUM: 1, RiskLevel.LOW: 2, RiskLevel.NONE: 3}
+                risks.sort(key=lambda r: risk_order.get(r["risk_level"], 99))
+                primary = risks[0]
 
-            # ── 持久化审查结果 ──
-            result = store.insert("review_results", {
-                "task_id": task_id,
-                "contract_id": contract_id,
-                "clause_id": clause["id"],
-                "clause_type": clause["clause_type"],
-                "risk_level": primary["risk_level"],
-                "risk_type": primary["risk_type"],
-                "issue_summary": primary["issue_summary"],
-                "compliance_basis": [e.model_dump(mode="json") for e in evidence],
-                "suggestion": primary["suggestion"],
-                "suggested_text": primary["suggested_text"],
-                "role_checklist": role_checklist.model_dump(mode="json"),
-                "need_human_review": primary["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM),
-                "human_status": None,
-            })
+                # ── 生成证据和清单 ──
+                evidence = _build_evidence(rag_results)
+                role_checklist = _build_role_checklist(clause["clause_type"], risks)
 
-            # ── 更新风险计数 ──
-            if primary["risk_level"] == RiskLevel.HIGH:
-                high += 1
-            elif primary["risk_level"] == RiskLevel.MEDIUM:
-                medium += 1
-            elif primary["risk_level"] == RiskLevel.LOW:
-                low += 1
+                # ── 持久化审查结果 ──
+                result = store.insert("review_results", {
+                    "task_id": task_id,
+                    "contract_id": contract_id,
+                    "clause_id": clause["id"],
+                    "clause_type": clause["clause_type"],
+                    "risk_level": primary["risk_level"],
+                    "risk_type": primary["risk_type"],
+                    "issue_summary": primary["issue_summary"],
+                    "compliance_basis": [e.model_dump(mode="json") for e in evidence],
+                    "suggestion": primary["suggestion"],
+                    "suggested_text": primary["suggested_text"],
+                    "role_checklist": role_checklist.model_dump(mode="json"),
+                    "need_human_review": primary["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM),
+                    "human_status": None,
+                })
 
-            # 更新任务统计进度
-            completed = store.count("review_results")
-            store.update("review_tasks", task_id, {
-                "completed_clauses": completed,
-                "high_risk_count": high,
-                "medium_risk_count": medium,
-                "low_risk_count": low,
-            })
+                # ── 加锁更新计数器和任务进度 ──
+                async with counter_lock:
+                    if primary["risk_level"] == RiskLevel.HIGH:
+                        counts["high"] += 1
+                    elif primary["risk_level"] == RiskLevel.MEDIUM:
+                        counts["medium"] += 1
+                    elif primary["risk_level"] == RiskLevel.LOW:
+                        counts["low"] += 1
+                    counts["completed"] += 1
 
-            # 通知前端：当前条款审查完成
-            await sse_manager.publish(task_id, "clause_completed", {
-                "clause_id": clause["id"],
-                "clause_no": clause["clause_no"],
-                "review_result_id": result["id"],
-                "risk_level": primary["risk_level"],
-                "risk_type": primary["risk_type"],
-                "issue_summary": primary["issue_summary"],
-                "suggestion": primary["suggestion"],
-            })
+                    store.update("review_tasks", task_id, {
+                        "completed_clauses": counts["completed"],
+                        "high_risk_count": counts["high"],
+                        "medium_risk_count": counts["medium"],
+                        "low_risk_count": counts["low"],
+                    })
+
+                # 通知前端：当前条款审查完成
+                await sse_manager.publish(task_id, "clause_completed", {
+                    "clause_id": clause["id"],
+                    "clause_no": clause["clause_no"],
+                    "review_result_id": result["id"],
+                    "risk_level": primary["risk_level"],
+                    "risk_type": primary["risk_type"],
+                    "issue_summary": primary["issue_summary"],
+                    "suggestion": primary["suggestion"],
+                })
+
+        # 并发执行所有条款
+        await asyncio.gather(*[_process_clause(c) for c in clauses])
 
         # ── 生成多角色审查清单 ──
         _generate_checklists(contract_id)
@@ -637,7 +654,7 @@ async def run_review_task(task_id: str) -> None:
             entity_id=task_id,
             actor_id="system",
             contract_id=contract_id,
-            new_value={"high_risk_count": high, "medium_risk_count": medium, "low_risk_count": low},
+            new_value={"high_risk_count": counts["high"], "medium_risk_count": counts["medium"], "low_risk_count": counts["low"]},
         )
 
         # ── 更新最终状态 ──
@@ -648,9 +665,9 @@ async def run_review_task(task_id: str) -> None:
         await sse_manager.publish(task_id, "task_completed", {
             "task_id": task_id,
             "contract_id": contract_id,
-            "high_risk_count": high,
-            "medium_risk_count": medium,
-            "low_risk_count": low,
+            "high_risk_count": counts["high"],
+            "medium_risk_count": counts["medium"],
+            "low_risk_count": counts["low"],
         })
     except Exception as e:
         store.update("review_tasks", task_id, {"status": ReviewTaskStatus.FAILED})
