@@ -135,3 +135,35 @@ def update_clause_type(clause_id: str, data: ClauseTypeUpdate) -> ClauseResponse
         raise HTTPException(status_code=404, detail="条款不存在")
     return result
 
+
+@router.delete("/{contract_id}")
+def delete_contract(contract_id: str) -> dict:
+    """级联删除合同及其所有关联数据。
+
+    审计日志保留不删，并记录 contract_deleted 事件。
+
+    Args:
+        contract_id: 合同唯一标识
+    """
+    from app.services.audit_service import audit_service
+    from app.schemas.audit import AuditEventType
+
+    contract = contract_service.get_contract(contract_id)
+    if not contract:
+        raise HTTPException(status_code=404, detail="合同不存在")
+
+    success = contract_service.delete_contract(contract_id)
+    if not success:
+        raise HTTPException(status_code=500, detail="删除失败")
+
+    # 审计埋点
+    audit_service.log_event(
+        event_type=AuditEventType.CONTRACT_DELETED,
+        entity_type="contract",
+        entity_id=contract_id,
+        actor_id="system",
+        contract_id=contract_id,
+    )
+
+    return {"deleted": True, "contract_id": contract_id}
+
