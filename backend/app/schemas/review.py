@@ -73,6 +73,7 @@ class ReviewTaskResponse(BaseModel):
 class ReviewResultUpdate(BaseModel):
     """人工复核更新请求体。"""
     human_status: str = Field(..., description="人工复核标记：已确认/误报/需修改/已修改")
+    reviewer_id: str = Field(..., description="复核人 ID")
     note: Optional[str] = Field(None, description="复核备注")
 
 

@@ -34,6 +34,7 @@ class ChecklistItemResponse(BaseModel):
 class ChecklistItemUpdate(BaseModel):
     """清单项复核更新请求体。"""
     status: ChecklistStatus = Field(..., description="更新后的复核状态")
+    reviewer_id: str = Field(..., description="复核人 ID")
     note: Optional[str] = Field(None, description="复核备注")
 
 
