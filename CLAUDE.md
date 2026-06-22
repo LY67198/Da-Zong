@@ -40,8 +40,10 @@ da-zong-project/          # 仓库根目录
       review/       # 审查引擎
       schemas/      # Pydantic 模型
       services/     # 业务逻辑层
-    mock/           # Mock JSON 数据文件
-    chroma/         # Chroma 持久化目录（CHROMA_PERSIST_DIR=chroma）
+    mock/           # Mock JSON 数据文件（10 张"表"）
+    chroma/         # Chroma 持久化目录
+    reports/        # 导出的审查报告文件
+    sample_contracts/  # 可上传的示例合同文件
     tests/
     .env
 
@@ -152,9 +154,10 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   - `retrieve()` 使用 `similarity_search_with_score` 返回真实相似度
   - `index_document()` 完成切分 → 向量化 → 入库全流程
 - **审查引擎** (`services/review_service.py`): `init_chat_model`（DeepSeek）+ RAG 证据注入
-  - `_llm_review()`: DeepSeek Chat + PromptTemplate + StrOutputParser → 结构化 JSON
+  - `_llm_review()`: DeepSeek Chat + PromptTemplate + StrOutputParser → 结构化 JSON（异步 `ainvoke`）
   - `_retrieve_evidence()`: 从 Chroma 检索相关知识片段
   - `_build_evidence()`: 真实向量检索结果替换 mock 随机数据
+  - `run_review_task()`: 并发审查 — `asyncio.gather` + `Semaphore(5)` 控制同时最多 5 条 LLM 调用
   - LLM/JSON 解析失败自动重试 1 次 → 回退 Week 1 关键词规则
 - **知识库服务** (`services/knowledge_service.py`): 接入真实 RAG 索引管线
 - **配置** (`core/config.py`): Chat 模型字段 `api_key`/`base_url`/`model`
@@ -245,12 +248,38 @@ cd frontend
 npm install
 npm run dev
 ```
-前端运行在 `http://127.0.0.1:5173`，后端需运行在 `http://127.0.0.1:8000`。
+前端运行在 `http://127.0.0.1:5173`（端口被占用时自动递增到 5174），后端需运行在 `http://127.0.0.1:8000`。
+
+### Mock 数据完整清单（2026-06-22）
+
+**10 张"表" + 2 个报告目录 = 完整 demo 数据集**
+
+```
+backend/
+  mock/
+    contracts.json          — 3 份合同（CT-0001 审查完成 + CT-0002 待解析 + 大唐电力 审查中）
+    clauses.json            — CT-0001(10条) + 大唐电力合约(41条) 的条款拆分
+    review_tasks.json       — 2 个审查任务（1 完成 + 1 审查中）
+    review_results.json     — 10 条预置 + LLM 实时生成的审查结果（含合规证据）
+    checklists.json         — 17 项预置 + LLM 实时生成的角色清单
+    audit_logs.json         — 6 条预置 + 运行时追加的审计日志
+    report_tasks.json       — 2 个预置 + 运行时创建的报告任务
+    users.json              — 4 个演示用户（法务/采购/财务/管理员）
+    knowledge_documents.json — 3 份知识文档，含完整正文，已索引
+  chroma/
+    chroma.sqlite3          — 385KB，4 个向量块（Qwen embedding → Chroma）
+  reports/
+    RP-001.md / RP-002.docx — 预生成的审查报告
+  sample_contracts/
+    钢材销售合同_宝钢热轧卷板.txt     — 可上传的钢材合同样例（含 3 高风险点）
+    铜精矿进口采购合同_江西铜业.txt   — 可上传的有色金属合同样例（含 2 高风险点）
+    煤炭采购合同_大唐电力.txt         — 可上传的煤炭合同样例（含 3 高风险点）
+```
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `f9273c0` — docs: update CLAUDE.md — Week 3 status and latest commit（2026-06-22）
+- 最新提交: `3afda13` — fix: SSE 审查进度数据对不上（2026-06-22）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
@@ -263,6 +292,9 @@ cp .env.example .env                        # 编辑 .env 填写千问和 DeepSe
 uv sync --dev
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
+
+> **注意:** 后端必须从 `backend/` 目录启动，否则 `.env` 文件无法加载。`config.py` 已使用绝对路径加载 `.env`。
+> 知识文档在首次启动后需通过 API `POST /api/knowledge/documents/{id}/index` 索引才能用于 RAG 检索。
 
 ## 端到端测试（2026-06-22）
 
@@ -277,6 +309,10 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | `create_contract` 未设置 `status` 默认值，POST 500 | `contract_service.py:32` | 插入时补齐 `status`、`raw_text` 字段 |
 | Word 报告 `dict.get(key, default)` 在值为 `None` 时不生效 | `report_service.py:321-328` | 改用 `or` 运算符确保非空字符串 |
 | `model_dump()` 未用 `mode="json"` | `contract_service.py`, `knowledge_service.py`, `review_service.py` (4 处) | 统一改为 `model_dump(mode="json")` |
+| `.env` 相对路径从 `backend/app/` 启动时找不到 | `core/config.py:33` | 改用 `Path(__file__).resolve()` 计算 `.env` 绝对路径 |
+| 前端报告导出 422 — 请求体缺 `generated_by` | `api.js:50`, `stores/reports.js:15`, `ReportsTab.vue:57-60` | `createReport` 链路补齐 `generated_by` 参数 |
+| 审查串行太慢 — 41 条款约 120s | `review_service.py:560` | 改为 `asyncio.gather` + `Semaphore(5)` 并发，降到 ~25s |
+| SSE 进度始终显示 0/0 — 事件字段名前后端不匹配 | `stores/review.js`, `sse.js`, `ReviewProgressBar.vue` | 前端 handler 对齐后端实际 SSE 数据格式，新增 statusMessage 实时反馈 |
 
 ## 代码注释与类型注解规范
 
