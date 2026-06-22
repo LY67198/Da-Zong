@@ -14,7 +14,8 @@
 | 后端 | Python 3.13 + FastAPI |
 | RAG 编排 | LangChain + LangChain-community |
 | 向量数据库 | Chroma |
-| 嵌入/对话模型 | 千问 (Qwen) |
+| 嵌入模型 | 千问 DashScope |
+| 对话模型 | DeepSeek（OpenAI 兼容接口） |
 | 流式输出 | SSE（后端 sse-starlette，前端 EventSource） |
 | 文档解析 | python-docx, pypdf |
 | 前端包管理 | pnpm |
@@ -69,10 +70,17 @@ docs/
 APP_ENV=local
 APP_HOST=127.0.0.1
 APP_PORT=8000
+
+# 千问嵌入模型（DashScope）
 QWEN_API_KEY=<千问 API Key>
 QWEN_EMBEDDING_MODEL=<千问嵌入模型>
-QWEN_CHAT_MODEL=<千问对话模型>
-CHROMA_PERSIST_DIR=storage/chroma
+
+# Chat 对话模型（DeepSeek / OpenAI 兼容接口）
+API_KEY=<Chat API Key>
+BASE_URL=<Chat Base URL>
+MODEL=<Chat Model Name>
+
+CHROMA_PERSIST_DIR=chroma
 MOCK_DATA_DIR=mock
 SSE_HEARTBEAT_SECONDS=15
 ```
@@ -109,19 +117,25 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | GET | `/api/review-tasks/{id}/events` | 订阅 SSE |
 | GET | `/api/contracts/{id}/review-results` | 查询审查结果 |
 | GET | `/api/contracts/{id}/checklists` | 查询角色清单 |
-| POST | `/api/knowledge/documents` | 导入知识文档 |
+| POST | `/api/knowledge/documents` | 创建知识文档 |
+| GET | `/api/knowledge/documents` | 知识文档列表 |
+| POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
+| POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
+| PATCH | `/api/review-results/{id}` | 人工复核结果 |
+| PATCH | `/api/checklists/{item_id}` | 更新清单项状态 |
 
 ## 三周开发计划
 
 - **Week 1** (06/22-06/28): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 ✅ 已完成
-- **Week 2** (06/29-07/05): RAG 知识库 + 多角色清单（Week 2 占位已就绪）
-- **Week 3** (07/06-07/12): 报告导出、人工复核、审计留痕、联调演示
+- **Week 2** (06/22-06/28): RAG 知识库 + LLM 审查引擎升级 ✅ 已完成
+- **Week 3** (06/29-07/05): 报告导出、人工复核、审计留痕、前端开发
 
 ## 当前状态
 
 ### 后端 Week 1（✅ 已完成）
 - 功能完整可用，运行在 `http://127.0.0.1:8000`
 - API 文档: `http://127.0.0.1:8000/docs`
+- 合同 CRUD、条款拆分（正则 + 关键词评分）、风险审查（规则模式库 + SSE 流式）
 - 全部 13 个 Python 文件已添加中文注释和完整类型注解（2026-06-22）:
   - `main.py`, `core/config.py`
   - `api/contracts.py`, `api/review.py`
@@ -129,19 +143,41 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   - `services/contract_service.py`, `services/review_service.py`, `services/sse_service.py`
   - `mock/data.py`, `mock/seed.py`
 
+### 后端 Week 2（✅ 已完成 — 2026-06-22）
+- **RAG 引擎** (`rag/engine.py`): `DashScopeEmbeddings`（千问）+ `Chroma` 向量库 + `RecursiveCharacterTextSplitter`
+  - `retrieve()` 使用 `similarity_search_with_score` 返回真实相似度
+  - `index_document()` 完成切分 → 向量化 → 入库全流程
+- **审查引擎** (`services/review_service.py`): `init_chat_model`（DeepSeek）+ RAG 证据注入
+  - `_llm_review()`: DeepSeek Chat + PromptTemplate + StrOutputParser → 结构化 JSON
+  - `_retrieve_evidence()`: 从 Chroma 检索相关知识片段
+  - `_build_evidence()`: 真实向量检索结果替换 mock 随机数据
+  - LLM/JSON 解析失败自动重试 1 次 → 回退 Week 1 关键词规则
+- **知识库服务** (`services/knowledge_service.py`): 接入真实 RAG 索引管线
+- **配置** (`core/config.py`): Chat 模型字段 `api_key`/`base_url`/`model`
+- 新增依赖: `dashscope`, `langchain-openai`
+
 ### 前端
 - 尚未开始
 
-### Week 2（待实现）
-- RAG 模块（`app/rag/engine.py`）和知识库服务（`app/services/knowledge_service.py`）已有占位
-- 知识库 API 路由（`app/api/knowledge.py`）和模型（`app/schemas/knowledge.py`）已定义
-
-### Week 3（待实现）
-- 报告导出、人工复核、审计留痕、联调演示
+### Week 3（待实现 — 06/29-07/05）
+- 报告导出、人工复核、审计留痕、前端开发、联调演示
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
+- 最新提交: `1d8271f` — Week 1 + Week 2 完整实现（2026-06-22）
+- 已排除 `.env`、`chroma/`、`storage/chroma/`、`.venv/`，克隆后按下方步骤即可运行
+
+### 他人拉取后启动步骤
+
+```bash
+git clone https://gitee.com/lingering-yesterday/da-zong-project.git
+cd da-zong-project && git checkout dev
+cd backend
+cp .env.example .env                        # 编辑 .env 填写千问和 DeepSeek API Key
+uv sync --dev
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
 
 ## 代码注释与类型注解规范
 
