@@ -201,8 +201,58 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   backend/app/services/review_service.py — 审计埋点 + 角色校验方法
 ```
 
-### 前端
-- 尚未开始
+### 前端（🔄 进行中 — 2026-06-22）
+
+**设计阶段 ✅ 完成，实现阶段 ⬜ 待执行**
+
+- 设计文档: `docs/superpowers/specs/2026-06-22-frontend-design.md`
+- 实现计划: `docs/superpowers/plans/2026-06-22-frontend.md`
+
+#### 设计决策
+- **风格:** Apple 风格 — 毛玻璃面板、柔和阴影，亮色低饱和
+- **色彩:** 页面底色 `#f5f5f7`，主强调 `#7ba5c4`（低饱和蓝），风险色系统
+- **字体:** system-ui / PingFang SC + SF Mono（等宽数字）
+- **三要素:** DESIGN_VARIANCE=5 / MOTION_INTENSITY=3 / VISUAL_DENSITY=4
+- **图标库:** @phosphor-icons/vue
+
+#### 实现计划（16 个任务，全部待执行）
+
+| # | 任务 | 状态 |
+|---|---|---|
+| 1 | 脚手架初始化 (Vite + Tailwind + Vue3) | ⬜ |
+| 2 | API 工具层 + SSE 助手 | ⬜ |
+| 3 | Pinia Stores (7 个) | ⬜ |
+| 4 | 路由 + AppLayout + Sidebar | ⬜ |
+| 5 | 共享组件 (Toast/EmptyState/Skeleton) | ⬜ |
+| 6 | 合同列表页 + ContractCard + SearchBar | ⬜ |
+| 7 | 新建合同页 | ⬜ |
+| 8 | 合同详情壳 + Tab 框架 + InfoBar | ⬜ |
+| 9 | 条款 Tab (分栏浏览) | ⬜ |
+| 10 | 审查结果 Tab (SSE 实时 + 复核) | ⬜ |
+| 11 | 角色清单 Tab (三角色切换) | ⬜ |
+| 12 | 报告 Tab + 报告中心 | ⬜ |
+| 13 | 知识库页 (上传+索引) | ⬜ |
+| 14 | 审计日志页 (筛选+分页) | ⬜ |
+| 15 | NotFoundPage | ⬜ |
+| 16 | 端到端验证 | ⬜ |
+
+#### 路由设计
+| 路由 | 页面 |
+|---|---|
+| `/contracts` | 合同列表（首页） |
+| `/contracts/new` | 新建合同 |
+| `/contracts/:id` | 合同详情 + 4 个 Tab (条款/审查结果/角色清单/报告) |
+| `/knowledge` | 知识库管理 |
+| `/reports` | 报告中心 |
+| `/audit-logs` | 审计日志 |
+
+#### 下次启动步骤
+```bash
+cd frontend
+pnpm install
+pnpm dev --host 127.0.0.1 --port 5173
+```
+继续从实现计划 Task 1 开始执行。
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
