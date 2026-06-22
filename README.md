@@ -56,7 +56,7 @@ da-zong-project/
 │   │   │   └── report.py
 │   │   ├── rag/engine.py             # RAG 引擎 (LangChain + Chroma)
 │   │   └── mock/                     # Mock 数据持久化
-│   │       ├── data.py               # JSON 文件存储
+│   │       ├── data.py               # 异步 JSON 文件存储（内存缓存 + 异步刷盘）
 │   │       └── seed.py               # 演示种子数据
 │   ├── mock/                         # Mock JSON 数据文件
 │   ├── chroma/                       # Chroma 向量库持久化目录
@@ -274,3 +274,5 @@ SSE_HEARTBEAT_SECONDS=15
 | Week 1 | 06/22 - 06/28 | 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 |
 | Week 2 | 06/29 - 07/05 | RAG 知识库 + LLM 审查引擎升级 |
 | Week 3 | 07/06 - 07/12 | 报告导出、人工复核、审计留痕、前端全栈开发 |
+
+**性能优化（2026-06-22）：** MockDataStore 重写为异步内存缓存（AsyncMockDataStore），41 条条款审查从 230s 降至 51s（4.5x），进度实时可见。

@@ -292,7 +292,8 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `5a6c619` — feat: add delete button and confirmation modal to ContractCard（2026-06-22）
+- 最新提交: `1f6e59e` — feat: add progress_update SSE handler for real-time review progress（2026-06-22）
+- 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
@@ -326,6 +327,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | 前端报告导出 422 — 请求体缺 `generated_by` | `api.js:50`, `stores/reports.js:15`, `ReportsTab.vue:57-60` | `createReport` 链路补齐 `generated_by` 参数 |
 | 审查串行太慢 — 41 条款约 120s | `review_service.py:560` | 改为 `asyncio.gather` + `Semaphore(5)` 并发，降到 ~25s |
 | SSE 进度始终显示 0/0 — 事件字段名前后端不匹配 | `stores/review.js`, `sse.js`, `ReviewProgressBar.vue` | 前端 handler 对齐后端实际 SSE 数据格式，新增 statusMessage 实时反馈 |
+| MockDataStore 同步 I/O 阻塞事件循环 — 41 条款审查 230s | `mock/data.py`（全局） | 重写为 AsyncMockDataStore：内存缓存 + asyncio.Lock + asyncio.to_thread 异步刷盘，降至 51s（4.5x）；LLM model 单例化 + 30s 超时 |
 
 ## 代码注释与类型注解规范
 
