@@ -639,6 +639,7 @@ async def run_review_task(task_id: str) -> None:
                     "risk_type": primary["risk_type"],
                     "issue_summary": primary["issue_summary"],
                     "suggestion": primary["suggestion"],
+                    "suggested_text": primary["suggested_text"],
                 })
 
         # 并发执行所有条款

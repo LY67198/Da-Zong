@@ -27,9 +27,9 @@ export function subscribeToReviewEvents(taskId, callbacks) {
     callbacks.onTaskCompleted?.(JSON.parse(e.data))
     es.close()
   })
-  es.onerror = () => {
-    callbacks.onError?.()
-    es.close()
+  es.onerror = (e) => {
+    callbacks.onError?.(e.type)
+    // 不主动 close，让浏览器重连或由 store 控制生命周期
   }
 
   return {
