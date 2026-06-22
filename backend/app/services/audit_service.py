@@ -16,7 +16,7 @@ class AuditService:
 
     TABLE = "audit_logs"
 
-    def log_event(
+    async def log_event(
         self,
         event_type: AuditEventType,
         entity_type: str,
@@ -42,7 +42,7 @@ class AuditService:
         Returns:
             创建的审计日志
         """
-        item = store.insert(self.TABLE, {
+        item = await store.insert(self.TABLE, {
             "event_type": event_type.value,
             "entity_type": entity_type,
             "entity_id": entity_id,
@@ -55,7 +55,7 @@ class AuditService:
         })
         return AuditLog(**item)
 
-    def get_logs(
+    async def get_logs(
         self,
         contract_id: Optional[str] = None,
         entity_type: Optional[str] = None,
@@ -79,7 +79,7 @@ class AuditService:
         Returns:
             匹配的审计日志列表（按时间倒序）
         """
-        items = store.all(self.TABLE)
+        items = await store.all(self.TABLE)
 
         if contract_id:
             items = [i for i in items if i.get("contract_id") == contract_id]

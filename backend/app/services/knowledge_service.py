@@ -7,29 +7,29 @@ from app.schemas.knowledge import (
 )
 
 
-def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
-    item = store.insert("knowledge_documents", data.model_dump(mode="json"))
+async def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
+    item = await store.insert("knowledge_documents", data.model_dump(mode="json"))
     item.setdefault("indexed", False)
     item.setdefault("chunk_count", 0)
     return KnowledgeDocumentResponse(**item)
 
 
-def get_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
-    item = store.get("knowledge_documents", doc_id)
+async def get_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
+    item = await store.get("knowledge_documents", doc_id)
     return KnowledgeDocumentResponse(**item) if item else None
 
 
-def list_documents() -> list[KnowledgeDocumentResponse]:
-    items = store.all("knowledge_documents")
+async def list_documents() -> list[KnowledgeDocumentResponse]:
+    items = await store.all("knowledge_documents")
     return [KnowledgeDocumentResponse(**item) for item in items]
 
 
-def set_document_text(doc_id: str, text: str) -> Optional[KnowledgeDocumentResponse]:
-    store.update("knowledge_documents", doc_id, {"raw_text": text})
-    return get_document(doc_id)
+async def set_document_text(doc_id: str, text: str) -> Optional[KnowledgeDocumentResponse]:
+    await store.update("knowledge_documents", doc_id, {"raw_text": text})
+    return await get_document(doc_id)
 
 
-def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
+async def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
     """使用 LangChain TextSplitter + Qwen Embedding + Chroma 完成向量化索引。
 
     执行流程：
@@ -45,7 +45,7 @@ def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
     """
     from app.rag.engine import rag_engine
 
-    doc = store.get("knowledge_documents", doc_id)
+    doc = await store.get("knowledge_documents", doc_id)
     if not doc:
         return None
     raw = doc.get("raw_text", "")
@@ -59,8 +59,8 @@ def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
         source_type=doc.get("source_type", ""),
         chunks=[raw],
     )
-    store.update("knowledge_documents", doc_id, {
+    await store.update("knowledge_documents", doc_id, {
         "indexed": True,
         "chunk_count": chunk_count,
     })
-    return get_document(doc_id)
+    return await get_document(doc_id)
