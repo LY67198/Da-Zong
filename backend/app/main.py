@@ -13,6 +13,8 @@ from app.core.config import settings
 from app.api.contracts import router as contracts_router
 from app.api.review import router as review_router
 from app.api.knowledge import router as knowledge_router
+from app.api.audit import router as audit_router
+from app.api.report import router as report_router
 from app.mock.seed import seed_demo_data
 from app.rag.engine import rag_engine
 
@@ -47,6 +49,8 @@ app.add_middleware(
 app.include_router(contracts_router)
 app.include_router(review_router)
 app.include_router(knowledge_router)
+app.include_router(audit_router)
+app.include_router(report_router)
 
 
 @app.get("/api/health")
