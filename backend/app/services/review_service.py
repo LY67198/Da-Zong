@@ -27,6 +27,30 @@ from app.schemas.checklist import ChecklistItemResponse, Role, ChecklistStatus
 
 
 # =====================================================================
+# 模块级 LLM 单例（避免每条条款重复创建 init_chat_model）
+# =====================================================================
+
+_llm_model = None
+_model_lock = asyncio.Lock()
+
+
+async def _get_llm():
+    """获取或初始化 DeepSeek Chat 模型实例（单例，只创建一次）。"""
+    global _llm_model
+    if _llm_model is None and settings.api_key and settings.base_url:
+        async with _model_lock:
+            if _llm_model is None:
+                _llm_model = init_chat_model(
+                    model=settings.model,
+                    model_provider="openai",
+                    api_key=settings.api_key,
+                    base_url=settings.base_url,
+                    temperature=0.1,
+                )
+    return _llm_model
+
+
+# =====================================================================
 # 风险模式规则库
 # =====================================================================
 
@@ -129,7 +153,7 @@ JSON 格式：
 async def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> list[dict]:
     """使用 DeepSeek Chat + RAG 证据进行条款风险审查（异步）。
 
-    失败时逐级回退：第一次 JSON 解析失败重试一次，仍失败则回退到关键词规则。
+    失败时逐级回退：超时 → 重试 → 回退到关键词规则。
 
     Args:
         clause_text: 条款原文
@@ -144,28 +168,21 @@ async def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) 
         for e in evidence
     ]) if evidence else "未检索到直接相关知识依据，请基于合同审查一般原则进行判断。"
 
-    # 校验 API 配置：无有效 key 时直接走规则兜底
-    if not settings.api_key or not settings.base_url:
+    # 获取 LLM 单例
+    llm = await _get_llm()
+    if not llm:
         return _match_risks(clause_text, clause_type)
-
-    llm = init_chat_model(
-        model=settings.model,
-        model_provider="openai",
-        api_key=settings.api_key,
-        base_url=settings.base_url,
-        temperature=0.1,
-    )
 
     chain = REVIEW_PROMPT | llm | StrOutputParser()
 
     async def _try_parse() -> dict | None:
-        """尝试调用 LLM 并解析 JSON，失败返回 None。"""
+        """尝试调用 LLM 并解析 JSON，30s 超时。"""
         try:
-            raw = await chain.ainvoke({
+            raw = await asyncio.wait_for(chain.ainvoke({
                 "clause_text": clause_text,
                 "clause_type": clause_type,
                 "evidence_text": evidence_text,
-            })
+            }), timeout=30)
             # 清理可能的 markdown 代码块包裹
             raw = raw.strip()
             if raw.startswith("```"):
@@ -183,7 +200,7 @@ async def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) 
                 "suggestion": result.get("suggestion", ""),
                 "suggested_text": result.get("suggested_text", ""),
             }
-        except Exception:
+        except (asyncio.TimeoutError, Exception):
             return None
 
     # 第一次尝试
@@ -279,7 +296,7 @@ def _classify_default_risk(clause_type: str) -> dict:
     }
 
 
-def _check_role_permission(reviewer_id: str, entity: dict, entity_type: str) -> None:
+async def _check_role_permission(reviewer_id: str, entity: dict, entity_type: str) -> None:
     """校验操作人是否有权限复核该实体，无权限时抛出 PermissionError。
 
     法务 (USER-001): 只可复核关联 legal 清单的结果/清单项
@@ -298,7 +315,7 @@ def _check_role_permission(reviewer_id: str, entity: dict, entity_type: str) -> 
     if reviewer_id == "USER-004":
         return  # 管理员可复核全部
 
-    user = store.get("users", reviewer_id)
+    user = await store.get("users", reviewer_id)
     if not user:
         raise PermissionError(f"操作人 {reviewer_id} 不存在")
 
@@ -386,7 +403,7 @@ def _build_role_checklist(clause_type: str, risks: list[dict]) -> RoleChecklistR
 # 审查任务管理
 # =====================================================================
 
-def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
+async def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
     """创建审查任务。
 
     前置条件：合同存在且至少有一条已拆分条款。
@@ -397,14 +414,22 @@ def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
     Returns:
         审查任务对象，合同不存在或无条款时返回 None
     """
-    contract = store.get("contracts", contract_id)
+    contract = await store.get("contracts", contract_id)
     if not contract:
         return None
-    clauses = store.find("clauses", "contract_id", contract_id)
+    clauses = await store.find("clauses", "contract_id", contract_id)
     if not clauses:
         return None
 
-    task = store.insert("review_tasks", {
+    # ── 清理旧审查数据 ──
+    old_results = await store.find("review_results", "contract_id", contract_id)
+    for r in old_results:
+        await store.delete("review_results", r["id"])
+    old_checklists = await store.find("checklists", "contract_id", contract_id)
+    for c in old_checklists:
+        await store.delete("checklists", c["id"])
+
+    task = await store.insert("review_tasks", {
         "contract_id": contract_id,
         "status": ReviewTaskStatus.PENDING,
         "total_clauses": len(clauses),
@@ -414,10 +439,10 @@ def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
         "low_risk_count": 0,
     })
     # 更新合同状态为"审查中"
-    store.update("contracts", contract_id, {"status": "审查中"})
+    await store.update("contracts", contract_id, {"status": "审查中"})
 
     # ── 审计埋点 ──
-    audit_service.log_event(
+    await audit_service.log_event(
         event_type=AuditEventType.TASK_CREATED,
         entity_type="review_task",
         entity_id=task["id"],
@@ -429,7 +454,7 @@ def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
     return ReviewTaskResponse(**task)
 
 
-def get_review_task(task_id: str) -> Optional[ReviewTaskResponse]:
+async def get_review_task(task_id: str) -> Optional[ReviewTaskResponse]:
     """按 ID 查询审查任务。
 
     Args:
@@ -438,11 +463,11 @@ def get_review_task(task_id: str) -> Optional[ReviewTaskResponse]:
     Returns:
         审查任务对象，不存在时返回 None
     """
-    task = store.get("review_tasks", task_id)
+    task = await store.get("review_tasks", task_id)
     return ReviewTaskResponse(**task) if task else None
 
 
-def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
+async def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
     """查询合同的所有审查结果。
 
     Args:
@@ -451,11 +476,11 @@ def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
     Returns:
         审查结果列表
     """
-    items = store.find("review_results", "contract_id", contract_id)
+    items = await store.find("review_results", "contract_id", contract_id)
     return [ReviewResultResponse(**item) for item in items]
 
 
-def update_review_result(
+async def update_review_result(
     result_id: str,
     human_status: str,
     reviewer_id: str,
@@ -478,12 +503,12 @@ def update_review_result(
     if human_status not in ("已确认", "误报", "需修改", "已修改"):
         return None
 
-    current = store.get("review_results", result_id)
+    current = await store.get("review_results", result_id)
     if not current:
         return None
 
     # ── 角色权限校验 ──
-    _check_role_permission(reviewer_id, current, "review_result")
+    await _check_role_permission(reviewer_id, current, "review_result")
 
     old_status = current.get("human_status")
     old_note = current.get("note")
@@ -491,12 +516,12 @@ def update_review_result(
     updates: dict = {"human_status": human_status}
     if note:
         updates["note"] = note
-    item = store.update("review_results", result_id, updates)
+    item = await store.update("review_results", result_id, updates)
     if not item:
         return None
 
     # ── 审计埋点 ──
-    audit_service.log_event(
+    await audit_service.log_event(
         event_type=AuditEventType.REVIEW_RESULT_UPDATED,
         entity_type="review_result",
         entity_id=result_id,
@@ -535,19 +560,19 @@ async def run_review_task(task_id: str) -> None:
     Args:
         task_id: 审查任务唯一标识
     """
-    task = store.get("review_tasks", task_id)
+    task = await store.get("review_tasks", task_id)
     if not task:
         return
 
     contract_id: str = task["contract_id"]
     try:
         clauses = sorted(
-            store.find("clauses", "contract_id", contract_id),
+            await store.find("clauses", "contract_id", contract_id),
             key=lambda x: x["clause_no"],
         )
 
         # 更新任务状态 → 审查中
-        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.RUNNING})
+        await store.update("review_tasks", task_id, {"status": ReviewTaskStatus.RUNNING})
         await sse_manager.publish(task_id, "task_started", {
             "task_id": task_id,
             "contract_id": contract_id,
@@ -597,7 +622,7 @@ async def run_review_task(task_id: str) -> None:
                 role_checklist = _build_role_checklist(clause["clause_type"], risks)
 
                 # ── 持久化审查结果 ──
-                result = store.insert("review_results", {
+                result = await store.insert("review_results", {
                     "task_id": task_id,
                     "contract_id": contract_id,
                     "clause_id": clause["id"],
@@ -623,11 +648,19 @@ async def run_review_task(task_id: str) -> None:
                         counts["low"] += 1
                     counts["completed"] += 1
 
-                    store.update("review_tasks", task_id, {
+                    await store.update("review_tasks", task_id, {
                         "completed_clauses": counts["completed"],
                         "high_risk_count": counts["high"],
                         "medium_risk_count": counts["medium"],
                         "low_risk_count": counts["low"],
+                    })
+
+                    await sse_manager.publish(task_id, "progress_update", {
+                        "completed": counts["completed"],
+                        "total": len(clauses),
+                        "high": counts["high"],
+                        "medium": counts["medium"],
+                        "low": counts["low"],
                     })
 
                 # 通知前端：当前条款审查完成
@@ -645,11 +678,15 @@ async def run_review_task(task_id: str) -> None:
         # 并发执行所有条款
         await asyncio.gather(*[_process_clause(c) for c in clauses])
 
+        # ── 刷写持久化数据 ──
+        await store.flush("review_results")
+        await store.flush("review_tasks")
+
         # ── 生成多角色审查清单 ──
-        _generate_checklists(contract_id)
+        await _generate_checklists(contract_id)
 
         # ── 审计埋点：审查完成 ──
-        audit_service.log_event(
+        await audit_service.log_event(
             event_type=AuditEventType.TASK_COMPLETED,
             entity_type="review_task",
             entity_id=task_id,
@@ -659,8 +696,8 @@ async def run_review_task(task_id: str) -> None:
         )
 
         # ── 更新最终状态 ──
-        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.COMPLETED})
-        store.update("contracts", contract_id, {"status": "审查完成"})
+        await store.update("review_tasks", task_id, {"status": ReviewTaskStatus.COMPLETED})
+        await store.update("contracts", contract_id, {"status": "审查完成"})
 
         # 通知前端：审查任务完成
         await sse_manager.publish(task_id, "task_completed", {
@@ -671,9 +708,9 @@ async def run_review_task(task_id: str) -> None:
             "low_risk_count": counts["low"],
         })
     except Exception as e:
-        store.update("review_tasks", task_id, {"status": ReviewTaskStatus.FAILED})
-        store.update("contracts", contract_id, {"status": "审查失败"})
-        audit_service.log_event(
+        await store.update("review_tasks", task_id, {"status": ReviewTaskStatus.FAILED})
+        await store.update("contracts", contract_id, {"status": "审查失败"})
+        await audit_service.log_event(
             event_type=AuditEventType.TASK_FAILED,
             entity_type="review_task",
             entity_id=task_id,
@@ -691,7 +728,7 @@ async def run_review_task(task_id: str) -> None:
 # 审查清单生成 & 查询
 # =====================================================================
 
-def _generate_checklists(contract_id: str) -> None:
+async def _generate_checklists(contract_id: str) -> None:
     """从审查结果汇总生成多角色审查清单。
 
     遍历所有审查结果，将其中的 role_checklist 展开为独立的清单项记录，
@@ -700,19 +737,19 @@ def _generate_checklists(contract_id: str) -> None:
     Args:
         contract_id: 合同唯一标识
     """
-    results = store.find("review_results", "contract_id", contract_id)
+    results = await store.find("review_results", "contract_id", contract_id)
 
     # 清除旧清单（每次审查重新生成）
-    old_items = store.find("checklists", "contract_id", contract_id)
+    old_items = await store.find("checklists", "contract_id", contract_id)
     for c in old_items:
-        store.delete("checklists", c["id"])
+        await store.delete("checklists", c["id"])
 
     for result in results:
         role_ref: dict = result.get("role_checklist", {})
         for role_key in ("legal", "procurement", "finance"):
             items: list[str] = role_ref.get(role_key, [])
             for item_text in items:
-                store.insert("checklists", {
+                await store.insert("checklists", {
                     "contract_id": contract_id,
                     "role": role_key,
                     "item": item_text,
@@ -723,7 +760,7 @@ def _generate_checklists(contract_id: str) -> None:
                 })
 
 
-def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
+async def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
     """查询合同的多角色审查清单，按 legal/procurement/finance 分组。
 
     Args:
@@ -732,7 +769,7 @@ def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
     Returns:
         {"legal": [...], "procurement": [...], "finance": [...]}
     """
-    items = store.find("checklists", "contract_id", contract_id)
+    items = await store.find("checklists", "contract_id", contract_id)
     result: dict[str, list[ChecklistItemResponse]] = {"legal": [], "procurement": [], "finance": []}
     for item in items:
         role = item.get("role", "")
@@ -741,7 +778,7 @@ def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
     return result
 
 
-def update_checklist_item(
+async def update_checklist_item(
     item_id: str,
     status: str,
     reviewer_id: str,
@@ -761,12 +798,12 @@ def update_checklist_item(
     Raises:
         PermissionError: 操作人无权限
     """
-    current = store.get("checklists", item_id)
+    current = await store.get("checklists", item_id)
     if not current:
         return None
 
     # ── 角色权限校验 ──
-    _check_role_permission(reviewer_id, current, "checklist")
+    await _check_role_permission(reviewer_id, current, "checklist")
 
     old_status = current.get("status")
     old_note = current.get("note")
@@ -774,12 +811,12 @@ def update_checklist_item(
     updates: dict = {"status": status}
     if note:
         updates["note"] = note
-    item = store.update("checklists", item_id, updates)
+    item = await store.update("checklists", item_id, updates)
     if not item:
         return None
 
     # ── 审计埋点 ──
-    audit_service.log_event(
+    await audit_service.log_event(
         event_type=AuditEventType.CHECKLIST_UPDATED,
         entity_type="checklist",
         entity_id=item_id,
