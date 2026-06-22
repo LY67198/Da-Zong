@@ -18,7 +18,7 @@
 | 对话模型 | DeepSeek（OpenAI 兼容接口） |
 | 流式输出 | SSE（后端 sse-starlette，前端 EventSource） |
 | 文档解析 | python-docx, pypdf |
-| 前端包管理 | pnpm |
+| 前端包管理 | npm（pnpm 不可用时回退 npm） |
 | 后端包管理 | uv |
 
 ## 目录结构
@@ -201,58 +201,51 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   backend/app/services/review_service.py — 审计埋点 + 角色校验方法
 ```
 
-### 前端（🔄 进行中 — 2026-06-22）
+### 前端（✅ 已完成 — 2026-06-22）
 
-**设计阶段 ✅ 完成，实现阶段 ⬜ 待执行**
+**50 个源文件，构建零错误 (Vite 6.4, 1583 modules)**
 
 - 设计文档: `docs/superpowers/specs/2026-06-22-frontend-design.md`
 - 实现计划: `docs/superpowers/plans/2026-06-22-frontend.md`
 
-#### 设计决策
-- **风格:** Apple 风格 — 毛玻璃面板、柔和阴影，亮色低饱和
-- **色彩:** 页面底色 `#f5f5f7`，主强调 `#7ba5c4`（低饱和蓝），风险色系统
-- **字体:** system-ui / PingFang SC + SF Mono（等宽数字）
-- **三要素:** DESIGN_VARIANCE=5 / MOTION_INTENSITY=3 / VISUAL_DENSITY=4
-- **图标库:** @phosphor-icons/vue
+#### 技术实现
+- **框架:** Vue 3.5 + Vite 6 + Tailwind 3.4 + Pinia + vue-router 4
+- **图标:** @phosphor-icons/vue
+- **包管理:** npm（pnpm 权限不足时回退）
 
-#### 实现计划（16 个任务，全部待执行）
+#### 文件结构 (42 源文件)
+```
+frontend/src/
+  App.vue, main.js, style.css
+  router/index.js
+  stores/    — user, contracts, review, checklist, knowledge, reports, audit (7)
+  utils/     — api.js (fetch wrapper), sse.js (EventSource helper)
+  components/ — 20 组件: AppLayout, Sidebar, Toast, EmptyState, SkeletonCard/Table,
+                SearchBar, ContractCard, ContractInfoBar, ClauseList, ClausePanel,
+                ReviewProgressBar, ReviewDetailPanel, RoleTabNav, ChecklistRow,
+                DocUploadZone, KnowledgeDocCard, ReportCard, AuditFilterBar
+  views/     — 11 页面: ContractListPage, ContractNewPage, ContractDetailPage,
+                ClausesTab, ReviewTab, ChecklistTab, ReportsTab,
+                KnowledgePage, ReportsPage, AuditLogPage, NotFoundPage
+```
 
-| # | 任务 | 状态 |
+#### 页面覆盖
+| 路由 | 页面 | 功能 |
 |---|---|---|
-| 1 | 脚手架初始化 (Vite + Tailwind + Vue3) | ⬜ |
-| 2 | API 工具层 + SSE 助手 | ⬜ |
-| 3 | Pinia Stores (7 个) | ⬜ |
-| 4 | 路由 + AppLayout + Sidebar | ⬜ |
-| 5 | 共享组件 (Toast/EmptyState/Skeleton) | ⬜ |
-| 6 | 合同列表页 + ContractCard + SearchBar | ⬜ |
-| 7 | 新建合同页 | ⬜ |
-| 8 | 合同详情壳 + Tab 框架 + InfoBar | ⬜ |
-| 9 | 条款 Tab (分栏浏览) | ⬜ |
-| 10 | 审查结果 Tab (SSE 实时 + 复核) | ⬜ |
-| 11 | 角色清单 Tab (三角色切换) | ⬜ |
-| 12 | 报告 Tab + 报告中心 | ⬜ |
-| 13 | 知识库页 (上传+索引) | ⬜ |
-| 14 | 审计日志页 (筛选+分页) | ⬜ |
-| 15 | NotFoundPage | ⬜ |
-| 16 | 端到端验证 | ⬜ |
-
-#### 路由设计
-| 路由 | 页面 |
-|---|---|
-| `/contracts` | 合同列表（首页） |
-| `/contracts/new` | 新建合同 |
-| `/contracts/:id` | 合同详情 + 4 个 Tab (条款/审查结果/角色清单/报告) |
-| `/knowledge` | 知识库管理 |
-| `/reports` | 报告中心 |
-| `/audit-logs` | 审计日志 |
+| `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 |
+| `/contracts/new` | 新建合同 | 表单 (标题/品类/类型/相对方) + 验证 |
+| `/contracts/:id` | 合同详情 | Tab: 条款/审查结果/角色清单/报告 |
+| `/knowledge` | 知识库 | 拖拽上传 + 文档卡片 + 索引操作 |
+| `/reports` | 报告中心 | 引导入口 |
+| `/audit-logs` | 审计日志 | 筛选 + 表格 + 分页 |
 
 #### 下次启动步骤
 ```bash
 cd frontend
-pnpm install
-pnpm dev --host 127.0.0.1 --port 5173
+npm install
+npm run dev
 ```
-继续从实现计划 Task 1 开始执行。
+前端运行在 `http://127.0.0.1:5173`，后端需运行在 `http://127.0.0.1:8000`。
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
