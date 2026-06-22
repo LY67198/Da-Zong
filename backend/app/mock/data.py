@@ -1,12 +1,12 @@
-"""Mock JSON 数据持久化层 — MVP 阶段的线程安全 JSON 文件存储。
+"""Mock JSON 数据持久化层 — MVP 阶段的异步内存缓存 + JSON 文件存储。
 
-使用 JSON 文件模拟数据库表，每张"表"对应 mock/ 目录下 {name}.json 文件。
-提供 CRUD 操作和种子数据初始化，所有写操作受 threading.Lock 保护。
+数据主存在内存 dict 中，读写均为 O(1) 内存操作。
+写操作通过 asyncio.to_thread 异步刷盘，不阻塞事件循环。
 """
 
 import json
+import asyncio
 import uuid
-import threading
 from pathlib import Path
 from datetime import datetime
 from typing import Any
@@ -14,233 +14,160 @@ from typing import Any
 from app.core.config import settings
 
 
-class MockDataStore:
-    """线程安全的 JSON 文件数据存储。
+class AsyncMockDataStore:
+    """异步 JSON 文件数据存储，内存缓存 + Write-Back 刷盘策略。
 
-    MVP 阶段替代 PostgreSQL/MySQL，数据按表名分文件存储在 mock/ 目录下。
-    每个表有独立的线程锁，保证并发写入安全。
-    ID 格式: {表名前缀}-{8位随机hex}，如 contracts-A1B2C3D4。
+    启动时一次性加载所有 JSON 到内存，读操作无锁直接返回，
+    写操作修改内存缓存后立即标记脏表，后台异步刷盘。
     """
 
-    # 类级别锁字典：每个表一个 Lock
-    _locks: dict[str, threading.Lock] = {}
-
     def __init__(self) -> None:
-        """初始化存储目录（不存在则创建）。"""
+        """初始化存储目录和缓存结构。"""
         self._dir: Path = settings.mock_dir
         self._dir.mkdir(parents=True, exist_ok=True)
+        self._cache: dict[str, list[dict[str, Any]]] = {}
+        self._locks: dict[str, asyncio.Lock] = {}
+        self._dirty: set[str] = set()
 
-    def _lock(self, name: str) -> threading.Lock:
-        """获取指定表的线程锁（不存在则创建）。
-
-        Args:
-            name: 表名
-
-        Returns:
-            对应表的 threading.Lock 实例
-        """
+    def _lock(self, name: str) -> asyncio.Lock:
+        """获取指定表的异步锁（不存在则创建）。"""
         if name not in self._locks:
-            self._locks[name] = threading.Lock()
+            self._locks[name] = asyncio.Lock()
         return self._locks[name]
 
     def _path(self, name: str) -> Path:
-        """获取指定表的 JSON 文件路径。
-
-        Args:
-            name: 表名
-
-        Returns:
-            Path 对象，如 mock/contracts.json
-        """
+        """获取指定表的 JSON 文件路径。"""
         return self._dir / f"{name}.json"
 
-    def _read(self, name: str) -> list[dict[str, Any]]:
-        """读取指定表的全部数据。
+    # ── 生命周期 ──
 
-        Args:
-            name: 表名
+    async def load_all(self) -> None:
+        """一次性加载所有 JSON 文件到内存缓存（启动时调用）。"""
+        for path in self._dir.glob("*.json"):
+            name = path.stem
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    self._cache[name] = json.load(f)
+            except (json.JSONDecodeError, IOError):
+                self._cache[name] = []
 
-        Returns:
-            字典列表，文件不存在时返回空列表
-        """
+    async def flush_all(self) -> None:
+        """强制刷新所有脏表到磁盘（关停时调用）。"""
+        for name in list(self._dirty):
+            await self._flush_one(name)
+
+    async def flush(self, name: str) -> None:
+        """刷新指定表到磁盘（关键业务节点调用）。"""
+        if name in self._dirty:
+            await self._flush_one(name)
+
+    async def _flush_one(self, name: str) -> None:
+        """将指定表通过线程池写回 JSON 文件，不阻塞事件循环。"""
         path = self._path(name)
-        if not path.exists():
-            return []
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+        data = self._cache.get(name, [])
+        await asyncio.to_thread(self._write_file, path, data)
+        self._dirty.discard(name)
 
-    def _write(self, name: str, data: list[dict[str, Any]]) -> None:
-        """覆写指定表的全部数据到文件。
-
-        Args:
-            name: 表名
-            data: 待写入的数据列表
-        """
-        path = self._path(name)
+    @staticmethod
+    def _write_file(path: Path, data: list[dict[str, Any]]) -> None:
+        """同步写文件（在线程池中执行）。"""
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
 
+    def _mark_dirty(self, name: str) -> None:
+        """标记表为脏（需刷盘）。"""
+        self._dirty.add(name)
+
+    async def _ensure_loaded(self, name: str) -> None:
+        """确保指定表已加载到缓存。"""
+        if name not in self._cache:
+            await self.load_all()
+
     # ── 公开 CRUD 操作 ──
 
-    def all(self, name: str) -> list[dict[str, Any]]:
-        """查询表中全部记录。
+    async def all(self, name: str) -> list[dict[str, Any]]:
+        """查询表中全部记录。"""
+        await self._ensure_loaded(name)
+        return self._cache.get(name, [])
 
-        Args:
-            name: 表名
-
-        Returns:
-            全部记录的字典列表
-        """
-        with self._lock(name):
-            return self._read(name)
-
-    def get(self, name: str, id_: str) -> dict[str, Any] | None:
-        """按 ID 查询单条记录。
-
-        Args:
-            name: 表名
-            id_: 记录 ID
-
-        Returns:
-            匹配的字典，未找到时返回 None
-        """
-        with self._lock(name):
-            for item in self._read(name):
-                if item.get("id") == id_:
-                    return item
+    async def get(self, name: str, id_: str) -> dict[str, Any] | None:
+        """按 ID 查询单条记录。"""
+        await self._ensure_loaded(name)
+        for item in self._cache.get(name, []):
+            if item.get("id") == id_:
+                return item
         return None
 
-    def find(self, name: str, key: str, value: Any) -> list[dict[str, Any]]:
-        """按指定字段值筛选记录列表。
+    async def find(self, name: str, key: str, value: Any) -> list[dict[str, Any]]:
+        """按指定字段值筛选记录列表。"""
+        await self._ensure_loaded(name)
+        return [item for item in self._cache.get(name, []) if item.get(key) == value]
 
-        Args:
-            name: 表名
-            key: 字段名
-            value: 字段值
-
-        Returns:
-            匹配的字典列表
-        """
-        with self._lock(name):
-            return [item for item in self._read(name) if item.get(key) == value]
-
-    def insert(self, name: str, item: dict[str, Any]) -> dict[str, Any]:
-        """插入一条新记录。
-
-        自动生成 ID（未提供时）和时间戳。
-
-        Args:
-            name: 表名
-            item: 待插入的字典
-
-        Returns:
-            插入后的完整记录（含自动生成的 id、created_at、updated_at）
-        """
-        if "id" not in item:
-            item["id"] = self._gen_id(name)
-        now = datetime.utcnow().isoformat()
-        item.setdefault("created_at", now)
-        item.setdefault("updated_at", now)
-        with self._lock(name):
-            data = self._read(name)
-            data.append(item)
-            self._write(name, data)
+    async def insert(self, name: str, item: dict[str, Any]) -> dict[str, Any]:
+        """插入一条新记录（自动生成 ID 和时间戳）。"""
+        await self._ensure_loaded(name)
+        async with self._lock(name):
+            if "id" not in item:
+                item["id"] = self._gen_id(name)
+            now = datetime.utcnow().isoformat()
+            item.setdefault("created_at", now)
+            item.setdefault("updated_at", now)
+            self._cache.setdefault(name, []).append(item)
+            self._mark_dirty(name)
         return item
 
-    def update(self, name: str, id_: str, updates: dict[str, Any]) -> dict[str, Any] | None:
-        """按 ID 更新一条记录的部分字段。
-
-        自动更新 updated_at 时间戳。
-
-        Args:
-            name: 表名
-            id_: 记录 ID
-            updates: 待更新的字段字典
-
-        Returns:
-            更新后的完整记录，未找到时返回 None
-        """
-        updates["updated_at"] = datetime.utcnow().isoformat()
-        with self._lock(name):
-            data = self._read(name)
-            for item in data:
+    async def update(self, name: str, id_: str, updates: dict[str, Any]) -> dict[str, Any] | None:
+        """按 ID 更新一条记录的部分字段。"""
+        await self._ensure_loaded(name)
+        async with self._lock(name):
+            updates["updated_at"] = datetime.utcnow().isoformat()
+            for item in self._cache.get(name, []):
                 if item.get("id") == id_:
                     item.update(updates)
-                    self._write(name, data)
+                    self._mark_dirty(name)
                     return item
         return None
 
-    def delete(self, name: str, id_: str) -> bool:
-        """按 ID 删除一条记录。
-
-        Args:
-            name: 表名
-            id_: 记录 ID
-
-        Returns:
-            是否成功删除
-        """
-        with self._lock(name):
-            data = self._read(name)
+    async def delete(self, name: str, id_: str) -> bool:
+        """按 ID 删除一条记录。"""
+        await self._ensure_loaded(name)
+        async with self._lock(name):
+            data = self._cache.get(name, [])
             new_data = [item for item in data if item.get("id") != id_]
             if len(new_data) < len(data):
-                self._write(name, new_data)
+                self._cache[name] = new_data
+                self._mark_dirty(name)
                 return True
         return False
 
-    def count(self, name: str) -> int:
-        """统计表中记录总数。
-
-        Args:
-            name: 表名
-
-        Returns:
-            记录数量
-        """
-        return len(self.all(name))
+    async def count(self, name: str) -> int:
+        """统计表中记录总数。"""
+        items = await self.all(name)
+        return len(items)
 
     def _gen_id(self, prefix: str) -> str:
-        """生成唯一 ID：{prefix}-{8位大写随机hex}。
-
-        Args:
-            prefix: 表名前缀，如 "contracts"
-
-        Returns:
-            生成的 ID，如 "contracts-A1B2C3D4"
-        """
+        """生成唯一 ID：{prefix}-{8位大写随机hex}。"""
         short = uuid.uuid4().hex[:8].upper()
         return f"{prefix}-{short}"
 
     def gen_id(self, prefix: str) -> str:
-        """公开的 ID 生成方法（供外部预生成 ID 使用）。
-
-        Args:
-            prefix: 表名前缀
-
-        Returns:
-            生成的唯一 ID
-        """
+        """公开的 ID 生成方法（供外部预生成 ID 使用）。"""
         return self._gen_id(prefix)
 
     # ── 种子数据 ──
 
-    def seed_if_empty(self, name: str, items: list[dict[str, Any]]) -> None:
-        """仅在表为空时插入种子数据。
-
-        自动补全每条记录的 id 和时间戳。
-
-        Args:
-            name: 表名
-            items: 种子数据列表
-        """
-        with self._lock(name):
-            if not self._read(name):
+    async def seed_if_empty(self, name: str, items: list[dict[str, Any]]) -> None:
+        """仅在表为空时插入种子数据。"""
+        async with self._lock(name):
+            await self._ensure_loaded(name)
+            if not self._cache.get(name, []):
                 for item in items:
                     item.setdefault("id", self._gen_id(name))
                     item.setdefault("created_at", datetime.utcnow().isoformat())
                     item.setdefault("updated_at", datetime.utcnow().isoformat())
-                self._write(name, items)
+                self._cache[name] = items
+                self._mark_dirty(name)
 
 
-# 全局 MockDataStore 单例 — 所有 service 层通过此实例操作数据
-store = MockDataStore()
+# 全局 AsyncMockDataStore 单例
+store = AsyncMockDataStore()
