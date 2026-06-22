@@ -23,6 +23,7 @@ export const api = {
     form.append('file', file)
     return fetch(`${BASE}/contracts/${id}/upload`, { method: 'POST', body: form }).then(r => r.json())
   },
+  deleteContract: (id) => request(`/contracts/${id}`, { method: 'DELETE' }),
   getClauses: (id) => request(`/contracts/${id}/clauses`),
 
   // ── 审查 ──
@@ -47,11 +48,15 @@ export const api = {
   indexDocument: (docId) => request(`/knowledge/documents/${docId}/index`, { method: 'POST' }),
 
   // ── 报告 ──
-  createReport: (contractId, format) =>
-    request(`/contracts/${contractId}/reports`, { method: 'POST', body: JSON.stringify({ format }) }),
+  createReport: (contractId, format, generatedBy) =>
+    request(`/contracts/${contractId}/reports`, { method: 'POST', body: JSON.stringify({ format, generated_by: generatedBy }) }),
   getReportStatus: (id) => request(`/reports/${id}`),
   getReportDownloadUrl: (id) => `${BASE}/reports/${id}/download`,
   getContractReports: (contractId) => request(`/contracts/${contractId}/reports`),
+  getAllReports: (params = {}) => {
+    const qs = new URLSearchParams(params).toString()
+    return request(`/reports${qs ? `?${qs}` : ''}`)
+  },
 
   // ── 审计 ──
   getAuditLogs: (params = {}) => {
