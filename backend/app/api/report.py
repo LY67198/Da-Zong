@@ -32,6 +32,31 @@ async def create_report(contract_id: str, data: ReportCreate) -> ReportTaskRespo
     return task
 
 
+@router.get("/api/reports")
+def list_all_reports(
+    limit: int = 20,
+    offset: int = 0,
+    status: Optional[str] = None,
+    contract_id: Optional[str] = None,
+) -> dict:
+    """获取全局报告聚合数据（报告仪表盘）。
+
+    可选查询参数：
+    - limit/offset: 分页
+    - status: 按状态筛选（已完成/处理中/失败）
+    - contract_id: 按合同 ID 筛选
+
+    Returns:
+        {"stats": {...}, "items": [...]}
+    """
+    return report_service.get_all_reports(
+        limit=limit,
+        offset=offset,
+        status_filter=status,
+        contract_id_filter=contract_id,
+    )
+
+
 @router.get("/api/reports/{task_id}", response_model=ReportTaskResponse)
 def get_report_task(task_id: str) -> ReportTaskResponse:
     """查询报告任务状态。
