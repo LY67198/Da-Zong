@@ -22,7 +22,7 @@ async def create_review_task(contract_id: str) -> ReviewTaskResponse:
     Args:
         contract_id: 合同唯一标识
     """
-    task = review_service.create_review_task(contract_id)
+    task = await review_service.create_review_task(contract_id)
     if not task:
         raise HTTPException(status_code=404, detail="合同不存在或无条款可审查")
 
@@ -34,13 +34,13 @@ async def create_review_task(contract_id: str) -> ReviewTaskResponse:
 
 
 @router.get("/api/review-tasks/{task_id}", response_model=ReviewTaskResponse)
-def get_review_task(task_id: str) -> ReviewTaskResponse:
+async def get_review_task(task_id: str) -> ReviewTaskResponse:
     """按 ID 查询审查任务的当前状态和进度。
 
     Args:
         task_id: 审查任务唯一标识
     """
-    task = review_service.get_review_task(task_id)
+    task = await review_service.get_review_task(task_id)
     if not task:
         raise HTTPException(status_code=404, detail="审查任务不存在")
     return task
@@ -71,17 +71,17 @@ async def stream_review_events(task_id: str) -> StreamingResponse:
 
 
 @router.get("/api/contracts/{contract_id}/review-results", response_model=list[ReviewResultResponse])
-def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
+async def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
     """查询合同的所有条款审查结果。
 
     Args:
         contract_id: 合同唯一标识
     """
-    return review_service.get_review_results(contract_id)
+    return await review_service.get_review_results(contract_id)
 
 
 @router.patch("/api/review-results/{result_id}", response_model=ReviewResultResponse)
-def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResultResponse:
+async def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResultResponse:
     """更新审查结果的人工复核状态（含角色权限校验）。
 
     操作人权限不足时返回 403，human_status 无效时返回 400。
@@ -94,7 +94,7 @@ def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResu
         raise HTTPException(status_code=400, detail="无效的 human_status，应为：已确认/误报/需修改/已修改")
 
     try:
-        result = review_service.update_review_result(
+        result = await review_service.update_review_result(
             result_id, data.human_status, data.reviewer_id, data.note,
         )
     except PermissionError as e:
@@ -106,17 +106,17 @@ def update_review_result(result_id: str, data: ReviewResultUpdate) -> ReviewResu
 
 
 @router.get("/api/contracts/{contract_id}/checklists")
-def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
+async def get_checklists(contract_id: str) -> dict[str, list[ChecklistItemResponse]]:
     """查询合同的多角色审查清单（按 legal/procurement/finance 分组）。
 
     Args:
         contract_id: 合同唯一标识
     """
-    return review_service.get_checklists(contract_id)
+    return await review_service.get_checklists(contract_id)
 
 
 @router.patch("/api/checklists/{item_id}", response_model=ChecklistItemResponse)
-def update_checklist_item(item_id: str, data: ChecklistItemUpdate) -> ChecklistItemResponse:
+async def update_checklist_item(item_id: str, data: ChecklistItemUpdate) -> ChecklistItemResponse:
     """更新审查清单项的复核状态（含角色权限校验）。
 
     操作人权限不足时返回 403。
@@ -126,7 +126,7 @@ def update_checklist_item(item_id: str, data: ChecklistItemUpdate) -> ChecklistI
         data: 包含 status、reviewer_id 和可选 note 的请求体
     """
     try:
-        result = review_service.update_checklist_item(
+        result = await review_service.update_checklist_item(
             item_id, data.status.value, data.reviewer_id, data.note,
         )
     except PermissionError as e:

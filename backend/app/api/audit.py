@@ -11,7 +11,7 @@ router = APIRouter(tags=["audit"])
 
 
 @router.get("/api/audit-logs", response_model=list[AuditLog])
-def get_audit_logs(
+async def get_audit_logs(
     contract_id: Optional[str] = Query(None, description="按合同 ID 筛选"),
     entity_type: Optional[str] = Query(None, description="按实体类型筛选：review_task/review_result/checklist/report"),
     event_type: Optional[str] = Query(None, description="按事件类型筛选"),
@@ -20,7 +20,7 @@ def get_audit_logs(
     offset: int = Query(0, ge=0, description="跳过条数"),
 ) -> list[AuditLog]:
     """查询审计日志，支持按合同、实体类型、事件类型、操作人多维筛选。"""
-    return audit_service.get_logs(
+    return await audit_service.get_logs(
         contract_id=contract_id,
         entity_type=entity_type,
         event_type=event_type,

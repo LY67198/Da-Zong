@@ -10,49 +10,49 @@ router = APIRouter(prefix="/api/contracts", tags=["contracts"])
 
 
 @router.post("", response_model=ContractResponse, status_code=201)
-def create_contract(data: ContractCreate) -> ContractResponse:
+async def create_contract(data: ContractCreate) -> ContractResponse:
     """创建新合同。
 
     请求体包含合同名称、商品品类、合同类型和相对方，
     返回完整合同对象，状态初始为"待解析"。
     """
-    return contract_service.create_contract(data)
+    return await contract_service.create_contract(data)
 
 
 @router.get("", response_model=list[ContractListItem])
-def list_contracts() -> list[ContractListItem]:
+async def list_contracts() -> list[ContractListItem]:
     """获取合同列表。
 
     按创建时间倒序排列，每条包含风险数量摘要。
     """
-    return contract_service.list_contracts()
+    return await contract_service.list_contracts()
 
 
 @router.get("/{contract_id}", response_model=ContractResponse)
-def get_contract(contract_id: str) -> ContractResponse:
+async def get_contract(contract_id: str) -> ContractResponse:
     """按 ID 查询合同详情。
 
     Args:
         contract_id: 合同唯一标识
     """
-    c = contract_service.get_contract(contract_id)
+    c = await contract_service.get_contract(contract_id)
     if not c:
         raise HTTPException(status_code=404, detail="合同不存在")
     return c
 
 
 @router.post("/{contract_id}/text", response_model=ContractResponse)
-def set_contract_text(contract_id: str, data: ContractTextInput) -> ContractResponse:
+async def set_contract_text(contract_id: str, data: ContractTextInput) -> ContractResponse:
     """粘贴合同纯文本并触发条款拆分。
 
     Args:
         contract_id: 合同唯一标识
         data: 包含 text 字段的请求体
     """
-    c = contract_service.get_contract(contract_id)
+    c = await contract_service.get_contract(contract_id)
     if not c:
         raise HTTPException(status_code=404, detail="合同不存在")
-    result = contract_service.set_contract_text(contract_id, data.text)
+    result = await contract_service.set_contract_text(contract_id, data.text)
     if not result:
         raise HTTPException(status_code=500, detail="文本设置失败")
     return result
@@ -71,7 +71,7 @@ async def upload_contract_file(contract_id: str, file: UploadFile = File(...)) -
         contract_id: 合同唯一标识
         file: 上传的文件对象
     """
-    c = contract_service.get_contract(contract_id)
+    c = await contract_service.get_contract(contract_id)
     if not c:
         raise HTTPException(status_code=404, detail="合同不存在")
 
@@ -104,24 +104,24 @@ async def upload_contract_file(contract_id: str, file: UploadFile = File(...)) -
     if not text.strip():
         raise HTTPException(status_code=400, detail="未能从文件中提取到文本内容")
 
-    result = contract_service.set_contract_text(contract_id, text)
+    result = await contract_service.set_contract_text(contract_id, text)
     if not result:
         raise HTTPException(status_code=500, detail="文件处理失败")
     return result
 
 
 @router.get("/{contract_id}/clauses", response_model=list[ClauseResponse])
-def get_clauses(contract_id: str) -> list[ClauseResponse]:
+async def get_clauses(contract_id: str) -> list[ClauseResponse]:
     """查询合同拆分后的条款列表（按条款序号排序）。
 
     Args:
         contract_id: 合同唯一标识
     """
-    return contract_service.get_clauses(contract_id)
+    return await contract_service.get_clauses(contract_id)
 
 
 @router.patch("/clauses/{clause_id}/type", response_model=ClauseResponse)
-def update_clause_type(clause_id: str, data: ClauseTypeUpdate) -> ClauseResponse:
+async def update_clause_type(clause_id: str, data: ClauseTypeUpdate) -> ClauseResponse:
     """修改单条条款的类型分类。
 
     供人工复核时纠正自动分类错误。
@@ -130,14 +130,14 @@ def update_clause_type(clause_id: str, data: ClauseTypeUpdate) -> ClauseResponse
         clause_id: 条款唯一标识
         data: 包含修改后的 clause_type
     """
-    result = contract_service.update_clause_type(clause_id, data.clause_type.value)
+    result = await contract_service.update_clause_type(clause_id, data.clause_type.value)
     if not result:
         raise HTTPException(status_code=404, detail="条款不存在")
     return result
 
 
 @router.delete("/{contract_id}")
-def delete_contract(contract_id: str) -> dict:
+async def delete_contract(contract_id: str) -> dict:
     """级联删除合同及其所有关联数据。
 
     审计日志保留不删，并记录 contract_deleted 事件。
@@ -148,16 +148,16 @@ def delete_contract(contract_id: str) -> dict:
     from app.services.audit_service import audit_service
     from app.schemas.audit import AuditEventType
 
-    contract = contract_service.get_contract(contract_id)
+    contract = await contract_service.get_contract(contract_id)
     if not contract:
         raise HTTPException(status_code=404, detail="合同不存在")
 
-    success = contract_service.delete_contract(contract_id)
+    success = await contract_service.delete_contract(contract_id)
     if not success:
         raise HTTPException(status_code=500, detail="删除失败")
 
     # 审计埋点
-    audit_service.log_event(
+    await audit_service.log_event(
         event_type=AuditEventType.CONTRACT_DELETED,
         entity_type="contract",
         entity_id=contract_id,

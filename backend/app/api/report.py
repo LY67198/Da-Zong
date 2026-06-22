@@ -24,17 +24,17 @@ async def create_report(contract_id: str, data: ReportCreate) -> ReportTaskRespo
         contract_id: 合同唯一标识
         data: 包含 format 和 generated_by 的请求体
     """
-    contract = store.get("contracts", contract_id)
+    contract = await store.get("contracts", contract_id)
     if not contract:
         raise HTTPException(status_code=404, detail="合同不存在")
 
-    task = report_service.create_report_task(contract_id, data.format, data.generated_by)
+    task = await report_service.create_report_task(contract_id, data.format, data.generated_by)
     asyncio.create_task(report_service.generate_report(task.id))
     return task
 
 
 @router.get("/api/reports")
-def list_all_reports(
+async def list_all_reports(
     limit: int = 20,
     offset: int = 0,
     status: Optional[str] = None,
@@ -50,7 +50,7 @@ def list_all_reports(
     Returns:
         {"stats": {...}, "items": [...]}
     """
-    return report_service.get_all_reports(
+    return await report_service.get_all_reports(
         limit=limit,
         offset=offset,
         status_filter=status,
@@ -59,20 +59,20 @@ def list_all_reports(
 
 
 @router.get("/api/reports/{task_id}", response_model=ReportTaskResponse)
-def get_report_task(task_id: str) -> ReportTaskResponse:
+async def get_report_task(task_id: str) -> ReportTaskResponse:
     """查询报告任务状态。
 
     Args:
         task_id: 报告任务唯一标识
     """
-    task = report_service.get_report_task(task_id)
+    task = await report_service.get_report_task(task_id)
     if not task:
         raise HTTPException(status_code=404, detail="报告任务不存在")
     return task
 
 
 @router.get("/api/reports/{task_id}/download")
-def download_report(task_id: str) -> FileResponse:
+async def download_report(task_id: str) -> FileResponse:
     """下载已生成的报告文件。
 
     仅当任务状态为"已完成"时可下载。
@@ -80,7 +80,7 @@ def download_report(task_id: str) -> FileResponse:
     Args:
         task_id: 报告任务唯一标识
     """
-    task = report_service.get_report_task(task_id)
+    task = await report_service.get_report_task(task_id)
     if not task:
         raise HTTPException(status_code=404, detail="报告任务不存在")
     if task.status.value != "已完成":
@@ -102,10 +102,10 @@ def download_report(task_id: str) -> FileResponse:
 
 
 @router.get("/api/contracts/{contract_id}/reports", response_model=list[ReportTaskResponse])
-def get_contract_reports(contract_id: str) -> list[ReportTaskResponse]:
+async def get_contract_reports(contract_id: str) -> list[ReportTaskResponse]:
     """查询合同的所有报告生成记录。
 
     Args:
         contract_id: 合同唯一标识
     """
-    return report_service.get_contract_reports(contract_id)
+    return await report_service.get_contract_reports(contract_id)
