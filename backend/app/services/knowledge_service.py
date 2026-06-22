@@ -30,8 +30,21 @@ def set_document_text(doc_id: str, text: str) -> Optional[KnowledgeDocumentRespo
 
 
 def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
-    """Placeholder: split document text and index into Chroma.
-    Full implementation in Week 2 with LangChain + Qwen Embedding + Chroma."""
+    """使用 LangChain TextSplitter + Qwen Embedding + Chroma 完成向量化索引。
+
+    执行流程：
+    1. 从 mock store 获取文档元数据和原文
+    2. 调用 rag_engine.index_document 进行切分、向量化和 Chroma 写入
+    3. 更新 mock store 中的索引状态
+
+    Args:
+        doc_id: 知识文档唯一标识
+
+    Returns:
+        更新后的文档对象，文档不存在/无内容时返回 None
+    """
+    from app.rag.engine import rag_engine
+
     doc = store.get("knowledge_documents", doc_id)
     if not doc:
         return None
@@ -39,11 +52,15 @@ def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
     if not raw:
         return None
 
-    # Week 2 TODO: LangChain TextSplitter → Qwen Embedding → Chroma VectorStore
-    # For now, mock: count chunks by paragraph
-    chunks = [p for p in raw.split("\n\n") if p.strip()]
+    # 调用 RAG 引擎完成切分 → 向量化 → Chroma 入库
+    chunk_count = rag_engine.index_document(
+        doc_id=doc_id,
+        title=doc.get("title", ""),
+        source_type=doc.get("source_type", ""),
+        chunks=[raw],
+    )
     store.update("knowledge_documents", doc_id, {
         "indexed": True,
-        "chunk_count": len(chunks),
+        "chunk_count": chunk_count,
     })
     return get_document(doc_id)
