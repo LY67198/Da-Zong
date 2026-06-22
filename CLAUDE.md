@@ -129,6 +129,8 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | GET | `/api/reports/{id}` | 查询报告任务状态 |
 | GET | `/api/reports/{id}/download` | 下载报告文件 |
 | GET | `/api/contracts/{id}/reports` | 该合同的所有报告记录 |
+| DELETE | `/api/contracts/{id}` | 级联删除合同 |
+| GET | `/api/reports` | 全局报告聚合（仪表盘） |
 
 ## 三周开发计划
 
@@ -166,10 +168,10 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 ### 后端 Week 3（✅ 已完成 — 2026-06-22）
 
 #### 审计留痕服务
-- **`schemas/audit.py`**: `AuditEventType` 枚举（6 种事件）+ `AuditLog` 模型
+- **`schemas/audit.py`**: `AuditEventType` 枚举（7 种事件）+ `AuditLog` 模型
 - **`services/audit_service.py`**: 追加写入 + 多条件筛选 + 分页查询
 - **`api/audit.py`**: `GET /api/audit-logs` 端点
-- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成
+- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成 + 合同删除
 - 存储: `mock/audit_logs.json`（只追加，不修改不删除）
 
 #### 人工复核增强
@@ -184,7 +186,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - **`services/report_service.py`**: 异步报告生成（`asyncio.create_task` fire-and-forget）
   - Markdown 简洁版: 合同概况 → 风险统计 → 高风险条款 → 角色清单摘要 → 证据来源
   - Word 完整版: 封面 + 合同概况 + 风险统计 + 逐条审查明细 + 角色审查清单 + 人工复核记录 + 证据来源清单（含分页）
-- **`api/report.py`**: POST 创建任务 / GET 查询状态 / GET 下载文件 / GET 合同报告列表
+- **`api/report.py`**: POST 创建任务 / GET 查询状态 / GET 下载文件 / GET 合同报告列表 / GET 全局聚合
 - 存储: `backend/reports/` 目录
 
 #### 新增/修改文件
@@ -203,6 +205,17 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   backend/app/api/review.py        — 角色校验 + 审计埋点 + note 修复
   backend/app/services/review_service.py — 审计埋点 + 角色校验方法
 ```
+
+#### 报告仪表盘 & 合同删除（✅ 已完成 — 2026-06-22）
+
+- **报告仪表盘** (`views/ReportsPage.vue`): 全局报告统计 + 筛选 + 列表
+  - 4 个统计卡片（总报告 / 已完成 / 处理中 / 失败），按状态和合同筛选
+  - 新增 `GET /api/reports` 聚合端点（`report_service.get_all_reports()`）
+- **合同删除** (`DELETE /api/contracts/{id}`): 级联删除合同及所有关联数据
+  - 删除范围：合同 + 条款 + 审查任务/结果 + 清单 + 报告任务/文件
+  - 审计日志保留 + 记录 `contract_deleted` 事件
+  - 前端：卡片 hover 删除按钮 + Teleport 确认弹窗
+- 涉及 10 个文件（6 后端 + 4 前端）
 
 ### 前端（✅ 已完成 — 2026-06-22）
 
@@ -235,11 +248,11 @@ frontend/src/
 #### 页面覆盖
 | 路由 | 页面 | 功能 |
 |---|---|---|
-| `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 |
+| `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 + 删除 |
 | `/contracts/new` | 新建合同 | 表单 (标题/品类/类型/相对方) + 验证 |
 | `/contracts/:id` | 合同详情 | Tab: 条款/审查结果/角色清单/报告 |
 | `/knowledge` | 知识库 | 拖拽上传 + 文档卡片 + 索引操作 |
-| `/reports` | 报告中心 | 引导入口 |
+| `/reports` | 报告仪表盘 | 统计卡片 + 筛选 + 报告列表 + 下载 |
 | `/audit-logs` | 审计日志 | 筛选 + 表格 + 分页 |
 
 #### 下次启动步骤
@@ -279,7 +292,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `3afda13` — fix: SSE 审查进度数据对不上（2026-06-22）
+- 最新提交: `5a6c619` — feat: add delete button and confirmation modal to ContractCard（2026-06-22）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
 
 ### 他人拉取后启动步骤
@@ -298,9 +311,9 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 ## 端到端测试（2026-06-22）
 
-- **后端**: 20 个 API 端点全部通过，LLM 审查引擎输出结构化结果（风险等级/建议/改写），三角色清单自动生成，报告 md/docx 双格式导出
+- **后端**: 20+ API 端点全部通过，LLM 审查引擎输出结构化结果（风险等级/建议/改写），三角色清单自动生成，报告 md/docx 双格式导出，合同级联删除 + 审计埋点
 - **前端**: Vite 构建零错误（1583 modules），7 条路由全部返回 200，API 代理正常
-- **测试覆盖**: 合同创建 → 文本录入 → 条款拆分 → LLM 审查 → SSE 流式 → 复核 + 角色校验 → 报告生成/下载 → 审计日志
+- **测试覆盖**: 合同创建 → 文本录入 → 条款拆分 → LLM 审查 → SSE 流式 → 复核 + 角色校验 → 报告生成/下载 → 报告仪表盘 → 合同删除 → 审计日志
 
 ### 测试中修复的 Bug
 
