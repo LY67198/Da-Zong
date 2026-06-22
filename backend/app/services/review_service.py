@@ -1,15 +1,21 @@
-"""风险审查引擎 — Week 1 基于规则的风险匹配 + SSE 流式任务执行器。
+"""风险审查引擎 — SSE 流式任务执行器 + LLM + RAG 增强审查。
 
 Week 1 MVP: 关键词模式匹配，无需 LLM 调用。
-Week 2 将替换为 LLM + RAG 审查，保留 SSE 任务框架。
+Week 2: DeepSeek Chat + RAG 证据注入审查 + 关键词规则兜底。
 """
 
 import asyncio
-import random
+import json
 from datetime import datetime
 from typing import Optional
 
+from langchain.chat_models import init_chat_model
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+from app.core.config import settings
 from app.mock.data import store
+from app.rag.engine import rag_engine
 from app.services.sse_service import sse_manager
 from app.schemas.review import (
     ReviewTaskResponse, ReviewTaskStatus, ReviewResultResponse,
@@ -78,6 +84,137 @@ RISK_PATTERNS: list[dict] = [
 
 
 # =====================================================================
+# LLM 审查 Prompt（Week 2: DeepSeek Chat + RAG 证据注入）
+# =====================================================================
+
+REVIEW_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", """你是一位资深大宗商品交易合同审查专家。请审查以下合同条款，识别风险点。
+
+审查要求：
+1. 参考提供的知识库证据进行判断
+2. 输出严格符合格式的 JSON
+3. 不要输出 JSON 以外的任何内容
+
+JSON 格式：
+{{
+    "risk_level": "高|中|低|无明显风险",
+    "risk_type": "风险类型名称",
+    "issue_summary": "问题说明",
+    "suggestion": "修改建议",
+    "suggested_text": "建议改写文本"
+}}
+
+风险等级定义：
+- 高：可能导致重大损失、违法违规、合同目的无法实现
+- 中：可能导致履约争议、付款争议或责任不清
+- 低：表述不够严谨但短期影响有限
+- 无明显风险：未发现明显问题
+
+如果未发现风险，risk_level 填"无明显风险"，risk_type 留空，issue_summary 填"未发现明显风险点"。
+"""),
+    ("user", """合同条款类型：{clause_type}
+
+条款原文：
+{clause_text}
+
+相关知识库证据：
+{evidence_text}
+
+请审查该条款并输出 JSON："""),
+])
+
+
+def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) -> list[dict]:
+    """使用 DeepSeek Chat + RAG 证据进行条款风险审查。
+
+    失败时逐级回退：第一次 JSON 解析失败重试一次，仍失败则回退到关键词规则。
+
+    Args:
+        clause_text: 条款原文
+        clause_type: 条款类型
+        evidence: RAG 检索返回的知识片段列表
+
+    Returns:
+        风险列表（单元素），格式与 _match_risks 兼容
+    """
+    evidence_text = "\n".join([
+        f"[{e.get('source_type', '')}] {e.get('source_title', '')}: {e.get('chunk_text', '')}"
+        for e in evidence
+    ]) if evidence else "未检索到直接相关知识依据，请基于合同审查一般原则进行判断。"
+
+    # 校验 API 配置：无有效 key 时直接走规则兜底
+    if not settings.api_key or not settings.base_url:
+        return _match_risks(clause_text, clause_type)
+
+    llm = init_chat_model(
+        model=settings.model,
+        model_provider="openai",
+        api_key=settings.api_key,
+        base_url=settings.base_url,
+        temperature=0.1,
+    )
+
+    chain = REVIEW_PROMPT | llm | StrOutputParser()
+
+    def _try_parse() -> dict | None:
+        """尝试调用 LLM 并解析 JSON，失败返回 None。"""
+        try:
+            raw = chain.invoke({
+                "clause_text": clause_text,
+                "clause_type": clause_type,
+                "evidence_text": evidence_text,
+            })
+            # 清理可能的 markdown 代码块包裹
+            raw = raw.strip()
+            if raw.startswith("```"):
+                raw = raw.split("\n", 1)[-1].rsplit("\n```", 1)[0]
+            result = json.loads(raw)
+
+            risk_level = result.get("risk_level", "无明显风险")
+            if risk_level not in ("高", "中", "低", "无明显风险"):
+                risk_level = "无明显风险"
+
+            return {
+                "risk_level": risk_level,
+                "risk_type": result.get("risk_type", ""),
+                "issue_summary": result.get("issue_summary", ""),
+                "suggestion": result.get("suggestion", ""),
+                "suggested_text": result.get("suggested_text", ""),
+            }
+        except Exception:
+            return None
+
+    # 第一次尝试
+    result = _try_parse()
+    if result:
+        return [result]
+
+    # 重试一次
+    result = _try_parse()
+    if result:
+        return [result]
+
+    # 兜底：回退到关键词规则
+    return _match_risks(clause_text, clause_type)
+
+
+def _retrieve_evidence(clause_text: str, clause_type: str, top_k: int = 3) -> list[dict]:
+    """从 RAG 知识库检索条款相关的证据片段。
+
+    Args:
+        clause_text: 条款原文（作为检索查询）
+        clause_type: 条款类型
+        top_k: 返回数量上限
+
+    Returns:
+        知识片段字典列表，RAG 未就绪时返回空列表
+    """
+    if not rag_engine.is_ready:
+        return []
+    return rag_engine.retrieve(query=clause_text, clause_type=clause_type, top_k=top_k)
+
+
+# =====================================================================
 # 风险匹配 & 辅助函数
 # =====================================================================
 
@@ -140,28 +277,29 @@ def _classify_default_risk(clause_type: str) -> dict:
     }
 
 
-def _generate_mock_evidence(clause_type: str, risk_type: str) -> list[EvidenceSource]:
-    """生成模拟的 RAG 证据来源（Week 1 mock）。
-
-    Week 2 将替换为真实的 Chroma 向量检索结果。
+def _build_evidence(clause_text: str, clause_type: str) -> list[EvidenceSource]:
+    """从 RAG 检索结果构建 EvidenceSource 列表。
 
     Args:
+        clause_text: 条款原文
         clause_type: 条款类型
-        risk_type: 风险类型
 
     Returns:
-        证据来源列表（无风险时为空白）
+        EvidenceSource 列表，RAG 未就绪或无结果时返回空列表
     """
-    if not risk_type:
-        return []
-    return [
-        EvidenceSource(
-            source_type="企业合同知识库",
-            source_title="大宗商品采购合同审查指引",
-            evidence_summary=f"关于'{risk_type}'的审查要点：相关条款应遵循公平原则和商业惯例。",
-            similarity=round(random.uniform(0.72, 0.95), 2),
-        )
-    ]
+    rag_results = _retrieve_evidence(clause_text, clause_type, top_k=3)
+    if rag_results:
+        return [
+            EvidenceSource(
+                source_type=r.get("source_type", ""),
+                source_title=r.get("source_title", ""),
+                evidence_summary=r.get("chunk_text", "")[:200],
+                similarity=r.get("similarity", 0.0),
+                chunk_id=r.get("chunk_id"),
+            )
+            for r in rag_results
+        ]
+    return []
 
 
 def _build_role_checklist(clause_type: str, risks: list[dict]) -> RoleChecklistRef:
@@ -294,17 +432,17 @@ def update_review_result(
 # =====================================================================
 
 async def run_review_task(task_id: str) -> None:
-    """后台异步审查任务 — 逐条审查条款并通过 SSE 推送事件。
+    """后台异步审查任务 — 逐条 RAG 检索 + LLM 审查并通过 SSE 推送事件。
 
     执行流程:
     1. 获取任务和关联条款列表
     2. 发送 task_started SSE 事件
     3. 逐条条款:
        a. 发送 clause_started 事件
-       b. 模拟 0.3s 处理延迟
-       c. 执行关键词风险匹配（无命中时使用默认判定）
-       d. 取最高严重度风险作为结论
-       e. 生成 mock 证据和角色清单
+       b. RAG 检索相关知识片段
+       c. LLM (DeepSeek) 结合 RAG 证据进行风险审查
+       d. JSON 解析失败时重试一次，仍失败则回退到关键词规则
+       e. 取最高严重度风险作为结论
        f. 持久化审查结果，更新进度统计
        g. 发送 clause_completed 事件
     4. 生成角色审查清单
@@ -342,11 +480,11 @@ async def run_review_task(task_id: str) -> None:
             "clause_type": clause["clause_type"],
         })
 
-        # 模拟 LLM 审查耗时（Week 2 将替换为真实 API 调用）
-        await asyncio.sleep(0.3)
-
-        # ── 风险匹配 ──
-        risks = _match_risks(clause["original_text"], clause["clause_type"])
+        # ── RAG 检索 + LLM 风险审查（Week 2）──
+        risks = _llm_review(
+            clause["original_text"], clause["clause_type"],
+            evidence=_retrieve_evidence(clause["original_text"], clause["clause_type"]),
+        )
         if not risks:
             risks = [_classify_default_risk(clause["clause_type"])]
 
@@ -356,7 +494,7 @@ async def run_review_task(task_id: str) -> None:
         primary = risks[0]
 
         # ── 生成证据和清单 ──
-        evidence = _generate_mock_evidence(clause["clause_type"], primary["risk_type"])
+        evidence = _build_evidence(clause["original_text"], clause["clause_type"])
         role_checklist = _build_role_checklist(clause["clause_type"], risks)
 
         # ── 持久化审查结果 ──
