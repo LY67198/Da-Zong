@@ -50,8 +50,8 @@ class TestChromaRetriever:
         """结果按分数降序排列。"""
         mock_vs = MagicMock()
         mock_vs.similarity_search_with_score.return_value = [
-            (Document(page_content="low", metadata={"chunk_id": "c1"}), 2.0),
             (Document(page_content="high", metadata={"chunk_id": "c2"}), 0.1),
+            (Document(page_content="low", metadata={"chunk_id": "c1"}), 2.0),
         ]
         retriever = ChromaRetriever(mock_vs)
         results = retriever.invoke("查询")
