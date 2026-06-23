@@ -1,7 +1,7 @@
 <template>
   <div class="max-h-[calc(100dvh-340px)] overflow-y-auto space-y-1 pr-2">
     <div
-      v-for="(result, idx) in store.results"
+      v-for="(result, idx) in filteredResults"
       :key="result.clause_id"
       @click="emit('select', result)"
       :class="[
@@ -47,12 +47,22 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { useUserStore } from '../stores/user'
 import { PhCircle, PhWarning, PhInfo } from '@phosphor-icons/vue'
 
 defineProps({ selectedId: String })
 const emit = defineEmits(['select'])
 const store = useReviewStore()
+const userStore = useUserStore()
+
+// 按当前角色过滤审查结果：管理员看全部，其他人只看有关联清单的结果
+const filteredResults = computed(() => {
+  if (userStore.currentUser.role === '管理员') return store.results
+  const roleKey = userStore.currentRoleKey
+  return store.results.filter(r => r.role_checklist?.[roleKey]?.length > 0)
+})
 
 function riskBadgeClass(level) {
   return {

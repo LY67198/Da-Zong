@@ -48,8 +48,8 @@
       </div>
     </div>
 
-    <!-- 人工复核按钮 -->
-    <div v-if="result.need_human_review" class="border-t border-black/5 pt-4">
+    <!-- 人工复核按钮 — 仅当前角色关联该审查结果时显示 -->
+    <div v-if="result.need_human_review && canReview" class="border-t border-black/5 pt-4">
       <h4 class="text-[13px] font-medium text-text-secondary mb-3">人工复核</h4>
       <div class="flex items-center gap-2">
         <button
@@ -76,12 +76,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { useChecklistStore } from '../stores/checklist'
 import { useUserStore } from '../stores/user'
 
 const props = defineProps({ result: Object })
 const store = useReviewStore()
+const checklistStore = useChecklistStore()
 const userStore = useUserStore()
 const submitting = ref(false)
 
@@ -90,6 +92,14 @@ const reviewOptions = [
   { value: '误报', label: '误报' },
   { value: '需修改', label: '需修改' },
 ]
+
+// 当前角色是否有关联此审查结果的清单项（管理员可见全部）
+const canReview = computed(() => {
+  if (!props.result?.role_checklist) return false
+  if (userStore.currentUser.role === '管理员') return true
+  const roleKey = userStore.currentRoleKey
+  return (props.result.role_checklist[roleKey]?.length > 0)
+})
 
 const riskBgClass = {
   '高': 'text-risk-high bg-risk-high/8',
@@ -105,6 +115,10 @@ async function handleReview(resultId, status) {
       human_status: status,
       reviewer_id: userStore.currentUser.id,
     })
+    // 后端自动联动清单，前端刷新清单数据
+    if (status === '已确认') {
+      await checklistStore.fetch(props.result.contract_id)
+    }
   } finally {
     submitting.value = false
   }

@@ -480,6 +480,40 @@ async def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
     return [ReviewResultResponse(**item) for item in items]
 
 
+async def _auto_confirm_checklist_items(review_result: dict, user_role: str) -> None:
+    """复核确认后自动将操作用户角色对应的清单项置为"已确认"。
+
+    根据 review_result 中的 role_checklist 找到匹配的 checklist 项，
+    将其状态从待确认 → 已确认，避免用户重复操作。
+
+    Args:
+        review_result: 审查结果数据
+        user_role: 操作人的英文角色键（legal/procurement/finance/admin）
+    """
+    role_checklist: dict = review_result.get("role_checklist", {})
+    contract_id: str = review_result.get("contract_id", "")
+
+    # 确定需要确认的角色列表
+    roles_to_confirm: list[str] = []
+    if user_role == "admin":
+        roles_to_confirm = ["legal", "procurement", "finance"]
+    elif user_role in ("legal", "procurement", "finance"):
+        roles_to_confirm = [user_role]
+
+    for role_key in roles_to_confirm:
+        target_items: list[str] = role_checklist.get(role_key, [])
+        if not target_items:
+            continue
+
+        # 查找匹配的清单项：contract_id + role + item 文本
+        all_checklists = await store.find("checklists", "contract_id", contract_id)
+        for c in all_checklists:
+            if c.get("role") != role_key:
+                continue
+            if c.get("item") in target_items and c.get("status") == "待确认":
+                await store.update("checklists", c["id"], {"status": "已确认"})
+
+
 async def update_review_result(
     result_id: str,
     human_status: str,
@@ -530,6 +564,13 @@ async def update_review_result(
         old_value={"human_status": old_status, "note": old_note},
         new_value={"human_status": human_status, "note": note},
     )
+
+    # ── 复核"已确认"时自动联动清单项 ──
+    if human_status == "已确认":
+        user = await store.get("users", reviewer_id)
+        if user:
+            user_role: str = user.get("role", "")
+            await _auto_confirm_checklist_items(current, user_role)
 
     return ReviewResultResponse(**item)
 
