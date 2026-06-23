@@ -7,24 +7,63 @@ from app.schemas.knowledge import (
 )
 
 
-async def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
-    item = await store.insert("knowledge_documents", data.model_dump(mode="json"))
+def _to_response(item: dict) -> KnowledgeDocumentResponse:
+    """将存储 dict 转为响应模型，自动计算 has_file。"""
     item.setdefault("indexed", False)
     item.setdefault("chunk_count", 0)
+    item.setdefault("has_file", bool(item.get("raw_text", "").strip()))
     return KnowledgeDocumentResponse(**item)
 
 
+async def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
+    """创建知识文档记录。
+
+    Args:
+        data: 文档创建请求体
+
+    Returns:
+        创建后的文档响应对象
+    """
+    payload = data.model_dump(mode="json")
+    # 去除 None 值，避免覆盖后端默认值
+    payload = {k: v for k, v in payload.items() if v is not None}
+    item = await store.insert("knowledge_documents", payload)
+    return _to_response(item)
+
+
 async def get_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
+    """根据 ID 获取单个知识文档。
+
+    Args:
+        doc_id: 文档唯一标识
+
+    Returns:
+        文档响应对象，未找到返回 None
+    """
     item = await store.get("knowledge_documents", doc_id)
-    return KnowledgeDocumentResponse(**item) if item else None
+    return _to_response(item) if item else None
 
 
 async def list_documents() -> list[KnowledgeDocumentResponse]:
+    """获取所有知识文档列表。
+
+    Returns:
+        文档响应对象列表
+    """
     items = await store.all("knowledge_documents")
-    return [KnowledgeDocumentResponse(**item) for item in items]
+    return [_to_response(item) for item in items]
 
 
 async def set_document_text(doc_id: str, text: str) -> Optional[KnowledgeDocumentResponse]:
+    """设置文档正文内容（文件上传后调用）。
+
+    Args:
+        doc_id: 文档唯一标识
+        text: 从文件中提取的文本内容
+
+    Returns:
+        更新后的文档响应对象，文档不存在返回 None
+    """
     await store.update("knowledge_documents", doc_id, {"raw_text": text})
     return await get_document(doc_id)
 
