@@ -61,7 +61,6 @@ docs/
 5. 风险审查结果必须包含：风险等级、问题说明、修改建议、证据来源或人工复核标记
 6. 法务、采购、财务三类角色清单必须和条款审查结果关联
 7. 不要引入 PostgreSQL、pgvector 或其他业务数据库
-8. 默认在 `dev` 分支操作，禁止主动推送或合并到 `main`，除非用户明确要求
 
 ## 环境变量 (backend/.env)
 
@@ -123,11 +122,11 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | GET | `/api/knowledge/documents` | 知识文档列表 |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
-| GET | `/api/knowledge/documents/{id}/content` | 获取文档完整正文 |
+| DELETE | `/api/knowledge/documents/{id}` | 删除知识文档（级联 Chroma 清理） |
+| GET | `/api/knowledge/documents/{id}/content` | 查询文档正文 |
 | PATCH | `/api/review-results/{id}` | 人工复核结果（含 reviewer_id + 角色校验） |
 | PATCH | `/api/checklists/{item_id}` | 更新清单项状态（含 reviewer_id + 角色校验 + note） |
 | GET | `/api/audit-logs` | 查询审计日志（支持 contract_id / event_type / actor_id 筛选 + 分页） |
-| DELETE | `/api/knowledge/documents/{id}` | 级联删除知识文档（Mock 记录 + Chroma 向量） |
 | POST | `/api/contracts/{id}/reports` | 创建报告异步生成任务（md / docx） |
 | GET | `/api/reports/{id}` | 查询报告任务状态 |
 | GET | `/api/reports/{id}/download` | 下载报告文件 |
@@ -137,9 +136,9 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 
 ## 三周开发计划
 
-- **Week 1** (06/22-06/28): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 ✅ 已完成
-- **Week 2** (06/29-07/05): RAG 知识库 + LLM 审查引擎升级 ✅ 已完成
-- **Week 3** (07/06-07/12): 报告导出、人工复核、审计留痕、前端全栈开发 ✅ 已完成
+- **Week 1** (06/22): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环、异步存储重写、审查并发优化 ✅ 已完成
+- **Week 2** (06/22): RAG 知识库 + LLM 审查引擎升级、知识库 UX 改造、知识文档删除 + 向量清理 ✅ 已完成
+- **Week 3** (06/22-06/23): 报告导出、人工复核、审计留痕、前端全栈开发、报告仪表盘 + 合同删除、审查-清单融合 ✅ 已完成
 
 ## 当前状态
 
@@ -154,10 +153,25 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   - `services/contract_service.py`, `services/review_service.py`, `services/sse_service.py`
   - `mock/data.py`, `mock/seed.py`
 
+#### 异步存储重写（2026-06-22）
+- **`mock/data.py`**: MockDataStore 重写为 AsyncMockDataStore
+  - 内存缓存 + `asyncio.Lock` + `asyncio.to_thread` 异步刷盘
+  - 所有后端方法改为 async/await
+  - 审查 41 条款从 230s 降至 51s（4.5x 提升）
+- 全局 seed/lifespan 改为异步，合约/审查/知识库/审计/报告 5 个 service 全部异步化
+
+#### 审查并发化 & SSE 修复（2026-06-22）
+- `run_review_task()`: `asyncio.gather` + `Semaphore(5)` 并发，41 条款从 120s 降到 ~25s
+- LLM model 单例化 + 30s 超时
+- SSE progress_update 事件：前端 handler 对齐后端数据格式，新增 statusMessage 实时反馈
+- 修复进度条超 100%（重复计数已完成条款）
+- 修复 Checklist 空列渲染（字段名不匹配）
+
 ### 后端 Week 2（✅ 已完成 — 2026-06-22）
 - **RAG 引擎** (`rag/engine.py`): `DashScopeEmbeddings`（千问）+ `Chroma` 向量库 + `RecursiveCharacterTextSplitter`
   - `retrieve()` 使用 `similarity_search_with_score` 返回真实相似度
   - `index_document()` 完成切分 → 向量化 → 入库全流程
+  - `delete_document()`: Chroma 向量清理（按 doc_id 级联删除）
 - **审查引擎** (`services/review_service.py`): `init_chat_model`（DeepSeek）+ RAG 证据注入
   - `_llm_review()`: DeepSeek Chat + PromptTemplate + StrOutputParser → 结构化 JSON（异步 `ainvoke`）
   - `_retrieve_evidence()`: 从 Chroma 检索相关知识片段
@@ -165,16 +179,32 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   - `run_review_task()`: 并发审查 — `asyncio.gather` + `Semaphore(5)` 控制同时最多 5 条 LLM 调用
   - LLM/JSON 解析失败自动重试 1 次 → 回退 Week 1 关键词规则
 - **知识库服务** (`services/knowledge_service.py`): 接入真实 RAG 索引管线
+  - `delete_document()`: 级联删除 Chroma 向量 + 审计埋点
+  - `get_document_content()`: 文档正文查询（`GET /api/knowledge/documents/{id}/content`）
 - **配置** (`core/config.py`): Chat 模型字段 `api_key`/`base_url`/`model`
 - 新增依赖: `dashscope`, `langchain-openai`
+
+#### 知识库 UX 改造（2026-06-23）
+- 知识库页面全面重构：搜索筛选栏 + 创建弹窗（CreateDocModal）+ 详情弹窗 + 可点击卡片
+- 知识文档卡片支持索引/删除操作，索引中隐藏删除按钮防竞态
+- 响应式索引状态徽标（`computed` 替代缓存值）
+- 文件上传/索引后自动更新本地 store，新增 `has_file` 计算字段
+- 上传和创建弹窗增加错误处理
+- **涉及文件**: `KnowledgePage.vue`, `KnowledgeDocCard.vue`, `CreateDocModal.vue`, `stores/knowledge.js`, `utils/api.js`, `knowledge_service.py`, `api/knowledge.py`, `schemas/knowledge.py`
+
+#### 知识文档删除（2026-06-23）
+- `DELETE /api/knowledge/documents/{id}` — 级联删除知识文档
+- 新增 `KNOWLEDGE_DOCUMENT_DELETED` 审计事件类型（7 → 8 种）
+- 前端：卡片 hover 删除按钮 + Teleport 确认弹窗
+- **涉及文件**: `rag/engine.py`, `services/knowledge_service.py`, `api/knowledge.py`, `stores/knowledge.js`, `utils/api.js`, `KnowledgeDocCard.vue`, `schemas/audit.py`
 
 ### 后端 Week 3（✅ 已完成 — 2026-06-22）
 
 #### 审计留痕服务
-- **`schemas/audit.py`**: `AuditEventType` 枚举（8 种事件）+ `AuditLog` 模型
+- **`schemas/audit.py`**: `AuditEventType` 枚举（7 种事件）+ `AuditLog` 模型
 - **`services/audit_service.py`**: 追加写入 + 多条件筛选 + 分页查询
 - **`api/audit.py`**: `GET /api/audit-logs` 端点
-- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成 + 合同删除 + 知识文档删除
+- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成 + 合同删除
 - 存储: `mock/audit_logs.json`（只追加，不修改不删除）
 
 #### 人工复核增强
@@ -220,9 +250,31 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
   - 前端：卡片 hover 删除按钮 + Teleport 确认弹窗
 - 涉及 10 个文件（6 后端 + 4 前端）
 
-### 前端（✅ 已完成 — 2026-06-22）
+#### 审查-清单融合（✅ 已完成 — 2026-06-23）
 
-**50 个源文件，构建零错误 (Vite 6.4, 1584 modules)**
+- **人工复核 → 清单联动**: 审查确认后自动更新关联清单项状态
+  - `_auto_confirm_checklist()`: 角色内容过滤，法务/采购/财务各自只看到需确认的清单项
+- **单角色清单分配修复**: 消除跨角色清单项重叠，LLM 生成时强制单角色归属
+- **审查 Tab 内融合清单** (`ReviewDetailPanel.vue`):
+  - 审查详情面板底部内嵌关联清单项
+  - 可切换角色 Tab 查看，支持行内确认/备注
+  - 审查按钮改为所有风险等级可见，确认后锁定防止重复操作
+  - 新增 `deep: true` watch 修复审查确认后面板数据同步
+- 涉及 9 个 commit: `723f017` → `2b6c779`
+
+#### RAG 证据 SSE 实时展示（✅ 已完成 — 2026-06-23）
+
+- **`clause_completed` SSE 事件新增 `compliance_basis` 字段**: RAG 检索证据随审查结果实时推送
+  - 后端 `review_service.py:751`: SSE 事件负载加 `"compliance_basis": [e.model_dump(mode="json") for e in evidence]`
+  - 前端 `stores/review.js:43`: `onClauseCompleted` 从 SSE 数据读取 `compliance_basis`，不再写死空数组
+  - 前端 `ClausePanel.vue:44-51`: 条款列表项新增证据数量徽标（"N条依据"），点击在 ReviewDetailPanel 查看详情
+- 涉及 3 个 commit: `b7e2728` → `9c43088`
+- 设计文档: `docs/superpowers/specs/2026-06-23-rag-evidence-sse-design.md`
+- 实现计划: `docs/superpowers/plans/2026-06-23-rag-evidence-sse.md`
+
+### 前端（✅ 已完成 — 2026-06-23）
+
+**50+ 个源文件，构建零错误 (Vite 6.4, 1583+ modules)**
 
 - 设计文档: `docs/superpowers/specs/2026-06-22-frontend-design.md`
 - 实现计划: `docs/superpowers/plans/2026-06-22-frontend.md`
@@ -232,17 +284,17 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - **图标:** @phosphor-icons/vue
 - **包管理:** npm（pnpm 权限不足时回退）
 
-#### 文件结构 (42 源文件)
+#### 文件结构
 ```
 frontend/src/
   App.vue, main.js, style.css
   router/index.js
   stores/    — user, contracts, review, checklist, knowledge, reports, audit (7)
   utils/     — api.js (fetch wrapper), sse.js (EventSource helper)
-  components/ — 21 组件: AppLayout, Sidebar, Toast, EmptyState, SkeletonCard/Table,
+  components/ — 20+ 组件: AppLayout, Sidebar, Toast, EmptyState, SkeletonCard/Table,
                 SearchBar, ContractCard, ContractInfoBar, ClauseList, ClausePanel,
                 ReviewProgressBar, ReviewDetailPanel, RoleTabNav, ChecklistRow,
-                CreateDocModal, DocDetailModal, KnowledgeDocCard, ReportCard, AuditFilterBar
+                CreateDocModal, KnowledgeDocCard, ReportCard, AuditFilterBar
   views/     — 11 页面: ContractListPage, ContractNewPage, ContractDetailPage,
                 ClausesTab, ReviewTab, ChecklistTab, ReportsTab,
                 KnowledgePage, ReportsPage, AuditLogPage, NotFoundPage
@@ -253,8 +305,8 @@ frontend/src/
 |---|---|---|
 | `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 + 删除 |
 | `/contracts/new` | 新建合同 | 表单 (标题/品类/类型/相对方) + 验证 |
-| `/contracts/:id` | 合同详情 | Tab: 条款/审查结果/报告 |
-| `/knowledge` | 知识库 | 拖拽上传 + 文档卡片 + 索引操作 |
+| `/contracts/:id` | 合同详情 | Tab: 条款/审查结果（含清单）/角色清单/报告 |
+| `/knowledge` | 知识库 | 搜索筛选 + 创建弹窗 + 详情弹窗 + 删除 + 索引 |
 | `/reports` | 报告仪表盘 | 统计卡片 + 筛选 + 报告列表 + 下载 |
 | `/audit-logs` | 审计日志 | 筛选 + 表格 + 分页 |
 
@@ -294,74 +346,11 @@ backend/
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
-- 主分支: `main`（生产就绪代码）
-- 开发分支: `dev`（日常开发在此进行）
-- 分支策略: 默认在 `dev` 操作，仅用户明确要求时才推送到或合并到 `main`
-- 最新提交: `b30cfa5` — docs: update CLAUDE.md and README — async store rewrite, 230s → 51s（2026-06-22）
+- 当前分支: `dev`
+- 最新提交: `abd9a3c` — Merge branch 'main' into dev（2026-06-23）
+- dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
-
-### 知识库升级（2026-06-23）
-
-Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和行业实务资料：
-
-| ID | 标题 | 来源类型 | 分块数 | 内容说明 |
-|---|---|---|---|---|
-| KD-0001 | 大宗商品贸易合同审查实务手册 | 企业合同知识库 | 4 | 10 章系统化指引：主体资质→质量标准→价格结算→交付验收→违约责任→不可抗力→争议解决→担保→国资委"十不准"→三流闭环穿透式审查 |
-| KD-0002 | 中华人民共和国民法典（合同编）核心审查条文 | 法规 | 5 | 格式条款(496-498)、免责条款(506)、合同履行(509/525-527)、违约责任全章(577-594)、2023 司法解释格式条款细化 |
-| KD-0003 | 大宗商品合同纠纷典型案例与裁判要旨 | 行业案例 | 6 | 违约金过高调整/格式免责无效/最终解释权无效/无条件付款/融资性贸易刑案/不可抗力通知义务 + 高频风险信号附录 |
-
-原始 txt 文件备份在 `backend/knowledge_imports/`，可重新编辑后再次上传。
-
-### 知识库 UX 重构（2026-06-23）
-
-- **搜索框** — 顶部搜索框实时过滤文档标题，替换原有内联创建表单
-- **创建文档模态框** (`CreateDocModal.vue`) — 标题 + 来源类型 + 拖拽上传 + 文本粘贴，创建→上传→索引一键完成
-- **文档详情模态框** (`DocDetailModal.vue`) — 点击卡片查看完整正文 + 下载 TXT 文件，新增 `GET /api/knowledge/documents/{id}/content` 端点
-- **has_file 修复** — `KnowledgeDocumentResponse` 新增 `has_file` 字段，修复上传后卡片不显示"索引"按钮导致重复上传的 bug
-- **粘贴文本入库** — `KnowledgeDocumentCreate` 新增 `raw_text` 参数，支持直接粘贴正文创建文档
-- **移除** `DocUploadZone.vue` — 功能整合进 CreateDocModal
-
-### 知识库删除功能（2026-06-23）
-
-- **级联删除** — `DELETE /api/knowledge/documents/{id}` 同步删除 Mock 记录 + Chroma 向量分块
-- **RAG 引擎** (`rag/engine.py`): 新增 `delete_document()` 方法，通过 `collection.delete(where={"document_id": doc_id})` 精确删除
-- **审计埋点** — 新增 `KNOWLEDGE_DOCUMENT_DELETED` 事件类型（第 8 种），记录每次删除操作
-- **前端交互** — 复用 ContractCard 模式：卡片 hover 显示删除按钮 → Teleport 确认弹窗 → Toast 反馈
-- **涉及文件** — 3 后端（api/knowledge.py, services/knowledge_service.py, rag/engine.py）+ 4 前端（api.js, stores/knowledge.js, KnowledgeDocCard.vue, schemas/audit.py）
-
-### 人工复核联动与角色切换（2026-06-23）
-
-- **复核确认联动清单** — 审查结果人工复核点击"确认"时，后端 `_auto_confirm_checklist_items()` 自动将该角色对应的清单项从"待确认"置为"已确认"，无需二次操作。`review_service.py:update_review_result()` 在审计埋点后触发联动。
-- **角色切换内容过滤** — 侧边栏切换用户角色（法务/采购/财务/管理员）驱动页面内容变化：
-  - 审查结果左侧列表：只显示当前角色关联的条款（`ClausePanel.vue` 按 `role_checklist[roleKey]` 过滤，管理员看全部），每条显示角色徽标 + 核验状态指示器（●已核验 / ○未核验）
-  - 人工复核按钮：仅对关联当前角色的审查结果显示（`ReviewDetailPanel.vue` — `canReview` 计算属性）
-- **`user.js` store** — 新增 `currentRoleKey` 计算属性（法务→legal, 采购→procurement, 财务→finance）
-- **涉及文件** — 1 后端（review_service.py）+ 4 前端（user.js, ClausePanel.vue, ReviewDetailPanel.vue, ChecklistTab.vue）
-
-### 审查结果整合角色清单（2026-06-23）
-
-- **目标**：消除"角色清单"独立 Tab，将角色归属和核验状态直接显示在审查结果视图中
-- **方案**：左侧条款列表每条新增角色徽标（法务/采购/财务）+ 核验状态指示器（●已核验 / ○未核验），右侧详情面板头部新增角色标签
-- **效果**：合同详情从 4 Tab 减为 3 Tab（条款 / 审查结果 / 报告），用户无需来回切换即可在同一视图完成角色感知的审查核验
-- **核验交互**：所有风险等级均可核验；点击按钮后状态实时刷新（deep watch 同步 selected ref）；已核验按钮蓝色高亮 + 下方显示"已核验 — xxx"
-- **涉及文件**：3 前端文件（`ClausePanel.vue` + `ReviewDetailPanel.vue` + `ContractDetailPage.vue` + `ReviewTab.vue`），后端无变更
-- **保留不删**：`ChecklistTab.vue` 和 `RoleTabNav.vue` 保留在仓库中
-
-### 2026-06-23 修复的 Bug
-
-| Bug | 文件 | 修复 |
-|---|---|---|
-| 角色清单"审查项"列空白 | `ChecklistRow.vue:4` | `item.description` → `item.item`（前端字段名对齐后端 schema `ChecklistItemResponse.item`） |
-| 审查进度条超过 100%（如 111%） | `review.js:33` | 删除 `onClauseCompleted` 中 `progress.value.completed += 1`（`onProgressUpdate` 已设绝对值，重复自增导致翻倍） |
-| 角色切换后审查结果无明显差异（法务/采购 90% 重叠） | `review_service.py:361-399` | 重写 `_build_role_checklist`：新增 `_classify_risk_role` + `_classify_clause_role`，每条审查结果强制单角色归属（风险类型关键词优先，条款类型兜底），消除交叉分配 |
-
-### 角色清单单归属重构（2026-06-23）
-
-- **问题**：旧 `_build_role_checklist` 把每条中/高风险同时加到法务和采购清单，导致 169 条结果中 143 条同时有 legal + procurement（90% 重叠），切换角色后视图几乎相同
-- **方案**：新增 `_classify_risk_role()` 按关键词（财务→采购→法务优先级）判定风险归属角色，新增 `_classify_clause_role()` 按条款类型兜底，`_build_role_checklist()` 先确定主角色再统一分配，条款类型项仅当与主角色匹配时才添加
-- **效果**：169 条结果中 83 仅法务 / 46 仅采购 / 29 仅财务 / 11 无，**零交叉**（法务+采购同时出现从 143 降至 0）
-- **涉及文件**：`review_service.py`（+ 2 函数，重构 1 函数），`review_results.json` / `checklists.json`（重新生成）
 
 ### 他人拉取后启动步骤
 
@@ -376,12 +365,11 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 > **注意:** 后端必须从 `backend/` 目录启动，否则 `.env` 文件无法加载。`config.py` 已使用绝对路径加载 `.env`。
 > 知识文档在首次启动后需通过 API `POST /api/knowledge/documents/{id}/index` 索引才能用于 RAG 检索。
-> **代码修改后务必重启后端** — `--reload` 检测文件变化有时会遗漏（特别是 Windows）。若前端调用 API 返回 405 Method Not Allowed，通常意味着运行中的后端是旧版本，重启即可。
 
 ## 端到端测试（2026-06-22）
 
 - **后端**: 20+ API 端点全部通过，LLM 审查引擎输出结构化结果（风险等级/建议/改写），三角色清单自动生成，报告 md/docx 双格式导出，合同级联删除 + 审计埋点
-- **前端**: Vite 构建零错误（1584 modules），7 条路由全部返回 200，API 代理正常
+- **前端**: Vite 构建零错误（1583 modules），7 条路由全部返回 200，API 代理正常
 - **测试覆盖**: 合同创建 → 文本录入 → 条款拆分 → LLM 审查 → SSE 流式 → 复核 + 角色校验 → 报告生成/下载 → 报告仪表盘 → 合同删除 → 审计日志
 
 ### 测试中修复的 Bug
