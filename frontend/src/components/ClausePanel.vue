@@ -35,11 +35,34 @@
         <span
           v-if="result.risk_level !== '无明显风险'"
           :class="[
-            'text-[11px] px-1.5 py-0.5 rounded-full font-medium ml-auto',
+            'text-[11px] px-1.5 py-0.5 rounded-full font-medium',
             riskBadgeClass(result.risk_level)
           ]"
         >
           {{ result.risk_level }}风险
+        </span>
+        <!-- 角色徽标 -->
+        <span
+          v-if="getPrimaryRole(result.role_checklist)"
+          class="text-[11px] px-1.5 py-0.5 rounded-full font-medium text-text-secondary bg-black/5 ml-auto"
+        >
+          {{ getPrimaryRole(result.role_checklist) }}
+        </span>
+        <!-- 核验状态 -->
+        <span
+          v-if="result.risk_level !== '无明显风险'"
+          :class="[
+            'flex items-center gap-1 text-[11px] shrink-0',
+            verificationClass(result.human_status)
+          ]"
+        >
+          <span
+            :class="[
+              'w-1.5 h-1.5 rounded-full',
+              verificationDotClass(result.human_status)
+            ]"
+          />
+          {{ verificationLabel(result.human_status) }}
         </span>
       </div>
     </div>
@@ -70,5 +93,35 @@ function riskBadgeClass(level) {
     '中': 'text-risk-medium bg-risk-medium/8',
     '低': 'text-risk-low bg-risk-low/8',
   }[level] || ''
+}
+
+// 从 role_checklist 判定归属角色
+function getPrimaryRole(checklist) {
+  if (!checklist) return null
+  if (checklist.legal?.length > 0) return '法务'
+  if (checklist.procurement?.length > 0) return '采购'
+  if (checklist.finance?.length > 0) return '财务'
+  return null
+}
+
+// 核验状态 → 显示文字
+function verificationLabel(status) {
+  if (!status) return '未核验'
+  if (status === '已确认') return '已核验'
+  return status
+}
+
+// 核验状态文字颜色
+function verificationClass(status) {
+  if (!status) return 'text-text-placeholder'
+  if (status === '已确认') return 'text-risk-low'
+  return 'text-risk-medium'
+}
+
+// 核验状态圆点颜色
+function verificationDotClass(status) {
+  if (!status) return 'bg-black/20'
+  if (status === '已确认') return 'bg-risk-low'
+  return 'bg-risk-medium'
 }
 </script>

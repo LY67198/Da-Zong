@@ -253,7 +253,7 @@ frontend/src/
 |---|---|---|
 | `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 + 删除 |
 | `/contracts/new` | 新建合同 | 表单 (标题/品类/类型/相对方) + 验证 |
-| `/contracts/:id` | 合同详情 | Tab: 条款/审查结果/角色清单/报告 |
+| `/contracts/:id` | 合同详情 | Tab: 条款/审查结果/报告 |
 | `/knowledge` | 知识库 | 拖拽上传 + 文档卡片 + 索引操作 |
 | `/reports` | 报告仪表盘 | 统计卡片 + 筛选 + 报告列表 + 下载 |
 | `/audit-logs` | 审计日志 | 筛选 + 表格 + 分页 |
@@ -334,11 +334,18 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 
 - **复核确认联动清单** — 审查结果人工复核点击"确认"时，后端 `_auto_confirm_checklist_items()` 自动将该角色对应的清单项从"待确认"置为"已确认"，无需二次操作。`review_service.py:update_review_result()` 在审计埋点后触发联动。
 - **角色切换内容过滤** — 侧边栏切换用户角色（法务/采购/财务/管理员）驱动页面内容变化：
-  - 审查结果左侧列表：只显示当前角色关联的条款（`ClausePanel.vue` 按 `role_checklist[roleKey]` 过滤，管理员看全部）
+  - 审查结果左侧列表：只显示当前角色关联的条款（`ClausePanel.vue` 按 `role_checklist[roleKey]` 过滤，管理员看全部），每条显示角色徽标 + 核验状态指示器（●已核验 / ○未核验）
   - 人工复核按钮：仅对关联当前角色的审查结果显示（`ReviewDetailPanel.vue` — `canReview` 计算属性）
-  - 清单 Tab：自动跟随侧边栏角色切换（`ChecklistTab.vue` watch `userStore.currentRoleKey`）
 - **`user.js` store** — 新增 `currentRoleKey` 计算属性（法务→legal, 采购→procurement, 财务→finance）
 - **涉及文件** — 1 后端（review_service.py）+ 4 前端（user.js, ClausePanel.vue, ReviewDetailPanel.vue, ChecklistTab.vue）
+
+### 审查结果整合角色清单（2026-06-23）
+
+- **目标**：消除"角色清单"独立 Tab，将角色归属和核验状态直接显示在审查结果视图中
+- **方案**：左侧条款列表每条新增角色徽标（法务/采购/财务）+ 核验状态指示器（●已核验 / ○未核验），右侧详情面板头部新增角色标签
+- **效果**：合同详情从 4 Tab 减为 3 Tab（条款 / 审查结果 / 报告），用户无需来回切换即可在同一视图完成角色感知的审查核验
+- **涉及文件**：3 前端文件（`ClausePanel.vue` + `ReviewDetailPanel.vue` + `ContractDetailPage.vue`），后端无变更
+- **保留不删**：`ChecklistTab.vue` 和 `RoleTabNav.vue` 保留在仓库中
 
 ### 2026-06-23 修复的 Bug
 

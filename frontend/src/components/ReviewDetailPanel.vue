@@ -13,6 +13,12 @@
         {{ result.risk_level }}风险
       </span>
       <span class="text-[14px] text-text-secondary">{{ result.risk_type }}</span>
+      <span
+        v-if="getPrimaryRole(result.role_checklist)"
+        class="text-[12px] px-2 py-0.5 rounded-full font-medium text-text-secondary bg-black/5"
+      >
+        {{ getPrimaryRole(result.role_checklist) }}
+      </span>
     </div>
 
     <!-- 问题说明 -->
@@ -107,6 +113,15 @@ const riskBgClass = {
   '低': 'text-risk-low bg-risk-low/8',
   '无明显风险': 'text-risk-low bg-risk-low/8',
 }[props.result?.risk_level] || ''
+
+// 从 role_checklist 判定归属角色
+function getPrimaryRole(checklist) {
+  if (!checklist) return null
+  if (checklist.legal?.length > 0) return '法务'
+  if (checklist.procurement?.length > 0) return '采购'
+  if (checklist.finance?.length > 0) return '财务'
+  return null
+}
 
 async function handleReview(resultId, status) {
   submitting.value = true

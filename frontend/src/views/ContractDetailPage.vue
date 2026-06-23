@@ -68,7 +68,6 @@
       <!-- Tab 内容 -->
       <ClausesTab v-if="activeTab === 'clauses'" :contract-id="store.current.id" />
       <ReviewTab v-else-if="activeTab === 'review'" :contract-id="store.current.id" />
-      <ChecklistTab v-else-if="activeTab === 'checklist'" :contract-id="store.current.id" />
       <ReportsTab v-else-if="activeTab === 'reports'" :contract-id="store.current.id" />
     </template>
   </div>
@@ -83,7 +82,6 @@ import EmptyState from '../components/EmptyState.vue'
 import SkeletonCard from '../components/SkeletonCard.vue'
 import ClausesTab from './ClausesTab.vue'
 import ReviewTab from './ReviewTab.vue'
-import ChecklistTab from './ChecklistTab.vue'
 import ReportsTab from './ReportsTab.vue'
 
 const route = useRoute()
@@ -97,7 +95,6 @@ const settingText = ref(false)
 const tabs = [
   { key: 'clauses', label: '条款' },
   { key: 'review', label: '审查结果' },
-  { key: 'checklist', label: '角色清单' },
   { key: 'reports', label: '报告' },
 ]
 
