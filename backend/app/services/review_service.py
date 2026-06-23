@@ -748,6 +748,7 @@ async def run_review_task(task_id: str) -> None:
                     "issue_summary": primary["issue_summary"],
                     "suggestion": primary["suggestion"],
                     "suggested_text": primary["suggested_text"],
+                    "compliance_basis": [e.model_dump(mode="json") for e in evidence],
                 })
 
         # 并发执行所有条款
