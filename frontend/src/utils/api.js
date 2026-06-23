@@ -46,6 +46,7 @@ export const api = {
     return fetch(`${BASE}/knowledge/documents/${docId}/upload`, { method: 'POST', body: form }).then(r => r.json())
   },
   indexDocument: (docId) => request(`/knowledge/documents/${docId}/index`, { method: 'POST' }),
+  getKnowledgeContent: (docId) => request(`/knowledge/documents/${docId}/content`),
 
   // ── 报告 ──
   createReport: (contractId, format, generatedBy) =>
