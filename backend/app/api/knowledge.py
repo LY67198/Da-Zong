@@ -66,6 +66,23 @@ async def upload_knowledge_file(doc_id: str, file: UploadFile = File(...)):
     return result
 
 
+@router.get("/documents/{doc_id}/content")
+async def get_knowledge_document_content(doc_id: str):
+    """返回文档完整正文内容，用于前端详情展示和下载。"""
+    from app.mock.data import store
+    doc = await store.get("knowledge_documents", doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="知识文档不存在")
+    raw_text = doc.get("raw_text", "")
+    if not raw_text:
+        raise HTTPException(status_code=404, detail="该文档暂无正文内容")
+    return {
+        "doc_id": doc_id,
+        "title": doc.get("title", ""),
+        "raw_text": raw_text,
+    }
+
+
 @router.post("/documents/{doc_id}/index", response_model=KnowledgeDocumentResponse)
 async def index_knowledge_document(doc_id: str):
     """Split and vectorize a knowledge document into Chroma."""
