@@ -3,7 +3,7 @@
 纯函数，无副作用，无外部依赖。
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
