@@ -1,7 +1,7 @@
 """DashScope 重排序模块 — 对 RRF 融合后的候选集进行语义精排。
 
-使用 DashScope TextReRank API (gte-rerank)，复用现有千问 API Key。
-失败时优雅降级为直接截断。
+使用 DashScope TextReRank API (qwen3-vl-rerank)，复用现有千问 API Key。
+失败时优雅降级回退 Chroma 原始排序。
 """
 
 import logging
@@ -20,17 +20,17 @@ logger = logging.getLogger("rag")
 class DashScopeReranker:
     """DashScope TextReRank API 封装 — 对候选文档列表进行语义重排序。
 
-    使用 gte-rerank 模型，输入 query + 候选文档文本列表，
+    使用 qwen3-vl-rerank 模型，输入 query + 候选文档文本列表，
     返回按 relevance_score 降序排列的候选子集。
     """
 
-    def __init__(self, model: str = "gte-rerank") -> None:
+    def __init__(self, model: str = "") -> None:
         """初始化重排序器。
 
         Args:
-            model: DashScope 重排序模型名称，默认 gte-rerank
+            model: DashScope 重排序模型名称，默认从 settings.qwen_rank_model 读取
         """
-        self._model = model
+        self._model = model or settings.qwen_rank_model
         self._api_key: Optional[str] = settings.qwen_api_key
 
     @property
@@ -59,10 +59,12 @@ class DashScopeReranker:
 
         try:
             return self._call_rerank_api(query, candidates, top_n)
-        except Exception:
+        except Exception as exc:
             logger.warning(
-                "DashScope rerank 调用失败，回退到截断 top_n=%d", top_n
+                "DashScope rerank 调用失败，回退到 Chroma 原始排序 top_n=%d: %s",
+                top_n, exc,
             )
+            # RRF 融合结果无 Reranker 时质量不稳定，回退到纯 Chroma 排序
             return candidates[:top_n]
 
     def _call_rerank_api(

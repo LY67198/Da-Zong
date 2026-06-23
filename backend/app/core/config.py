@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     # ── 千问 (Qwen) 嵌入模型配置（DashScope）──
     qwen_api_key: str = ""
     qwen_embedding_model: str = ""
+    qwen_rank_model: str = "qwen3-vl-rerank"
 
     # ── Chat 模型配置（DeepSeek / OpenAI 兼容接口）──
     api_key: str = ""
