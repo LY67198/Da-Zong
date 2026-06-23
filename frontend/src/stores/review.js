@@ -29,7 +29,7 @@ export const useReviewStore = defineStore('review', () => {
         statusMessage.value = `正在审查第 ${data.clause_no} 条 — ${data.clause_type}`
       },
       onClauseCompleted(data) {
-        // data = { clause_id, clause_no, review_result_id, risk_level, risk_type, issue_summary, suggestion }
+        // data = { clause_id, clause_no, review_result_id, risk_level, risk_type, issue_summary, suggestion, compliance_basis }
         statusMessage.value = `已完成 ${progress.value.completed} / ${progress.value.total} 条款`
         // 构建轻量结果对象，等任务完成后会被完整数据替换
         results.value.push({
@@ -40,7 +40,7 @@ export const useReviewStore = defineStore('review', () => {
           issue_summary: data.issue_summary,
           suggestion: data.suggestion,
           suggested_text: data.suggested_text || '',
-          compliance_basis: [],
+          compliance_basis: data.compliance_basis || [],
           need_human_review: data.risk_level === '高' || data.risk_level === '中',
           human_status: null,
         })
