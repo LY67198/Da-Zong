@@ -330,6 +330,23 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 - **前端交互** — 复用 ContractCard 模式：卡片 hover 显示删除按钮 → Teleport 确认弹窗 → Toast 反馈
 - **涉及文件** — 3 后端（api/knowledge.py, services/knowledge_service.py, rag/engine.py）+ 4 前端（api.js, stores/knowledge.js, KnowledgeDocCard.vue, schemas/audit.py）
 
+### 人工复核联动与角色切换（2026-06-23）
+
+- **复核确认联动清单** — 审查结果人工复核点击"确认"时，后端 `_auto_confirm_checklist_items()` 自动将该角色对应的清单项从"待确认"置为"已确认"，无需二次操作。`review_service.py:update_review_result()` 在审计埋点后触发联动。
+- **角色切换内容过滤** — 侧边栏切换用户角色（法务/采购/财务/管理员）驱动页面内容变化：
+  - 审查结果左侧列表：只显示当前角色关联的条款（`ClausePanel.vue` 按 `role_checklist[roleKey]` 过滤，管理员看全部）
+  - 人工复核按钮：仅对关联当前角色的审查结果显示（`ReviewDetailPanel.vue` — `canReview` 计算属性）
+  - 清单 Tab：自动跟随侧边栏角色切换（`ChecklistTab.vue` watch `userStore.currentRoleKey`）
+- **`user.js` store** — 新增 `currentRoleKey` 计算属性（法务→legal, 采购→procurement, 财务→finance）
+- **涉及文件** — 1 后端（review_service.py）+ 4 前端（user.js, ClausePanel.vue, ReviewDetailPanel.vue, ChecklistTab.vue）
+
+### 2026-06-23 修复的 Bug
+
+| Bug | 文件 | 修复 |
+|---|---|---|
+| 角色清单"审查项"列空白 | `ChecklistRow.vue:4` | `item.description` → `item.item`（前端字段名对齐后端 schema `ChecklistItemResponse.item`） |
+| 审查进度条超过 100%（如 111%） | `review.js:33` | 删除 `onClauseCompleted` 中 `progress.value.completed += 1`（`onProgressUpdate` 已设绝对值，重复自增导致翻倍） |
+
 ### 他人拉取后启动步骤
 
 ```bash
