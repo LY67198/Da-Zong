@@ -127,6 +127,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | PATCH | `/api/review-results/{id}` | 人工复核结果（含 reviewer_id + 角色校验） |
 | PATCH | `/api/checklists/{item_id}` | 更新清单项状态（含 reviewer_id + 角色校验 + note） |
 | GET | `/api/audit-logs` | 查询审计日志（支持 contract_id / event_type / actor_id 筛选 + 分页） |
+| DELETE | `/api/knowledge/documents/{id}` | 级联删除知识文档（Mock 记录 + Chroma 向量） |
 | POST | `/api/contracts/{id}/reports` | 创建报告异步生成任务（md / docx） |
 | GET | `/api/reports/{id}` | 查询报告任务状态 |
 | GET | `/api/reports/{id}/download` | 下载报告文件 |
@@ -170,10 +171,10 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 ### 后端 Week 3（✅ 已完成 — 2026-06-22）
 
 #### 审计留痕服务
-- **`schemas/audit.py`**: `AuditEventType` 枚举（7 种事件）+ `AuditLog` 模型
+- **`schemas/audit.py`**: `AuditEventType` 枚举（8 种事件）+ `AuditLog` 模型
 - **`services/audit_service.py`**: 追加写入 + 多条件筛选 + 分页查询
 - **`api/audit.py`**: `GET /api/audit-logs` 端点
-- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成 + 合同删除
+- 埋点覆盖: 审查任务创建/完成/失败 + 复核结果/清单更新 + 报告生成 + 合同删除 + 知识文档删除
 - 存储: `mock/audit_logs.json`（只追加，不修改不删除）
 
 #### 人工复核增强
@@ -221,7 +222,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 
 ### 前端（✅ 已完成 — 2026-06-22）
 
-**50 个源文件，构建零错误 (Vite 6.4, 1583 modules)**
+**50 个源文件，构建零错误 (Vite 6.4, 1584 modules)**
 
 - 设计文档: `docs/superpowers/specs/2026-06-22-frontend-design.md`
 - 实现计划: `docs/superpowers/plans/2026-06-22-frontend.md`
@@ -321,6 +322,14 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 - **粘贴文本入库** — `KnowledgeDocumentCreate` 新增 `raw_text` 参数，支持直接粘贴正文创建文档
 - **移除** `DocUploadZone.vue` — 功能整合进 CreateDocModal
 
+### 知识库删除功能（2026-06-23）
+
+- **级联删除** — `DELETE /api/knowledge/documents/{id}` 同步删除 Mock 记录 + Chroma 向量分块
+- **RAG 引擎** (`rag/engine.py`): 新增 `delete_document()` 方法，通过 `collection.delete(where={"document_id": doc_id})` 精确删除
+- **审计埋点** — 新增 `KNOWLEDGE_DOCUMENT_DELETED` 事件类型（第 8 种），记录每次删除操作
+- **前端交互** — 复用 ContractCard 模式：卡片 hover 显示删除按钮 → Teleport 确认弹窗 → Toast 反馈
+- **涉及文件** — 3 后端（api/knowledge.py, services/knowledge_service.py, rag/engine.py）+ 4 前端（api.js, stores/knowledge.js, KnowledgeDocCard.vue, schemas/audit.py）
+
 ### 他人拉取后启动步骤
 
 ```bash
@@ -339,7 +348,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ## 端到端测试（2026-06-22）
 
 - **后端**: 20+ API 端点全部通过，LLM 审查引擎输出结构化结果（风险等级/建议/改写），三角色清单自动生成，报告 md/docx 双格式导出，合同级联删除 + 审计埋点
-- **前端**: Vite 构建零错误（1583 modules），7 条路由全部返回 200，API 代理正常
+- **前端**: Vite 构建零错误（1584 modules），7 条路由全部返回 200，API 代理正常
 - **测试覆盖**: 合同创建 → 文本录入 → 条款拆分 → LLM 审查 → SSE 流式 → 复核 + 角色校验 → 报告生成/下载 → 报告仪表盘 → 合同删除 → 审计日志
 
 ### 测试中修复的 Bug

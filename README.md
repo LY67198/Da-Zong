@@ -114,7 +114,7 @@ da-zong-project/
 - 全局报告仪表盘（统计 + 筛选 + 跨合同查看）
 
 ### 审计留痕
-- 7 种事件类型：任务创建/完成/失败、复核结果/清单更新、报告生成、合同删除
+- 8 种事件类型：任务创建/完成/失败、复核结果/清单更新、报告生成、合同删除、知识文档删除
 - 多条件筛选（合同 ID / 事件类型 / 操作人）
 - 分页查询，只追加不修改不删除
 
@@ -122,6 +122,7 @@ da-zong-project/
 - 知识文档创建：标题 + 来源类型 + 拖拽上传 / 文本粘贴
 - 搜索框实时过滤文档标题
 - 点击卡片查看完整正文 + 下载 TXT 文件
+- 级联删除文档（Mock 记录 + Chroma 向量分块），卡片 hover 确认弹窗交互
 - RAG 索引（文本切分 → 向量化 → 写入 Chroma）
 - 支持 .txt / .docx / .pdf 格式
 
@@ -147,6 +148,7 @@ da-zong-project/
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
 | GET | `/api/knowledge/documents/{id}/content` | 获取文档完整正文 |
+| DELETE | `/api/knowledge/documents/{id}` | 级联删除知识文档 |
 | GET | `/api/audit-logs` | 查询审计日志 |
 | POST | `/api/contracts/{id}/reports` | 创建报告生成任务 |
 | GET | `/api/reports/{id}` | 查询报告状态 |
