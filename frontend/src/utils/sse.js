@@ -3,6 +3,7 @@
  *
  * @param {string} taskId - 审查任务 ID
  * @param {object} callbacks - 事件回调
+ * @param {function} callbacks.onStateSync - 连接后首次状态同步
  * @param {function} callbacks.onTaskStarted
  * @param {function} callbacks.onClauseStarted
  * @param {function} callbacks.onClauseCompleted
@@ -14,6 +15,9 @@ export function subscribeToReviewEvents(taskId, callbacks) {
   const url = `/api/review-tasks/${taskId}/events`
   const es = new EventSource(url)
 
+  es.addEventListener('state_sync', (e) => {
+    callbacks.onStateSync?.(JSON.parse(e.data))
+  })
   es.addEventListener('task_started', (e) => {
     callbacks.onTaskStarted?.(JSON.parse(e.data))
   })

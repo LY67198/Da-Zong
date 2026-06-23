@@ -1,5 +1,6 @@
 """大宗商品交易合同风险审查系统 — FastAPI 应用入口。"""
 
+import logging
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
@@ -15,15 +16,21 @@ from app.api.report import router as report_router
 from app.mock.seed import seed_demo_data
 from app.mock.data import store
 from app.rag.engine import rag_engine
+from app.services.review_service import recover_orphaned_tasks
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    """应用生命周期管理：加载 mock 数据、初始化种子数据和 RAG 引擎。"""
-    # startup: 加载所有 JSON 到内存 → 填充 demo 数据 → 初始化 RAG
+    """应用生命周期管理：加载 mock 数据、初始化种子数据、RAG 引擎和孤儿任务恢复。"""
+    # startup: 加载所有 JSON 到内存 → 填充 demo 数据 → 初始化 RAG → 恢复孤儿任务
     await store.load_all()
     await seed_demo_data()
     rag_engine.initialize()
+    orphan_count = await recover_orphaned_tasks()
+    if orphan_count > 0:
+        logging.getLogger("uvicorn").warning(
+            f"恢复 {orphan_count} 个孤儿审查任务（已标记为失败）"
+        )
     yield
     # shutdown: 刷盘所有脏表
     await store.flush_all()

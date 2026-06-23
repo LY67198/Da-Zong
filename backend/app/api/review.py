@@ -22,6 +22,11 @@ async def create_review_task(contract_id: str) -> ReviewTaskResponse:
     Args:
         contract_id: 合同唯一标识
     """
+    # 检查是否已有活跃任务
+    active = await review_service.find_active_tasks(contract_id)
+    if active:
+        raise HTTPException(status_code=409, detail="该合同已有审查任务正在进行中，请等待完成")
+
     task = await review_service.create_review_task(contract_id)
     if not task:
         raise HTTPException(status_code=404, detail="合同不存在或无条款可审查")
@@ -30,6 +35,38 @@ async def create_review_task(contract_id: str) -> ReviewTaskResponse:
     sse_manager.create_queue(task.id)
     asyncio.create_task(review_service.run_review_task(task.id))
 
+    return task
+
+
+@router.post("/api/contracts/{contract_id}/review-tasks/ensure", response_model=ReviewTaskResponse, status_code=201)
+async def ensure_review_task(contract_id: str) -> ReviewTaskResponse:
+    """获取或创建合同的审查任务（幂等端点）。
+
+    如果已有运行中或待处理的审查任务，直接返回现有任务并重建 SSE 队列；
+    否则创建新任务并启动审查。前端刷新页面或重连时调用此端点。
+
+    Args:
+        contract_id: 合同唯一标识
+    """
+    # 先查找该合同是否有活跃的审查任务
+    existing_tasks = await review_service.find_active_tasks(contract_id)
+    if existing_tasks:
+        task = existing_tasks[0]
+        # 确保 SSE 队列存在（服务器重启后队列丢失）
+        if task.id not in sse_manager._queues:
+            sse_manager.create_queue(task.id)
+            # 如果任务状态是"审查中"但后台任务可能已丢失，重新启动
+            if task.status == "审查中":
+                asyncio.create_task(review_service.run_review_task(task.id))
+        return task
+
+    # 没有活跃任务，创建新任务
+    task = await review_service.create_review_task(contract_id)
+    if not task:
+        raise HTTPException(status_code=404, detail="合同不存在或无条款可审查")
+
+    sse_manager.create_queue(task.id)
+    asyncio.create_task(review_service.run_review_task(task.id))
     return task
 
 
@@ -50,7 +87,11 @@ async def get_review_task(task_id: str) -> ReviewTaskResponse:
 async def stream_review_events(task_id: str) -> StreamingResponse:
     """SSE 端点 — 流式推送审查进度事件。
 
+    订阅时先发送 state_sync 事件（含当前进度和已完成结果），
+    确保前端重连后能恢复完整状态。之后正常消费队列事件。
+
     事件类型包括:
+    - state_sync: 连接后的状态同步（当前进度 + 已完成结果列表）
     - task_started: 审查开始，含条款总数
     - clause_started: 开始审查某条款
     - clause_completed: 某条款审查完成，含风险结论
@@ -59,6 +100,21 @@ async def stream_review_events(task_id: str) -> StreamingResponse:
     Args:
         task_id: 审查任务唯一标识
     """
+    # 在开始订阅前，先推送当前状态同步事件
+    task = await review_service.get_review_task(task_id)
+    if task:
+        results = await review_service.get_review_results(task.contract_id)
+        await sse_manager.publish(task_id, "state_sync", {
+            "task_id": task_id,
+            "status": task.status,
+            "total_clauses": task.total_clauses,
+            "completed_clauses": task.completed_clauses,
+            "high_risk_count": task.high_risk_count,
+            "medium_risk_count": task.medium_risk_count,
+            "low_risk_count": task.low_risk_count,
+            "results": [r.model_dump(mode="json") for r in results],
+        })
+
     return StreamingResponse(
         sse_manager.subscribe(task_id),
         media_type="text/event-stream",

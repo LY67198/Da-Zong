@@ -28,6 +28,7 @@ export const api = {
 
   // ── 审查 ──
   createReviewTask: (contractId) => request(`/contracts/${contractId}/review-tasks`, { method: 'POST' }),
+  ensureReviewTask: (contractId) => request(`/contracts/${contractId}/review-tasks/ensure`, { method: 'POST' }),
   getReviewResults: (contractId) => request(`/contracts/${contractId}/review-results`),
   updateReviewResult: (resultId, data) =>
     request(`/review-results/${resultId}`, { method: 'PATCH', body: JSON.stringify(data) }),

@@ -6,6 +6,7 @@ Week 2: DeepSeek Chat + RAG 证据注入审查 + 关键词规则兜底。
 
 import asyncio
 import json
+import logging
 from datetime import datetime
 from typing import Optional
 
@@ -217,8 +218,8 @@ async def _llm_review(clause_text: str, clause_type: str, evidence: list[dict]) 
     return _match_risks(clause_text, clause_type)
 
 
-def _retrieve_evidence(clause_text: str, clause_type: str, top_k: int = 3) -> list[dict]:
-    """从 RAG 知识库检索条款相关的证据片段。
+async def _retrieve_evidence(clause_text: str, clause_type: str, top_k: int = 3) -> list[dict]:
+    """从 RAG 知识库检索条款相关的证据片段（异步，线程池执行避免阻塞事件循环）。
 
     Args:
         clause_text: 条款原文（作为检索查询）
@@ -230,7 +231,9 @@ def _retrieve_evidence(clause_text: str, clause_type: str, top_k: int = 3) -> li
     """
     if not rag_engine.is_ready:
         return []
-    return rag_engine.retrieve(query=clause_text, clause_type=clause_type, top_k=top_k)
+    return await asyncio.to_thread(
+        rag_engine.retrieve, query=clause_text, clause_type=clause_type, top_k=top_k
+    )
 
 
 # =====================================================================
@@ -437,22 +440,68 @@ def _build_role_checklist(clause_type: str, risks: list[dict]) -> RoleChecklistR
 # 审查任务管理
 # =====================================================================
 
-async def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
-    """创建审查任务。
+async def find_active_tasks(contract_id: str) -> list[ReviewTaskResponse]:
+    """查找合同活跃的审查任务（待处理或审查中）。
 
-    前置条件：合同存在且至少有一条已拆分条款。
+    用于前端重连时复用现有任务，避免重复创建。
 
     Args:
         contract_id: 合同唯一标识
 
     Returns:
-        审查任务对象，合同不存在或无条款时返回 None
+        活跃任务列表（通常最多一个）
+    """
+    tasks = await store.find("review_tasks", "contract_id", contract_id)
+    active = [
+        ReviewTaskResponse(**t) for t in tasks
+        if t.get("status") in (ReviewTaskStatus.PENDING, ReviewTaskStatus.RUNNING)
+    ]
+    return active
+
+
+async def recover_orphaned_tasks() -> int:
+    """恢复服务器重启后遗留的孤儿任务。
+
+    将所有状态为"审查中"或"待处理"的任务标记为"失败"，
+    因为后台 asyncio.create_task 在重启后已丢失。
+
+    Returns:
+        恢复的任务数量
+    """
+    count = 0
+    all_tasks = await store.all("review_tasks")
+    for t in all_tasks:
+        if t.get("status") in (ReviewTaskStatus.PENDING, ReviewTaskStatus.RUNNING):
+            await store.update("review_tasks", t["id"], {"status": ReviewTaskStatus.FAILED})
+            contract_id = t.get("contract_id")
+            if contract_id:
+                await store.update("contracts", contract_id, {"status": "审查失败"})
+            count += 1
+    return count
+
+
+async def create_review_task(contract_id: str) -> Optional[ReviewTaskResponse]:
+    """创建审查任务。
+
+    前置条件：合同存在且至少有一条已拆分条款。
+    如果已有活跃任务（待处理/审查中），返回 None 阻止重复创建。
+
+    Args:
+        contract_id: 合同唯一标识
+
+    Returns:
+        审查任务对象，合同不存在/无条款/已有活跃任务时返回 None
     """
     contract = await store.get("contracts", contract_id)
     if not contract:
         return None
     clauses = await store.find("clauses", "contract_id", contract_id)
     if not clauses:
+        return None
+
+    # ── 检查是否已有活跃任务，防止重复创建 ──
+    existing = await find_active_tasks(contract_id)
+    if existing:
         return None
 
     # ── 清理旧审查数据 ──
@@ -669,20 +718,28 @@ async def run_review_task(task_id: str) -> None:
                     "clause_type": clause["clause_type"],
                 })
 
+                # ── RAG 检索（独立异常处理，失败不影响后续审查）──
                 try:
-                    # ── RAG 检索（只调一次，结果复用）──
-                    rag_results = _retrieve_evidence(
+                    rag_results = await _retrieve_evidence(
                         clause["original_text"], clause["clause_type"],
                     )
-                    # ── LLM 风险审查（异步，不阻塞其他协程）──
+                except Exception as exc:
+                    logging.getLogger("review").warning(
+                        f"条款 {clause.get('clause_no', '?')} RAG 检索失败: {exc}"
+                    )
+                    rag_results = []
+
+                # ── LLM 风险审查（独立异常处理，失败回退关键词规则）──
+                try:
                     risks = await _llm_review(
                         clause["original_text"], clause["clause_type"],
                         evidence=rag_results,
                     )
-                except Exception:
-                    # 单条失败不影响其他条款，回退默认判定
+                except Exception as exc:
+                    logging.getLogger("review").warning(
+                        f"条款 {clause.get('clause_no', '?')} LLM 审查异常，回退默认判定: {exc}"
+                    )
                     risks = [_classify_default_risk(clause["clause_type"])]
-                    rag_results = []
 
                 if not risks:
                     risks = [_classify_default_risk(clause["clause_type"])]

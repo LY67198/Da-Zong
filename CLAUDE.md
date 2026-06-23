@@ -61,6 +61,7 @@ docs/
 5. 风险审查结果必须包含：风险等级、问题说明、修改建议、证据来源或人工复核标记
 6. 法务、采购、财务三类角色清单必须和条款审查结果关联
 7. 不要引入 PostgreSQL、pgvector 或其他业务数据库
+8. 修 Bug 改功能优先在原有代码基础上优化，精简改动，实在不行再加新代码
 
 ## 环境变量 (backend/.env)
 
@@ -272,6 +273,36 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - 设计文档: `docs/superpowers/specs/2026-06-23-rag-evidence-sse-design.md`
 - 实现计划: `docs/superpowers/plans/2026-06-23-rag-evidence-sse.md`
 
+#### SSE 弹性恢复 + RAG 证据修复 + 重复任务防护（✅ 已完成 — 2026-06-23）
+
+三个关联 Bug 修复，涉及 7 个文件：
+
+**Bug 1 — 审查任务卡在"审查中"状态：**
+- **根因**: `asyncio.create_task` fire-and-forget 在服务器重启后丢失 + SSE 重连后前端状态丢失
+- **修复**:
+  - `api/review.py`: SSE 订阅时先推送 `state_sync` 事件（含当前进度 + 已完成结果），前端重连后恢复完整状态
+  - `api/review.py`: 新增 `POST /api/contracts/{id}/review-tasks/ensure` 幂等端点，页面刷新时复用现有任务
+  - `main.py`: lifespan startup 调用 `recover_orphaned_tasks()` 将遗留的"审查中"任务标记为失败
+  - `services/review_service.py`: 新增 `find_active_tasks()` 和 `recover_orphaned_tasks()` 方法
+  - `utils/sse.js`: 新增 `state_sync` 事件监听
+  - `stores/review.js`: `onStateSync` 从服务端恢复进度和结果列表，含去重逻辑；SSE 断线不再设 `isRunning=false`
+
+**Bug 2 — RAG 证据来源不显示：**
+- **根因**: `rag/engine.py:retrieve()` 按 `clause_type` 过滤 Chroma 元数据，但知识文档索引时不含该字段 → 0 结果
+- **修复**:
+  - `rag/engine.py`: 移除无效的 `clause_type` 过滤，统一使用无过滤语义检索
+  - `services/review_service.py`: RAG 检索异常时记录 `logging.getLogger("review").warning()` 而非静默吞掉
+- **二次修复 (2026-06-23)**: 证据仍为空（169 条结果全 0）。根因：`_retrieve_evidence` 与 `_llm_review` 共用一个 try/except，LLM 异常时 `rag_results = []` 清空了证据
+  - `review_service.py:221-234`: `_retrieve_evidence` 改为 async + `asyncio.to_thread` 执行同步 Chroma 检索，不阻塞事件循环
+  - `review_service.py:721-742`: RAG 检索和 LLM 审查异常处理分离，各自独立 try/except，互不株连
+
+**Bug 3 — 同一合同重复创建审查任务导致计数器错乱：**
+- **根因**: `create_review_task` 不检查是否有已运行任务，多个并发任务操作同一批条款
+- **修复**:
+  - `services/review_service.py`: `create_review_task` 创建前检查活跃任务，有则返回 None
+  - `api/review.py`: 原端点返回 409（冲突），新增 `/ensure` 端点复用现有任务
+  - `stores/review.js`: 处理 409 状态码 + 回退到 ensure 端点
+
 ### 前端（✅ 已完成 — 2026-06-23）
 
 **50+ 个源文件，构建零错误 (Vite 6.4, 1583+ modules)**
@@ -384,6 +415,12 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | 审查串行太慢 — 41 条款约 120s | `review_service.py:560` | 改为 `asyncio.gather` + `Semaphore(5)` 并发，降到 ~25s |
 | SSE 进度始终显示 0/0 — 事件字段名前后端不匹配 | `stores/review.js`, `sse.js`, `ReviewProgressBar.vue` | 前端 handler 对齐后端实际 SSE 数据格式，新增 statusMessage 实时反馈 |
 | MockDataStore 同步 I/O 阻塞事件循环 — 41 条款审查 230s | `mock/data.py`（全局） | 重写为 AsyncMockDataStore：内存缓存 + asyncio.Lock + asyncio.to_thread 异步刷盘，降至 51s（4.5x）；LLM model 单例化 + 30s 超时 |
+| 审查任务卡在"审查中" — SSE disconnected + 服务器重启后 fire-and-forget 任务丢失 | `api/review.py`, `main.py`, `services/review_service.py`, `utils/sse.js`, `stores/review.js` | SSE 订阅时先推送 `state_sync` 完整状态；新增 `/ensure` 幂等端点；启动时恢复孤儿任务 |
+| RAG 证据来源不显示 — `retrieve()` 按 `clause_type` 过滤但知识文档无此元数据 | `rag/engine.py`, `services/review_service.py` | 移除无效的 `clause_type` 过滤，统一无过滤语义检索；异常时记录 warning 日志 |
+| 重复创建审查任务导致 `completed_clauses` 远超 `total_clauses` | `services/review_service.py`, `api/review.py`, `stores/review.js` | `create_review_task` 检查活跃任务防重复；API 返回 409；前端回退到 `/ensure` |
+| RAG 证据全为空（169 条全 0）— RAG/LLM 共用一个 try/except，LLM 异常时 `rag_results = []` | `review_service.py:221-234, 721-742` | `_retrieve_evidence` 异步化 `asyncio.to_thread`；RAG 与 LLM 独立 try/except |
+| `ContractStatus` 缺少 "审查失败" → 合同列表 500 | `schemas/contract.py:32` | 新增 `FAILED = "审查失败"` |
+| Chroma 残留测试文档 `test-1` 污染证据来源 | Chroma 向量库 | 调用 `rag_engine.delete_document("test-1")` 清理 |
 
 ## 代码注释与类型注解规范
 

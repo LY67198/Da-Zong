@@ -30,6 +30,7 @@ class ContractStatus(str, Enum):
     REVIEWING = "审查中"
     REVIEWED = "审查完成"
     VERIFIED = "复核完成"
+    FAILED = "审查失败"
 
 
 class ContractCreate(BaseModel):

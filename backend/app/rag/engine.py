@@ -55,11 +55,11 @@ class RAGEngine:
         """按语义检索相关知识片段。
 
         使用 Chroma 的 similarity_search 进行向量检索。
-        支持按 clause_type 做元数据过滤，过滤失败时自动回退到无过滤检索。
+        知识文档索引时不包含 clause_type 元数据，因此统一使用无过滤语义检索。
 
         Args:
             query: 查询文本（条款原文）
-            clause_type: 条款类型（用于元数据过滤，为空则不过滤）
+            clause_type: 条款类型（保留参数兼容性，当前不用于过滤）
             top_k: 返回结果数量上限
 
         Returns:
@@ -69,19 +69,10 @@ class RAGEngine:
         if not self._ready or not self._vector_store:
             return []
 
-        filter_dict: Optional[dict] = None
-        if clause_type:
-            filter_dict = {"clause_type": clause_type}
-
-        try:
-            docs_with_scores = self._vector_store.similarity_search_with_score(
-                query, k=top_k, filter=filter_dict
-            )
-        except Exception:
-            # 元数据过滤可能因 Chroma 版本不支持而失败，回退到无过滤检索
-            docs_with_scores = self._vector_store.similarity_search_with_score(
-                query, k=top_k
-            )
+        # 知识文档索引时不含 clause_type 元数据，直接使用无过滤语义检索
+        docs_with_scores = self._vector_store.similarity_search_with_score(
+            query, k=top_k
+        )
 
         results: list[dict] = []
         for doc, score in docs_with_scores:
