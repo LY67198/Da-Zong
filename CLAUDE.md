@@ -346,6 +346,14 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 |---|---|---|
 | 角色清单"审查项"列空白 | `ChecklistRow.vue:4` | `item.description` → `item.item`（前端字段名对齐后端 schema `ChecklistItemResponse.item`） |
 | 审查进度条超过 100%（如 111%） | `review.js:33` | 删除 `onClauseCompleted` 中 `progress.value.completed += 1`（`onProgressUpdate` 已设绝对值，重复自增导致翻倍） |
+| 角色切换后审查结果无明显差异（法务/采购 90% 重叠） | `review_service.py:361-399` | 重写 `_build_role_checklist`：新增 `_classify_risk_role` + `_classify_clause_role`，每条审查结果强制单角色归属（风险类型关键词优先，条款类型兜底），消除交叉分配 |
+
+### 角色清单单归属重构（2026-06-23）
+
+- **问题**：旧 `_build_role_checklist` 把每条中/高风险同时加到法务和采购清单，导致 169 条结果中 143 条同时有 legal + procurement（90% 重叠），切换角色后视图几乎相同
+- **方案**：新增 `_classify_risk_role()` 按关键词（财务→采购→法务优先级）判定风险归属角色，新增 `_classify_clause_role()` 按条款类型兜底，`_build_role_checklist()` 先确定主角色再统一分配，条款类型项仅当与主角色匹配时才添加
+- **效果**：169 条结果中 83 仅法务 / 46 仅采购 / 29 仅财务 / 11 无，**零交叉**（法务+采购同时出现从 143 降至 0）
+- **涉及文件**：`review_service.py`（+ 2 函数，重构 1 函数），`review_results.json` / `checklists.json`（重新生成）
 
 ### 他人拉取后启动步骤
 
