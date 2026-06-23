@@ -41,6 +41,14 @@
         >
           {{ result.risk_level }}风险
         </span>
+        <!-- 证据数量徽标 -->
+        <span
+          v-if="result.compliance_basis?.length"
+          class="text-[11px] px-1.5 py-0.5 rounded-full font-medium text-text-secondary bg-black/5 flex items-center gap-1"
+        >
+          <span class="w-1 h-1 rounded-full bg-accent/60" />
+          {{ result.compliance_basis.length }}条依据
+        </span>
         <!-- 角色徽标 -->
         <span
           v-if="getPrimaryRole(result.role_checklist)"
