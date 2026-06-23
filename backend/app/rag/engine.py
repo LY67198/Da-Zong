@@ -82,7 +82,7 @@ class RAGEngine:
                 "source_type": doc.metadata.get("source_type", ""),
                 "source_title": doc.metadata.get("source_title", ""),
                 "chunk_text": doc.page_content,
-                "similarity": round(score, 4),
+                "similarity": round(1.0 / (1.0 + score), 4),
             })
         return results
 
