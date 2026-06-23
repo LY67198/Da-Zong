@@ -1,0 +1,4115 @@
+[
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-F99944C6",
+    "clause_type": "主体与资质",
+    "risk_level": "低",
+    "risk_type": "主体信息不完整",
+    "issue_summary": "合同条款仅列明双方公司名称，缺少统一社会信用代码、法定代表人、地址等必要信息，可能导致后续履约、通知送达或争议解决时主体识别困难。",
+    "compliance_basis": [],
+    "suggestion": "建议补充双方完整的工商登记信息，包括统一社会信用代码、法定代表人、注册地址、联系方式等，确保主体明确、可追溯。",
+    "suggested_text": "甲方（卖方）：宝山钢铁股份有限公司\n统一社会信用代码：________________\n法定代表人：________________\n地址：________________\n联系电话：________________\n\n乙方（买方）：华南重工集团有限公司\n统一社会信用代码：________________\n法定代表人：________________\n地址：________________\n联系电话：________________",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-F4777B9B",
+    "created_at": "2026-06-22T12:36:36.908254",
+    "updated_at": "2026-06-22T12:36:36.908254"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-C70EA50C",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的不明确",
+    "issue_summary": "条款仅有标题“第二条 标的与数量”，未明确约定标的物的具体名称、规格、质量、数量及计量单位等核心要素，导致合同履行缺乏基础，可能无法实现合同目的。",
+    "compliance_basis": [],
+    "suggestion": "应详细列明标的物的具体信息（如品名、型号、质量标准、数量、计量单位等），确保可执行。",
+    "suggested_text": "第二条 标的与数量\n1. 标的物：________（名称、规格、型号、质量标准等）。\n2. 数量：________（大写：________），计量单位：________。数量允许的误差范围：±____%。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅有标题“第二条 标的与数量”，未明确约定标的物的具体名称、规格、质量、数量及计量单位等核心要素，导致合同履行缺乏基础，可能无法实现合同目的。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-BEFFEE0C",
+    "created_at": "2026-06-22T12:36:42.269443",
+    "updated_at": "2026-06-22T12:36:42.269443"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-A5773DC5",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的物约定不明",
+    "issue_summary": "标的条款仅描述为'Q235B热轧卷板'，未明确具体规格（如厚度、宽度）、执行标准（如GB/T 3274-2017）、产地、长度、卷重等关键参数，可能导致双方对交付货物产生争议，甚至无法实现合同目的。",
+    "compliance_basis": [],
+    "suggestion": "建议补充标的物的详细技术参数和标准，包括但不限于：牌号、执行标准、厚度、宽度、卷重、产地、表面处理方式等，确保标的唯一确定。",
+    "suggested_text": "1. 标的：Q235B热轧卷板，执行标准：GB/T 3274-2017，规格：厚度[X]mm、宽度[X]mm，单卷重量[X]吨，产地：[XX钢厂]，表面状态：酸洗/不酸洗，交货状态：热轧。具体规格以双方确认的订单或质量证明书为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'标的条款仅描述为'Q235B热轧卷板'，未明确具体规格（如厚度、宽度）、执行标准（如GB/T 3274-2017）、产地、长度、卷重等关键参数，可能导致双方对交付货物产生争议，甚至无法实现合同目的。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-99FEEF9B",
+    "created_at": "2026-06-22T12:36:48.296634",
+    "updated_at": "2026-06-22T12:36:48.296634"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-2E0663A9",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的物规格不明确",
+    "issue_summary": "规格条款仅规定了厚度范围和宽度，缺少长度、材质、执行标准、公差等关键参数，可能导致交付产品与需求不符，引发履约争议甚至合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充长度、材质、执行标准、允许偏差等详细信息，明确产品技术要求和验收依据。",
+    "suggested_text": "2. 规格：厚度4.0mm-12.0mm，宽度1500mm，长度（定尺/不定尺）_______mm，材质_______，执行标准_______，厚度允许偏差_______，宽度允许偏差_______，不平度_______。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'规格条款仅规定了厚度范围和宽度，缺少长度、材质、执行标准、公差等关键参数，可能导致交付产品与需求不符，引发履约争议甚至合同目的无法实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-1B77AB24",
+    "created_at": "2026-06-22T12:36:53.963412",
+    "updated_at": "2026-06-22T12:36:53.963412"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-2997C5EF",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "标准过期/适用错误",
+    "issue_summary": "条款引用的GB/T 700-2006已被GB/T 700-2019替代，使用旧标准可能导致产品质量不符合现行要求，引发履约争议或验收不合格。",
+    "compliance_basis": [],
+    "suggestion": "建议引用最新有效版本的国家标准，或明确约定以合同签订时最新有效版本为准，避免因标准更新导致合同目的无法实现。",
+    "suggested_text": "3. 执行标准：GB/T 700-2019（如合同签订时已更新，填写最新版本号）；或约定为“本合同产品应符合合同签订时现行有效的国家标准，若标准更新，以最新版本为准。”",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款引用的GB/T 700-2006已被GB/T 700-2019替代，使用旧标准可能导致产品质量不符合现行要求，引发履约争议或验收不合格。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-04AB8383",
+    "created_at": "2026-06-22T12:36:59.700863",
+    "updated_at": "2026-06-22T12:36:59.700863"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-C4B6A0DF",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "数量浮动权归属不明确",
+    "issue_summary": "条款仅规定数量允许±5%浮动，但未明确该浮动权归属于买方还是卖方，也未约定行使浮动权的程序和通知义务，可能导致履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确浮动权的归属方（如买方或卖方单方决定，或双方协商），并增加浮动数量的通知期限、确认方式等细节。",
+    "suggested_text": "4. 数量：20,000吨。交货数量允许±5%的浮动，浮动权归属于【买方/卖方/双方协商确定】。行使浮动权的一方应提前【X】日书面通知对方，最终交货数量以通知为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅规定数量允许±5%浮动，但未明确该浮动权归属于买方还是卖方，也未约定行使浮动权的程序和通知义务，可能导致履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-BFBC7453",
+    "created_at": "2026-06-22T12:37:04.676098",
+    "updated_at": "2026-06-22T12:37:04.676098"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-7C05EC14",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "计量方式不公",
+    "issue_summary": "条款约定以甲方出厂磅单为唯一计量依据，乙方仅可监磅，未赋予乙方对计量结果的异议权或共同确认机制；误差超过±3‰时仅约定协商解决，缺乏明确处理规则，易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议增加双方共同计量或委托第三方计量机构进行复核的条款，并明确误差处理的具体方案（如以第三方计量结果为准、按比例调整结算量等），避免协商不成时陷入僵局。",
+    "suggested_text": "5. 计量方式：双方共同在甲方出厂处进行计量，计量结果经双方签字确认；如乙方未能到场监磅，则以甲方出厂磅单为准。计量误差超过±3‰时，双方应委托具备资质的第三方计量机构进行复核，并以复核结果作为结算依据，费用由过错方承担；如无过错方，由双方平均分担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款约定以甲方出厂磅单为唯一计量依据，乙方仅可监磅，未赋予乙方对计量结果的异议权或共同确认机制；误差超过±3‰时仅约定协商解决，缺乏明确处理规则，易引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7006AC0D",
+    "created_at": "2026-06-22T12:37:11.760094",
+    "updated_at": "2026-06-22T12:37:11.760094"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-EA690806",
+    "clause_type": "价格与结算",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "合同第三条仅有标题“价格与结算”，无具体内容，无法明确价格确定方式、结算时间、结算方式、币种、发票开具等关键要素，将导致合同无法履行或产生重大争议。",
+    "compliance_basis": [],
+    "suggestion": "必须补充完整的价格与结算条款，明确约定计价单位、价格调整机制、结算周期、支付方式、银行账户信息、发票类型及开票时间、逾期付款责任等内容。",
+    "suggested_text": "第三条 价格与结算\n3.1 合同单价：人民币______元/吨（含增值税）。价格为固定单价，合同期内不调整。\n3.2 结算数量：以双方确认的《提货确认单》或《收货回执》记载的数量为准。\n3.3 结算方式：每批次货物交付后______个工作日内，买方支付该批次货款的______%。余款在全部货物交付完毕后______个工作日内结清。\n3.4 支付方式：银行汇款至卖方指定账户。\n3.5 发票：卖方在收到每笔货款后______个工作日内开具等额增值税专用发票。\n3.6 逾期付款：买方逾期付款的，每逾期一日按应付未付金额的万分之______向卖方支付违约金。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-36CAB82C",
+    "created_at": "2026-06-22T12:37:18.537157",
+    "updated_at": "2026-06-22T12:37:18.537157"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-8300AA03",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "价格条款模糊",
+    "issue_summary": "条款未明确“月度上海地区Q235B热轧卷板市场均价”的具体数据来源、发布机构、采价时点及均价计算方法（如算术平均、加权平均），可能导致双方对价格基准产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确指定权威的价格数据来源（例如：我的钢铁网、上海钢联等），并注明采价时点（如每月最后一个工作日收盘价）及均价计算方式（如当月每日价格的算术平均值）。",
+    "suggested_text": "单价：以月度上海地区Q235B热轧卷板市场均价为基础，上浮50元/吨。其中“月度上海地区Q235B热轧卷板市场均价”指以[指定数据来源，如：我的钢铁网（www.mysteel.com）]发布的上海地区Q235B热轧卷板每月最后一个工作日的日度市场价为基础，计算当月所有工作日日度市场价的算术平均值。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'价格条款模糊'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-22E34F5A",
+    "created_at": "2026-06-22T12:37:24.399386",
+    "updated_at": "2026-06-22T12:37:24.399386"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-913CA780",
+    "clause_type": "价格与结算",
+    "risk_level": "高",
+    "risk_type": "预付款风险",
+    "issue_summary": "预付款比例高达30%（2700万元），但未约定预付款的用途、返还条件或担保措施，若甲方违约或无法履约，乙方将面临较大资金损失风险。",
+    "compliance_basis": [],
+    "suggestion": "建议增加预付款担保条款，要求甲方提供银行保函或同等信用担保，并明确预付款返还条件及违约责任。",
+    "suggested_text": "2. 预付款：合同签订后5个工作日内，乙方向甲方预付合同总价的30%，计人民币2,700万元。甲方应在收到预付款后3个工作日内，向乙方提供银行出具的不可撤销的预付款保函，保函金额等同于预付款金额，有效期至全部货物交付完毕之日止。若甲方未能按约定提供保函，乙方有权暂停支付预付款且不承担违约责任。若甲方根本违约或合同解除，甲方应在5日内全额返还预付款并支付自收到预付款之日起按同期LPR计算的资金占用利息。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'预付款风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6AC2334E",
+    "created_at": "2026-06-22T12:37:30.174623",
+    "updated_at": "2026-06-22T12:37:30.174623"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-B74FCF22",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算方式不明确",
+    "issue_summary": "条款未明确预付款金额、抵扣顺序、对账时间、税费处理及余额返还等关键细节，可能导致结算争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充预付款的具体金额或比例、每月对账及结算的具体时间、税费承担方式、剩余预付款的处理机制，并增加逾期结算的违约责任条款。",
+    "suggested_text": "3. 结算方式：3.1 买方应于本合同生效后X日内向卖方支付预付款人民币XX元（或按暂定总价XX%计算）。3.2 每月最后一日为结算日，双方根据买方当月实际提货量及合同约定单价进行结算，卖方开具增值税专用发票后，从预付款中逐月抵扣对应货款。3.3 预付款抵扣完毕后，买方应于次月X日前补足预付款至约定金额，否则卖方有权暂停供货。3.4 合同履行完毕或终止后，预付款余额应在X日内无息退还买方。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算方式不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E757A8AE",
+    "created_at": "2026-06-22T12:37:37.140217",
+    "updated_at": "2026-06-22T12:37:37.140217"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-5352498D",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "权利义务失衡/格式条款风险",
+    "issue_summary": "条款完全禁止乙方以产品质量异议为由拒绝或迟延支付尾款，剥夺了乙方依法享有的抗辩权。根据《民法典》第582条，买受人有权就质量问题要求减少价款或拒绝接受货物；该条款可能构成不合理免除或减轻甲方责任、加重乙方责任，依据《民法典》第497条可能被认定为无效格式条款。",
+    "compliance_basis": [],
+    "suggestion": "建议增加例外情形，允许乙方在提出合理质量异议时暂扣相应比例货款，或约定双方共同委托第三方检测，检测结果作为付款依据。",
+    "suggested_text": "4. 尾款支付：预付款不足以抵扣当月货款时，乙方应在收到甲方结算通知后15个工作日内补足差额。如乙方对产品质量存在异议，应在收到货物后[7]个工作日内书面提出，并提供初步证据；经双方协商或第三方检测确认质量不合格的，乙方有权暂扣不合格部分对应的货款，待问题解决后按实结算。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'权利义务失衡/格式条款风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F2212D36",
+    "created_at": "2026-06-22T12:37:44.477135",
+    "updated_at": "2026-06-22T12:37:44.477135"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-D32423BC",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "交付与验收条款仅有标题，无具体内容，无法确定交付方式、时间、地点、验收标准、验收程序等关键要素，存在重大履约风险",
+    "compliance_basis": [],
+    "suggestion": "补充完整的交付与验收条款，明确交付时间、地点、方式、运输责任、风险转移、验收标准、验收期限、验收方式、质量异议处理等",
+    "suggested_text": "4.1 交付方式：甲方应在合同约定的时间内将货物交付至合同约定地点，运输方式及费用由双方另行约定。\n4.2 交付时间：甲方应于【具体日期】前完成交付。\n4.3 交付地点：【具体地址】。\n4.4 风险转移：货物毁损、灭失的风险自甲方完成交付且乙方签收时起由甲方转移至乙方。\n4.5 验收标准：乙方应在收到货物后【X】个工作日内按照本合同约定的质量标准进行验收。\n4.6 验收程序：乙方验收合格后应出具验收合格证明；如发现数量或质量不符合约定的，应在【X】日内书面通知甲方，甲方应在【X】日内予以处理。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-529CA1FD",
+    "created_at": "2026-06-22T12:37:54.504913",
+    "updated_at": "2026-06-22T12:37:54.504913"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-70127AE3",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "交货与风险转移",
+    "issue_summary": "仅约定交货地点和自提方式，未明确提货期限、通知义务、逾期提货责任及货物风险转移时间点，可能导致履约争议或损失。",
+    "compliance_basis": [],
+    "suggestion": "补充提货期限、甲方通知义务、乙方逾期提货的责任（如仓储费、风险转移）以及货物毁损风险自乙方提货时转移等条款。",
+    "suggested_text": "1.1 交货地点：甲方厂区仓库（上海市宝山区）。\n1.2 交货方式：乙方自提。甲方应在约定交货日前【3】个工作日书面通知乙方提货。乙方应在收到通知后【5】个工作日内完成提货。\n1.3 风险转移：货物在甲方厂区仓库交由乙方或其指定承运人占有后，毁损、灭失的风险由乙方承担。乙方逾期未提货的，自提货期限届满之日起，货物风险转移至乙方，且乙方应承担逾期期间的仓储费用（按【XX元/吨/天】计算）及甲方因此产生的其他损失。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'仅约定交货地点和自提方式，未明确提货期限、通知义务、逾期提货责任及货物风险转移时间点，可能导致履约争议或损失。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7DD067F2",
+    "created_at": "2026-06-22T12:38:01.131804",
+    "updated_at": "2026-06-22T12:38:01.131804"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-FA27F825",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "交货时间不明确",
+    "issue_summary": "条款仅规定了交货截止日期，未明确具体交货时间、批次或触发条件，可能导致双方对卖方是否按时履约产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确交货的具体时间节点、分批交付安排或根据买方通知交货的机制，以避免履约争议。",
+    "suggested_text": "2. 交货期限：自合同生效之日起至2026年12月31日止。卖方应在合同生效后[具体天数]内完成首次交货，后续交货按[每月/每季度]分批交付，具体批次数量及时间以买方提前[通知天数]日书面通知为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性",
+        "关注'条款仅规定了交货截止日期，未明确具体交货时间、批次或触发条件，可能导致双方对卖方是否按时履约产生争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-FA4CF803",
+    "created_at": "2026-06-22T12:38:06.632413",
+    "updated_at": "2026-06-22T12:38:06.632413"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-1689D9CB",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "验收标准不合理",
+    "issue_summary": "条款规定乙方提货时仅现场检验外观和规格，签署提货确认单即视为验收合格，完全排除了对内在质量（如化学成分、性能指标等）的检验和异议权，可能导致买方在后续发现隐蔽瑕疵时无法追责，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议将验收分为初步验收和最终验收，初步验收仅针对外观、规格、数量等可当场检验的项目，最终验收则以权威质检报告为依据，并设置合理的质量异议期。同时明确内在质量标准及检测方法。",
+    "suggested_text": "3. 验收标准与质量异议\n3.1 初步验收：乙方提货时应对货物的外观、规格、数量进行现场检验，确认无误后签署提货确认单。该确认单仅代表对上述外观、规格、数量的认可。\n3.2 最终验收：货物的内在质量（包括但不限于化学成分、物理性能等）以双方共同委托的具备资质的第三方检验机构出具的检验报告为准。检验应在提货后【7】个工作日内完成。如检验不合格，乙方有权在收到报告后【3】个工作日内向甲方提出书面异议，甲方应在收到异议后【5】个工作日内处理。\n3.3 质量异议期：乙方对货物内在质量的异议应在提货后【15】日内提出，逾期视为验收合格，但存在隐蔽瑕疵且乙方无法在合理期限内发现的除外。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款规定乙方提货时仅现场检验外观和规格，签署提货确认单即视为验收合格，完全排除了对内在质量（如化学成分、性能指标等）的检验和异议权，可能导致买方在后续发现隐蔽瑕疵时无法追责，合同目的无法实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-35B622FA",
+    "created_at": "2026-06-22T12:38:15.767739",
+    "updated_at": "2026-06-22T12:38:15.767739"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-A178A2EC",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量异议期限不合理",
+    "issue_summary": "条款规定乙方提货后30日内必须书面通知质量异议并提供第三方检测报告，逾期视为质量合格。对于大宗商品交易，30天期限可能过短，尤其是某些质量问题需要较长时间才能发现或准备第三方检测，可能导致乙方丧失异议权，显失公平。",
+    "compliance_basis": [],
+    "suggestion": "建议适当延长质量异议期限，或允许在合理期限内先通知再补充检测报告，并将逾期视为质量合格条款修改为更公平的表述。",
+    "suggested_text": "4. 质量异议：乙方提货后发现内在质量问题的，应在60日内书面通知甲方，并在通知后30日内提供第三方检测报告。乙方在前述期限内通知的，视为质量异议有效；逾期未通知的，视为产品质量合格。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款规定乙方提货后30日内必须书面通知质量异议并提供第三方检测报告，逾期视为质量合格。对于大宗商品交易，30天期限可能过短，尤其是某些质量问题需要较长时间才能发现或准备第三方检测，可能导致乙方丧失异议权，显失公平。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E5A52713",
+    "created_at": "2026-06-22T12:38:21.683467",
+    "updated_at": "2026-06-22T12:38:21.683467"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-BD4142D1",
+    "clause_type": "质量与违约",
+    "risk_level": "高",
+    "risk_type": "合同条款缺失",
+    "issue_summary": "第五条只有标题，无具体质量标准和违约责任的实质内容，导致合同核心权利义务不明确，可能无法实现合同目的。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完整的质量条款和违约条款，包括但不限于：质量标准（如国家标准、行业标准或双方约定）、检验方式、不合格品的处理、违约金计算方式、赔偿范围等。",
+    "suggested_text": "第五条 质量与违约\n5.1 质量标准：卖方交付的货物应符合（例如：国家标准GB/T xxx-xxxx、行业标准或双方约定的技术规格，具体见附件）。\n5.2 检验：买方有权在货物到达后（如7个工作日）内进行检验。如发现质量不符，应及时通知卖方。卖方应在收到通知后（如3个工作日）内提出处理方案。\n5.3 违约责任：若卖方交付的货物不符合质量标准，买方有权要求退货、换货、降价或解除合同，并要求卖方赔偿因此造成的直接损失（包括但不限于运输费、仓储费、检验费等）。卖方还应按合同总价款的（如10%）支付违约金。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-81B1B422",
+    "created_at": "2026-06-22T12:38:27.786213",
+    "updated_at": "2026-06-22T12:38:27.786213"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-DBCFB4D8",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量约定不明确",
+    "issue_summary": "条款仅笼统约定“符合合同约定的标准和规格”，但未明确具体的质量标准（如国家标准、行业标准或双方的详细技术参数），也未约定检验期限、检验方式及不符合标准时的违约责任，容易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议细化质量标准，明确适用的国家、行业或企业标准编号及具体技术要求；同时增加检验条款和违约责任条款，如约定验收期限、检验方法、不合格品的处理方式（退货、换货、赔偿损失等）。",
+    "suggested_text": "1. 质量保证：甲方保证交付的产品符合本合同附件[具体附件名称]中约定的质量标准和技术规格。若该标准未作明确规定，则产品应符合中华人民共和国现行有效的国家标准；无国家标准的，适用行业标准；无行业标准的，按双方确认的样品或通常适用的标准执行。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅笼统约定“符合合同约定的标准和规格”，但未明确具体的质量标准（如国家标准、行业标准或双方的详细技术参数），也未约定检验期限、检验方式及不符合标准时的违约责任，容易引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A860EA3A",
+    "created_at": "2026-06-22T12:38:34.022193",
+    "updated_at": "2026-06-22T12:38:34.022193"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-18A0D4DA",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "责任限制风险",
+    "issue_summary": "该条款完全排除了卖方因产品质量问题导致的间接损失、停工损失和利润损失，可能严重损害买方（采购方）的权益。若质量问题引发生产中断或重大经济损失，买方将无法获得充分赔偿，导致责任分配不公。",
+    "compliance_basis": [],
+    "suggestion": "建议删除或修改该排除条款，或增加合理的赔偿上限（如合同总价的一定比例），以平衡双方利益。尤其当卖方存在重大过失或故意时，此类排除可能被认定为无效。",
+    "suggested_text": "如产品不符合约定标准，甲方负责退换货并承担退换货产生的合理运费。若因产品质量问题给乙方造成直接损失以及经双方确认的合理间接损失（包括但不限于停工损失、利润损失），甲方应予以赔偿，但赔偿总额不超过该批次产品合同总价的[XX]%。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'责任限制风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-05B423D0",
+    "created_at": "2026-06-22T12:38:44.213086",
+    "updated_at": "2026-06-22T12:38:44.213086"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-5F16E5D2",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "违约责任过高",
+    "issue_summary": "条款约定逾期提货按未提货款总额每日千分之三支付仓储费，年化费率高达109.5%，远超法律支持的合理范围（通常不超过实际损失30%），可能被法院认定为违约金过高而调减，导致合同约定无法完全执行，增加争议风险。",
+    "compliance_basis": [],
+    "suggestion": "建议将每日仓储费比例调整为合理水平（如万分之五）并设置累计上限，或参照实际仓储保管费用标准约定，避免因过高被司法调整。",
+    "suggested_text": "3. 逾期提货：乙方未按期提货的，每逾期一日按未提货款总额的万分之五向甲方支付仓储费，但累计仓储费不得超过未提货款总额的百分之二十。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'违约责任过高'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-86CE6E59",
+    "created_at": "2026-06-22T12:38:51.721542",
+    "updated_at": "2026-06-22T12:38:51.721542"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-517F52B5",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "违约金过高",
+    "issue_summary": "该条款仅约定了甲方原因逾期交付的违约金，未明确乙方原因（如未按时付款）导致无法交货的处理方式，责任分配不均衡。且每日千分之三的违约金比例（年化约109.5%）可能被认定为过高，依据《民法典》第585条，当事人可请求法院或仲裁机构适当减少。",
+    "compliance_basis": [],
+    "suggestion": "1. 增加对乙方原因导致逾期交付的违约责任条款，使权利义务对等。2. 降低违约金比例至合理范围（如每日万分之五），或参照市场利率调整。",
+    "suggested_text": "4.1 因甲方原因逾期交付的，每逾期一日，甲方应按逾期交付货物总价款的万分之五向乙方支付违约金，但累计违约金总额不超过逾期交付货物总价款的5%。4.2 因乙方原因（包括但不限于未按时支付货款、未及时提供必要信息等）导致甲方无法按时交货的，逾期责任由乙方承担，每逾期一日，乙方应按未交付货物总价款的万分之五向甲方支付违约金，累计不超过未交付货物总价款的5%。",
+    "role_checklist": {
+      "legal": [
+        "评估'违约金过高'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A85F9FE5",
+    "created_at": "2026-06-22T12:38:58.648041",
+    "updated_at": "2026-06-22T12:38:58.648041"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-EE3A7C9F",
+    "clause_type": "发票与税务",
+    "risk_level": "高",
+    "risk_type": "合同条款缺失",
+    "issue_summary": "发票与税务条款仅有标题而无具体内容，缺乏对开票时间、发票类型、税率、发票交付、税务责任及争议处理等关键要素的规定，可能导致付款延迟、税务合规风险及履约争议。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的发票与税务条款，明确开票义务、时间、类型、税率、发票交付方式、税务责任分担以及因发票问题导致的违约责任。",
+    "suggested_text": "第六条 发票与税务\n6.1 卖方应在买方支付货款后[ ]个工作日内，向买方开具合法有效的增值税专用发票，发票金额应等于实际付款金额（或合同总金额扣除预付款等），税率为[ ]%。\n6.2 发票应注明合同编号、货物名称、规格、数量、单价、总价等信息，并加盖发票专用章。\n6.3 若因卖方开具的发票不符合法律法规或税务部门要求，导致买方无法抵扣或遭受损失的，卖方应承担全部责任并及时重新开具合规发票。\n6.4 双方因税务问题产生的争议，应友好协商解决；协商不成的，可提交合同约定的争议解决机构处理。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-97E251F6",
+    "created_at": "2026-06-22T12:39:05.699830",
+    "updated_at": "2026-06-22T12:39:05.699830"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-7B32C018",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "发票与税务条款不完整",
+    "issue_summary": "条款仅简单约定税率，未明确开票时间、发票内容、开具要求、交付方式、发票不符的处理及合规责任等，可能导致后续发票争议，影响付款和税务抵扣。",
+    "compliance_basis": [],
+    "suggestion": "建议补充发票开具的具体细节，包括开票时间（如付款前/后）、发票内容需与实际交易一致、交付方式（纸质/电子）、发票不符时的处理流程（如重新开具、赔偿延迟损失）以及确保发票合法合规的保证责任。",
+    "suggested_text": "甲方应在收到乙方付款后3个工作日内，向乙方开具合法有效的、税率为13%的增值税专用发票，发票内容必须与合同标的及实际交易一致，并按照乙方要求提供纸质或电子发票。如甲方开具的发票不符合税务规定或存在错误，甲方应在收到乙方通知后3个工作日内重新开具正确的发票，并承担因发票问题导致乙方的所有损失（包括但不限于无法抵扣的税款、滞纳金、罚款等）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核发票与税务条款的财务合规性",
+        "确认'发票与税务条款不完整'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-B844FBA7",
+    "created_at": "2026-06-22T12:39:12.449544",
+    "updated_at": "2026-06-22T12:39:12.449544"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-FC7E8992",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算与发票不匹配风险",
+    "issue_summary": "条款未明确发票开具的具体时间（如每月几号前），也未约定当实际结算金额发生调整（如退货、折扣、质量扣款等）时发票的变更或红冲处理方式，可能导致发票与最终结算金额不一致，引发税务和财务争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充发票开具的具体时间节点，并明确结算金额调整后的发票处理流程。",
+    "suggested_text": "2. 发票按月开具，卖方应于每月【5】日前向买方开具与上月实际结算金额一致的增值税专用发票。如结算金额在发票开具后发生调整，双方应重新核对并按规定开具红字发票或补充发票。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算与发票不匹配风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F74DDEE0",
+    "created_at": "2026-06-22T12:39:18.019698",
+    "updated_at": "2026-06-22T12:39:18.019698"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-235EDDAA",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款缺失",
+    "issue_summary": "合同第七条仅有标题‘争议解决’，无具体内容，未约定争议解决方式（仲裁或诉讼）、管辖机构或地点，可能导致合同履行中发生争议时无法确定解决途径，增加纠纷解决成本和时间。",
+    "compliance_basis": [],
+    "suggestion": "建议补充明确的争议解决条款，包括选择仲裁或诉讼，并指定具体的仲裁机构或管辖法院、法律适用及仲裁地。",
+    "suggested_text": "第七条 争议解决\n因本合同引起的或与本合同有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均有权将争议提交【具体仲裁机构名称，例如：中国国际经济贸易仲裁委员会（CIETAC）】按照申请仲裁时该会现行有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。仲裁地点为【城市名称】。仲裁费用由败诉方承担，除非仲裁庭另有裁决。\n（或：双方同意将争议提交【具体法院名称，例如：合同签订地/标的物所在地】有管辖权的人民法院诉讼解决。）",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-EAA9A368",
+    "created_at": "2026-06-22T12:39:23.767398",
+    "updated_at": "2026-06-22T12:39:23.767398"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-5C4FE6D1",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款约定不明",
+    "issue_summary": "条款仅约定“友好协商解决”，未约定协商不成后的具体争议解决方式（如诉讼或仲裁），也未明确管辖法院或仲裁机构。根据《民法典》第470条及争议解决条款应明确具体的一般原则，该条款可能导致争议无法有效解决，增加履约风险和成本。",
+    "compliance_basis": [],
+    "suggestion": "补充约定协商不成的争议解决方式，明确选择诉讼或仲裁，并指定具体的法院或仲裁机构。建议二选一：1）诉讼管辖法院；2）仲裁机构及仲裁规则。",
+    "suggested_text": "1. 凡因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。协商不成的，任何一方均有权向【填写具体的人民法院（如：合同签订地/合同履行地/被告住所地人民法院）】提起诉讼。/ 协商不成的，任何一方均有权将争议提交【填写具体的仲裁委员会名称（如：中国国际经济贸易仲裁委员会）】按照其届时有效的仲裁规则进行仲裁。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款约定不明'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A92D8902",
+    "created_at": "2026-06-22T12:39:30.841748",
+    "updated_at": "2026-06-22T12:39:30.841748"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-A5336FEA",
+    "clause_type": "争议解决",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-34F9790B",
+    "created_at": "2026-06-22T12:39:41.310900",
+    "updated_at": "2026-06-22T12:39:41.310900"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-EA4E18E3",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "仲裁协议效力风险",
+    "issue_summary": "条款仅声明仲裁裁决终局性，未明确指定仲裁机构、仲裁规则、仲裁地等必要内容，可能导致仲裁协议因约定不明而无效，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "明确约定具体的仲裁机构、仲裁规则和仲裁地，确保仲裁协议具备可执行性。",
+    "suggested_text": "凡因本合同引起的或与本合同有关的任何争议，双方应提交【中国国际经济贸易仲裁委员会（CIETAC）】按照申请仲裁时该会现行有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。仲裁地为【北京】。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'仲裁协议效力风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-5605808F",
+    "created_at": "2026-06-22T12:39:46.358851",
+    "updated_at": "2026-06-22T12:39:46.358851"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-791369D3",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-FF6077F5",
+    "created_at": "2026-06-22T12:39:49.266869",
+    "updated_at": "2026-06-22T12:39:49.266869"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-E71FE563",
+    "clause_type": "不可抗力",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "不可抗力条款仅有标题，无具体定义、通知义务、法律后果等实质性内容，导致合同履行中无法明确不可抗力事件的认定标准和责任分配，易产生争议甚至合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的不可抗力条款，明确不可抗力的范围、通知时限、举证责任、减损义务、免责范围及合同解除条件等。",
+    "suggested_text": "第八条 不可抗力\n8.1 不可抗力是指不能预见、不能避免并不能克服的客观情况，包括但不限于：自然灾害（如地震、洪水、台风）、战争、罢工、政府行为、疫情等。\n8.2 遭遇不可抗力的一方应在事件发生后24小时内书面通知对方，并在7日内提供有关机构出具的证明文件。\n8.3 因不可抗力导致合同无法履行的，受影响方可根据事件影响程度部分或全部免除违约责任，但应及时采取合理措施减少损失。\n8.4 若不可抗力持续超过30日，任何一方有权书面通知对方解除本合同，双方互不承担违约责任。\n8.5 不可抗力事件结束后，双方应尽快恢复合同履行。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-520EA91A",
+    "created_at": "2026-06-22T12:39:55.529615",
+    "updated_at": "2026-06-22T12:39:55.529615"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-723A77A8",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "不可抗力条款不完整",
+    "issue_summary": "条款仅规定了通知和证明义务，但未明确不可抗力的定义范围、通知时限、证明要求、责任免除范围、减损义务以及合同解除条件，可能导致履约争议和责任不清。",
+    "compliance_basis": [],
+    "suggestion": "建议补充不可抗力的具体定义（如列举典型事件）、通知时限（如发生之日起7日内）、证明文件要求（如政府证明或媒体报告）、受影响方应当采取的减损措施、责任免除范围（如免除迟延履行责任或全部责任）、以及持续影响下的合同解除条件。",
+    "suggested_text": "因不可抗力导致本合同无法履行或部分无法履行的，受影响方应在不可抗力事件发生后7日内书面通知对方，并提供相关政府部门或权威机构出具的证明文件。受影响方应尽合理努力减少不可抗力造成的不利影响。不可抗力事件连续超过30日的，任何一方有权单方解除本合同。不可抗力包括但不限于自然灾害（地震、洪水、台风等）、战争、政府行为、疫情等不能预见、不能避免且不能克服的客观情况。因不可抗力造成合同无法履行的，受影响方不承担违约责任，但应当采取合理措施防止损失扩大。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'不可抗力条款不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6592BBE5",
+    "created_at": "2026-06-22T12:40:02.581596",
+    "updated_at": "2026-06-22T12:40:02.581596"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-1CC44F82",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "不可抗力定义不完整",
+    "issue_summary": "不可抗力事件列举过于笼统，尤其是“行业政策重大调整”定义模糊，缺乏判断标准和程序性规定（如通知义务、减损义务），可能导致履约争议或一方滥用。",
+    "compliance_basis": [],
+    "suggestion": "建议细化不可抗力的具体情形，增加兜底条款，并明确通知、证明、减损等程序性要求。",
+    "suggested_text": "2. 不可抗力包括：地震、洪水、台风、战争、政府征收或征用、行业政策重大调整以及其他不能预见、不能避免并不能克服的客观情况。发生不可抗力的一方应在事件发生后[5]个工作日内书面通知对方，并提供有权机构出具的证明文件。受影响方应尽合理努力减少损失，否则应就扩大的损失承担责任。",
+    "role_checklist": {
+      "legal": [
+        "评估'不可抗力定义不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E05D3C82",
+    "created_at": "2026-06-22T12:40:09.859904",
+    "updated_at": "2026-06-22T12:40:09.859904"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-407DB9D4",
+    "clause_type": "质量与违约",
+    "risk_level": "低",
+    "risk_type": "条款不完整",
+    "issue_summary": "条款仅规定了解除合同的权利，未明确解除后的法律后果（如款项结算、货物处理、责任豁免等），可能引发后续争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充解除合同后的处理机制，包括费用结算、货物返还或处置、不可抗力损失的承担方式等。",
+    "suggested_text": "3. 不可抗力持续超过45日的，任何一方可书面通知对方解除合同。合同解除后，双方应相互返还已收到的款项或货物（无法返还的按合理价格补偿），因不可抗力导致的直接损失由各自承担，互不追究违约责任。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认质量与违约条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-BEC0278B",
+    "created_at": "2026-06-22T12:40:15.261706",
+    "updated_at": "2026-06-22T12:40:15.261706"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-EE4E6C5A",
+    "clause_type": "其他",
+    "risk_level": "高",
+    "risk_type": "合同不完整",
+    "issue_summary": "第九条附则仅有标题，缺少具体内容，导致合同不完整，可能遗漏重要约定（如争议解决、合同生效、送达地址等），影响合同目的实现",
+    "compliance_basis": [],
+    "suggestion": "建议补充附则的具体内容，包括但不限于争议解决方式、合同生效条件、份数及效力、通知送达地址等条款",
+    "suggested_text": "第九条 附则\n9.1 本合同自双方签字盖章之日起生效。\n9.2 本合同一式肆份，甲乙双方各执贰份，具有同等法律效力。\n9.3 因履行本合同发生的争议，双方应友好协商解决；协商不成的，任何一方均有权向合同签订地有管辖权的人民法院提起诉讼。\n9.4 双方确认以下地址为通知送达地址，任何一方变更地址应书面通知对方，否则原地址仍为有效送达地址：\n甲方地址：\n乙方地址：",
+    "role_checklist": {
+      "legal": [
+        "评估'合同不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-12F1E8D0",
+    "created_at": "2026-06-22T12:40:20.386421",
+    "updated_at": "2026-06-22T12:40:20.386421"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-7DF95F75",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-0B56F096",
+    "created_at": "2026-06-22T12:40:22.957532",
+    "updated_at": "2026-06-22T12:40:22.957532"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-0FB66289",
+    "clause_type": "其他",
+    "risk_level": "低",
+    "risk_type": "合同生效条件",
+    "issue_summary": "条款仅规定'盖章'为生效条件，排除了签字等其他有效签署方式，可能导致自然人签署或一方仅签字时合同效力争议。",
+    "compliance_basis": [],
+    "suggestion": "建议将生效条件扩展为签字或盖章，以符合《民法典》关于合同成立的一般规定，避免因签署形式瑕疵影响合同效力。",
+    "suggested_text": "2. 本合同自双方签字或盖章之日起生效。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-B735FF25",
+    "created_at": "2026-06-22T12:40:29.012318",
+    "updated_at": "2026-06-22T12:40:29.012318"
+  },
+  {
+    "task_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "clause_id": "clauses-57CBCDBC",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "格式条款效力风险",
+    "issue_summary": "“最终解释权归甲方所有”条款排除了乙方对合同条款的解释权利，违反《民法典》第498条关于格式条款解释规则，可能被认定为无效格式条款，且易引发争议。",
+    "compliance_basis": [],
+    "suggestion": "删除该条款，或修改为双方对合同条款有争议时协商一致解决，协商不成的可依法解释。",
+    "suggested_text": "本合同条款如有争议，双方应友好协商解决；协商不成的，按照相关法律法规及交易习惯进行解释。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'格式条款效力风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-745B6DF0",
+    "created_at": "2026-06-22T12:40:34.162792",
+    "updated_at": "2026-06-22T12:40:34.162792"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-7A9C2331",
+    "clause_type": "主体与资质",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-E4493B53",
+    "created_at": "2026-06-22T13:21:36.991899",
+    "updated_at": "2026-06-22T13:21:36.991899"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-493A7DAC",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的物描述不清",
+    "issue_summary": "条款仅写明标的为'动力煤（烟煤）'，未明确具体规格、质量标准、产地、数量等关键要素，容易在履约中产生争议，甚至导致合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议明确动力煤的具体质量指标（如热值、硫分、灰分、挥发分等）、产地、数量（或数量确定方式）、计量单位等，并可以约定质量检验标准。",
+    "suggested_text": "1. 标的：动力煤（烟煤），具体规格和质量标准如下：热值≥5000大卡/千克（收到基低位发热量），硫分≤0.8%，灰分≤20%，挥发分≥25%，水分≤10%。产地为山西大同。数量：100,000吨（±10%由卖方决定）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅写明标的为'动力煤（烟煤）'，未明确具体规格、质量标准、产地、数量等关键要素，容易在履约中产生争议，甚至导致合同目的无法实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-4AD720FF",
+    "created_at": "2026-06-22T13:21:38.140703",
+    "updated_at": "2026-06-22T13:21:38.140703"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-035D503F",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的物不明确",
+    "issue_summary": "合同标的与数量条款仅有标题，未约定具体的标的物名称、规格、型号、数量及计量单位等关键内容，导致合同标的无法确定，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "应在本条款中明确约定标的物的详细名称、规格型号、技术标准、数量、计量单位及允许的尾差或溢短装比例等信息，以确保合同标的清晰、可执行。",
+    "suggested_text": "第二条 标的与数量\n1. 标的物名称：[填写具体货物名称]\n2. 规格型号：[填写具体规格、型号、等级、技术标准等]\n3. 数量：[填写具体数量]（单位：[如吨、桶、件等]）\n4. 允许的溢短装比例：不超过[ ]%（如适用）。\n5. 计量方式：[如过磅、检尺、理论计算等]。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'合同标的与数量条款仅有标题，未约定具体的标的物名称、规格、型号、数量及计量单位等关键内容，导致合同标的无法确定，合同目的无法实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-78D66A7C",
+    "created_at": "2026-06-22T13:21:38.891309",
+    "updated_at": "2026-06-22T13:21:38.891309"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-17BDE394",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "数量约定不明确",
+    "issue_summary": "条款仅笼统规定全年120万吨、按月均10万吨供货，未明确每月供货数量是否为固定值、是否允许浮动、调整机制以及未完成月均量或超额的处理方式，可能导致履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议细化每月供货数量为明确的交货计划，约定是否允许月度间数量调整（如提前通知或双方协商），以及全年总量不变前提下各月数量浮动范围。同时可增加分批交付时间表、单次交货量、验收节点等。",
+    "suggested_text": "3. 数量：全年交易总量为120万吨。双方应按月均10万吨组织供货，每月实际供货数量可在±10%范围内浮动，但全年总量不得超过120万吨。具体每月交货计划由双方于每月前15日内以书面形式确认，如需调整，应提前5个工作日通知对方并取得同意。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅笼统规定全年120万吨、按月均10万吨供货，未明确每月供货数量是否为固定值、是否允许浮动、调整机制以及未完成月均量或超额的处理方式，可能导致履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-FF406A1E",
+    "created_at": "2026-06-22T13:21:39.934753",
+    "updated_at": "2026-06-22T13:21:39.934753"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-B84BDD16",
+    "clause_type": "价格与结算",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性"
+      ]
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-CB00E7CB",
+    "created_at": "2026-06-22T13:21:40.428059",
+    "updated_at": "2026-06-22T13:21:40.428059"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-24EDE2E8",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "计量争议风险",
+    "issue_summary": "仅约定以到厂轨道衡计量为准，且允许误差±5‰，未明确当误差超出允许范围时的处理方式（如复检、第三方仲裁等），可能导致交货数量争议和付款纠纷。",
+    "compliance_basis": [],
+    "suggestion": "建议增加双方计量差异的解决机制，明确当误差超过±5‰时，双方可协商或委托第三方权威机构复核，并约定复核费用的承担方。",
+    "suggested_text": "4. 计量方式：以到厂轨道衡计量为准，允许误差±5‰。若双方对计量结果存在争议且误差超过±5‰，应在48小时内申请第三方具有资质的计量机构进行复核，复核结果作为最终结算依据，复核费用由误差较大方承担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'仅约定以到厂轨道衡计量为准，且允许误差±5‰，未明确当误差超出允许范围时的处理方式（如复检、第三方仲裁等），可能导致交货数量争议和付款纠纷。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A89BCE0F",
+    "created_at": "2026-06-22T13:21:41.443678",
+    "updated_at": "2026-06-22T13:21:41.443678"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-F3602FF1",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "质量标准不明确",
+    "issue_summary": "条款中煤质指标的检验基准表述不统一，特别是挥发分使用'Var'（收到基）与行业常用的空气干燥基（Vad）可能不一致，且未明确引用国家标准（如GB/T 212、GB/T 213），容易导致后续检验争议和合同履行纠纷。",
+    "compliance_basis": [],
+    "suggestion": "建议明确各指标的检验基准（如收到基、空气干燥基），并引用国家标准作为检验依据，同时统一指标符号与行业惯例一致。",
+    "suggested_text": "2. 规格（各项指标按GB/T 212、GB/T 213等国家标准检测）：收到基低位发热量（Qnet,ar）≥5500大卡/千克，收到基全水分（Mt,ar）≤12%，收到基灰分（Aar）≤18%，空气干燥基挥发分（Vad）≥25%，收到基硫分（St,ar）≤0.8%。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款中煤质指标的检验基准表述不统一，特别是挥发分使用'Var'（收到基）与行业常用的空气干燥基（Vad）可能不一致，且未明确引用国家标准（如GB/T 212、GB/T 213），容易导致后续检验争议和合同履行纠纷。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-36C986D7",
+    "created_at": "2026-06-22T13:21:43.488046",
+    "updated_at": "2026-06-22T13:21:43.488046"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-A6981060",
+    "clause_type": "标的与数量",
+    "risk_level": "低",
+    "risk_type": "定价机制不完善",
+    "issue_summary": "条款仅指定了单一价格指数作为基准，未明确指数发布延迟、调整或停发时的替代机制，可能导致未来定价无法确定或产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议增加补充条款，约定若指数异常无法获取时的替代定价方式（如参考其他权威指数或协商定价），并明确指数调整或修订后的适用规则。",
+    "suggested_text": "1. 基准价：以环渤海动力煤价格指数（BSPI）5500大卡规格品月度均价为基准。2. 若该指数因任何原因未能及时发布、停止发布或发生实质性变更，双方应协商确定替代价格指数或定价方法；若协商不成，可参照同期其他权威动力煤价格指数（如CCI、CCTD等）确定基准价。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-95341088",
+    "created_at": "2026-06-22T13:21:43.969427",
+    "updated_at": "2026-06-22T13:21:43.969427"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-2EC99537",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "付款周期过长",
+    "issue_summary": "付款期限为45个工作日（约2个月），可能造成乙方资金占用过大，增加回款风险，尤其在大宗商品交易中，长账期可能影响供应商现金流。",
+    "compliance_basis": [],
+    "suggestion": "建议缩短付款期限至30个自然日或15个工作日，并明确发票开具后付款起算的具体时点（如‘收到发票后第X日’）。",
+    "suggested_text": "3. 结算周期：每月结算一次，乙方开具增值税专用发票后，甲方在30个自然日内支付货款。如遇节假日，付款日顺延至下一个工作日。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'付款周期过长'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E8B0EDD8",
+    "created_at": "2026-06-22T13:21:44.978379",
+    "updated_at": "2026-06-22T13:21:44.978379"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-C905AE94",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "价格调整机制不公",
+    "issue_summary": "热值计价条款中，高于基准200大卡以内不加价，但低于基准则直接扣减，缺乏对称的免调区间，可能导致供应方在热值偏低时承担额外扣减，而买方在热值偏高时未获得相应加价，显失公平；且未明确基准热值具体数值，易引发争议。",
+    "compliance_basis": [],
+    "suggestion": "建议在条款中明确基准热值数值，并设置对称的免调区间（如低于基准200大卡以内不扣减），或调整计价规则使之对等。",
+    "suggested_text": "2. 热值计价：以合同约定的基准热值（例如5500大卡/千克）为基准，实际热值高于基准200大卡（不含）以内的部分不加价，高于基准200大卡以上的部分每增加1大卡加价0.15元/吨；实际热值低于基准200大卡（不含）以内的部分不扣减，低于基准200大卡以上的部分每减少1大卡扣减0.15元/吨。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'价格调整机制不公'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-53CF75C5",
+    "created_at": "2026-06-22T13:21:45.432991",
+    "updated_at": "2026-06-22T13:21:45.432991"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-48027C33",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "交付时间约定不明",
+    "issue_summary": "交货期限仅约定为一年期时间段，未明确具体交货时间或分批交货计划，可能导致卖方任意选择交货时间，影响买方生产经营安排，引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议细化交货时间，可约定具体的交货日期、月度/季度交货计划，或设置卖方提前通知义务，确保交付时间明确、可执行。",
+    "suggested_text": "2. 交货期限及计划：卖方应于【具体交货日期】前一次性交付全部货物；或按以下计划分批交付：【具体时间与数量】。卖方每次交货前应提前【X】日书面通知买方，买方确认后方可执行。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性",
+        "关注'交货期限仅约定为一年期时间段，未明确具体交货时间或分批交货计划，可能导致卖方任意选择交货时间，影响买方生产经营安排，引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F565E493",
+    "created_at": "2026-06-22T13:21:48.949428",
+    "updated_at": "2026-06-22T13:21:48.949428"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-1ADA2153",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "验收标准不明确/不公平",
+    "issue_summary": "验收标准仅以甲方到厂第三方检测机构检测结果为准，未明确第三方机构需经双方认可，可能导致乙方对检测结果异议时缺乏救济途径。",
+    "compliance_basis": [],
+    "suggestion": "建议明确第三方检测机构需经双方共同认可，或增加异议复检机制。",
+    "suggested_text": "3. 验收标准：以甲乙双方共同认可的第三方检测机构到厂出具的检测结果为准。如一方对检测结果有异议，可提交双方协商确定的另一家检测机构进行复检，复检结果为最终依据。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'验收标准仅以甲方到厂第三方检测机构检测结果为准，未明确第三方机构需经双方认可，可能导致乙方对检测结果异议时缺乏救济途径。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-FF04E730",
+    "created_at": "2026-06-22T13:21:49.428689",
+    "updated_at": "2026-06-22T13:21:49.428689"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-AD380049",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "第四条仅保留标题，无任何具体内容。交付与验收是买卖合同的核心条款，缺失将导致交付时间、地点、方式、验收标准、验收程序及异议处理等关键履约要素无法确定，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的交付与验收条款，明确交付时间、地点、方式、风险转移时点、验收标准、验收期限、验收方式、不合格处理机制、费用承担等内容。",
+    "suggested_text": "第四条 交付与验收\n4.1 交付时间：卖方应于【】年【】月【】日前将合同项下货物交付至买方指定地点。\n4.2 交付地点：【具体地址】。\n4.3 运输方式及费用承担：【】。\n4.4 风险转移：货物毁损、灭失的风险自买方或其指定收货人签收货物时起由卖方转移至买方。\n4.5 验收标准：货物应符合本合同第一条约定的质量标准及技术规格。\n4.6 验收期限：买方应在收到货物后【】个工作日内完成验收。\n4.7 验收方式：买方有权对货物的数量、外观、规格等进行检验，如发现不符，应在验收期内书面通知卖方。卖方应在收到通知后【】日内处理。\n4.8 质量异议：买方在验收后发现货物存在隐蔽瑕疵的，应在发现后【】日内向卖方提出，卖方应承担相应责任。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-15EA6D7F",
+    "created_at": "2026-06-22T13:21:49.428763",
+    "updated_at": "2026-06-22T13:21:49.428763"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-645E156D",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "交货地点不明确",
+    "issue_summary": "条款仅笼统表述为‘甲方电厂煤场’，依赖附件确定具体地址，若附件缺失、不清晰或后续变更，可能导致交货地点争议，影响履约和风险转移判断。",
+    "compliance_basis": [],
+    "suggestion": "明确附件必须包含各电厂具体地址及煤场位置，并约定若附件未提供或地址变更时的通知义务及默认处理方式。",
+    "suggested_text": "交货地点：甲方指定电厂煤场（各电厂具体地址及煤场位置详见附件一，附件未提供或甲方变更地址时，应提前【7】日书面通知乙方，以通知为准）",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅笼统表述为‘甲方电厂煤场’，依赖附件确定具体地址，若附件缺失、不清晰或后续变更，可能导致交货地点争议，影响履约和风险转移判断。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-776C9938",
+    "created_at": "2026-06-22T13:21:49.428812",
+    "updated_at": "2026-06-22T13:21:49.428812"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-37550A78",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "资金安全风险、履约条件不明确",
+    "issue_summary": "预付款金额巨大，'未能正常供煤'定义模糊，未约定退款逾期违约责任及资金占用补偿，甲方资金安全缺乏保障。",
+    "compliance_basis": [],
+    "suggestion": "明确'未能正常供煤'的具体情形（如数量、质量、时间等违约）；增加预付款专款专用或担保措施（如银行保函）；约定逾期退款违约金（如每日万分之五）及甲方损失索赔权；考虑预付款的资金占用利息。",
+    "suggested_text": "4. 预付款：甲方在合同签订后10个工作日内向乙方预付人民币1,000万元，该预付款专项用于本合同项下供煤采购，乙方应出具专款专用承诺函。预付款在最后一个月结算时等额抵扣货款。若乙方出现下列情形之一，视为未能正常供煤，应在5个工作日内将预付款全额退还甲方，并按日万分之五支付自预付款支付日起至实际退还日止的资金占用利息：（1）未按合同约定的供煤计划、数量、质量或时间要求供煤，累计供煤量低于合同总量的80%；（2）明确表示或以行为表明不再履行供煤义务；（3）其他致使合同目的无法实现的违约行为。逾期退还的，每逾期一日，按未退还款项的千分之五支付违约金。本条款不影响甲方根据合同其他条款向乙方主张违约赔偿的权利。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'资金安全风险、履约条件不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-33381B24",
+    "created_at": "2026-06-22T13:21:50.942569",
+    "updated_at": "2026-06-22T13:21:50.942569"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-871EC712",
+    "clause_type": "标的与数量",
+    "risk_level": "低",
+    "risk_type": "合同约定不明确",
+    "issue_summary": "条款未明确第三方检测机构的选择标准、资质要求，且“责任方”认定规则不清晰，可能导致费用垫付争议或机构选择分歧。",
+    "compliance_basis": [],
+    "suggestion": "建议补充第三方检测机构的资质要求（如行业认可、国家认证）和选择方式（如双方协商或指定机构清单），并明确费用先由提出异议方垫付，最终根据复检结果由责任方承担。",
+    "suggested_text": "4. 数量和质量争议：双方对验收结果有争议时，以双方共同委托的第三方检测机构（应具备国家或行业认可的检测资质）出具的复检结果为准。复检费用由提出异议的一方先行垫付，复检结果证明异议成立的，由责任方承担全部复检费用；若异议不成立，则由提出异议方承担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-D55D2C0E",
+    "created_at": "2026-06-22T13:21:53.802989",
+    "updated_at": "2026-06-22T13:21:53.802989"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-A7692D33",
+    "clause_type": "质量与违约",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "该条款仅有标题，无具体内容，缺乏质量标准和违约责任的约定，合同核心权利义务无法确定，可能导致合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完整条款，明确产品质量标准、检验方式、不合格处理以及违约责任等具体内容。",
+    "suggested_text": "第五条 质量与违约\n1. 质量标准：乙方提供的产品应符合国家标准（GB/T×××-××××）或双方约定的技术规格（详见附件一）。\n2. 检验与验收：甲方有权在收到货物后XX日内进行检验，如发现质量不符，应书面通知乙方，乙方应在XX日内处理。\n3. 违约责任：若产品质量不符合约定，乙方应承担退货、换货、修理或赔偿损失等责任，并支付合同总金额XX%的违约金。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F8B86A72",
+    "created_at": "2026-06-22T13:21:54.758682",
+    "updated_at": "2026-06-22T13:21:54.758682"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-695D8F34",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算条款不完整",
+    "issue_summary": "条款仅规定了全水分超过15%时超出部分按实际重量扣除后结算，但未明确水分基准（如收到基还是干燥基）、检测方法、采样标准以及水分在15%以内的处理方式，可能导致结算时产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充水分基准、检测标准、采样方法及争议处理机制，确保结算依据清晰明确。",
+    "suggested_text": "3. 全水分以收到基为基准，按国标GB/T 211检测。当全水分超过15%时，超出部分按实际重量扣除后结算；全水分不超过15%时，按实际重量全额结算。双方对检测结果有异议时，可共同委托第三方检测机构复检。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算条款不完整'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-3F9F84A0",
+    "created_at": "2026-06-22T13:21:55.353316",
+    "updated_at": "2026-06-22T13:21:55.353316"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-1A6170C3",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量条款不明确",
+    "issue_summary": "条款未明确硫分等于1.2%时是否视为不合格品；折价比例固定为85%，未考虑市场价格波动，可能导致显失公平或争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确“超过”是否包含本数（如改为“大于或等于”），并将折价比例与市场价挂钩或设置协商机制。",
+    "suggested_text": "硫分大于等于1.2%时视为不合格品，甲方有权拒收或按合同签订日同类产品市场价的85%折价结算，或双方另行协商确定折价比例。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款未明确硫分等于1.2%时是否视为不合格品；折价比例固定为85%，未考虑市场价格波动，可能导致显失公平或争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-73897754",
+    "created_at": "2026-06-22T13:21:55.999425",
+    "updated_at": "2026-06-22T13:21:55.999425"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-C40F75B2",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量验收与拒收权模糊",
+    "issue_summary": "条款仅规定热值低于5000大卡时甲方有权拒收，但未明确拒收的具体程序（如通知期限、检验方法、复检权）、是否允许降价收购或卖方补救，以及拒收后的责任分配（如货物保管、运费承担）。可能导致履约争议和交易僵局。",
+    "compliance_basis": [],
+    "suggestion": "建议补充拒收程序、检验标准、复检机制，并设置阶梯式处理方案（如热值低于5000大卡但高于一定阈值时允许降价收购，低于阈值方可拒收）。",
+    "suggested_text": "1. 热值低于5000大卡时，甲方有权选择拒收该批煤炭或要求降价。甲方应在收到检验结果后2个工作日内书面通知乙方其决定。若甲方选择拒收，乙方应在收到拒收通知后3日内自行处理货物，相关费用由乙方承担，逾期甲方有权处置并追究乙方损失。若甲方选择降价，双方应参照附件价格调整公式协商新价格，无法达成一致的，按附件标准执行。2. 乙方有权在收到检验结果后2个工作日内申请复检，复检机构由双方协商确定，复检结果为最终依据。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅规定热值低于5000大卡时甲方有权拒收，但未明确拒收的具体程序（如通知期限、检验方法、复检权）、是否允许降价收购或卖方补救，以及拒收后的责任分配（如货物保管、运费承担）。可能导致履约争议和交易僵局。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-EB4E8C58",
+    "created_at": "2026-06-22T13:21:56.450516",
+    "updated_at": "2026-06-22T13:21:56.450516"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-97690B17",
+    "clause_type": "质量与违约",
+    "risk_level": "中",
+    "risk_type": "违约责任界定不清",
+    "issue_summary": "条款中“实际损失”定义模糊，未明确损失计算方式或范围，可能导致索赔争议；同时未设置违约通知或补救期限，直接赋予甲方单方解除权，可能对乙方不公。",
+    "compliance_basis": [],
+    "suggestion": "建议明确“实际损失”的计算标准或范围，并增加补救期条款，例如在甲方行使解除权前给予乙方合理期限补足供货量或说明原因。",
+    "suggested_text": "5. 重大违约：连续两个月供货不足约定量70%的，甲方应书面通知乙方，乙方可在收到通知后15日内补足供货或提供合理说明。若乙方未能补足且无正当理由，甲方有权单方解除合同，并要求乙方赔偿因此给甲方造成的直接损失（包括但不限于替代采购的价差、运输费用等），但不超过合同总价款的20%。",
+    "role_checklist": {
+      "legal": [
+        "评估'违约责任界定不清'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-CD2D74B7",
+    "created_at": "2026-06-22T13:21:58.961992",
+    "updated_at": "2026-06-22T13:21:58.961992"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-26EC3A68",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "责任界定不清",
+    "issue_summary": "条款未明确‘月度完成率’的计算基准（是相对于合同总量、月度计划还是其他），且处罚标准固定偏低（每吨5元），可能导致违约成本过低而无法有效约束卖方履约；同时未区分‘逾期交货’行为与‘完成率不足’的关系，也未设置最低交付门槛或根本违约情形，易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确‘月度完成率’的计算依据（如月度计划量），并考虑阶梯式处罚机制（逾期越久处罚越高），同时增设根本违约条款（如连续两个月完成率低于60%视为根本违约，守约方可解除合同并索赔）。",
+    "suggested_text": "4. 逾期交货：卖方应确保每月实际交付数量不低于当月计划交付量的80%（具体月度计划由双方协商确定并作为附件）。若月度完成率低于80%，差额部分每吨每日扣罚5元，累计计算，且每月总罚款上限不超过该月差额货值的5%。若卖方连续两个月完成率低于60%或任何一个月完成率低于50%，视为根本违约，买方有权单方解除合同，并要求卖方赔偿因此造成的全部损失。",
+    "role_checklist": {
+      "legal": [
+        "评估'责任界定不清'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-CE8ABF1C",
+    "created_at": "2026-06-22T13:21:59.774236",
+    "updated_at": "2026-06-22T13:21:59.774236"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-82022AE7",
+    "clause_type": "发票与税务",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "发票与税务条款仅有标题，无具体约定，可能导致开票时间、发票类型、税率等关键事项不明，引发履约争议和税务合规风险。",
+    "compliance_basis": [],
+    "suggestion": "建议补充发票的开具时间、发票类型、税率、开票信息、付款与发票的关联、税务责任等具体内容。",
+    "suggested_text": "第六条 发票与税务\n1. 卖方应在收到买方付款后____个工作日内，向买方开具合法有效的增值税专用发票（税率____%），发票信息以买方书面提供的开票信息为准。\n2. 若买方要求开具普通发票，应提前书面通知卖方，双方另行协商。\n3. 因卖方开具的发票不符合规定或存在瑕疵，导致买方无法抵扣或遭受税务处罚的，卖方应承担全部赔偿责任。\n4. 涉及跨境交易的，双方应依法自行承担各自所在国的税务义务，并按约定办理代扣代缴手续。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-CA4CB267",
+    "created_at": "2026-06-22T13:22:01.468503",
+    "updated_at": "2026-06-22T13:22:01.468503"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-48112FCE",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "发票与税务合规风险",
+    "issue_summary": "条款仅规定税率，未明确开票时间、发票内容要求、交付方式及违约责任，可能导致乙方迟开或错开发票，影响甲方进项税抵扣及财务合规，易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "补充开票时间、发票内容需符合国家税务总局规定、发票交付方式以及未按约定开票的违约责任。",
+    "suggested_text": "乙方应在每次货物交付后5个工作日内向甲方开具合法有效的税率为13%的增值税专用发票，发票内容应与实际交易一致，并在开票后2日内交付甲方。如乙方未按约定开具或交付发票，每逾期一日，应向甲方支付发票金额千分之一的违约金，且甲方有权顺延支付相应款项。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核发票与税务条款的财务合规性",
+        "确认'发票与税务合规风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-086741C9",
+    "created_at": "2026-06-22T13:22:01.926911",
+    "updated_at": "2026-06-22T13:22:01.926911"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-CD669F87",
+    "clause_type": "担保与保证金",
+    "risk_level": "高",
+    "risk_type": "合同条款缺失",
+    "issue_summary": "第七条仅有标题而无具体内容，未约定担保方式、保证金金额、支付时间、退还条件、违约责任等关键要素，导致双方权利义务不明，无法有效保障合同履行，存在重大履约风险。",
+    "compliance_basis": [],
+    "suggestion": "根据交易性质补充完整的担保与保证金条款，明确担保方式（如保证金、银行保函、第三方担保等）、保证金金额或比例、支付期限、保管方式、退还条件及时间、抵扣规则、违约责任等。",
+    "suggested_text": "第七条 担保与保证金\n1. 乙方应在本合同签订后【XX】个工作日内，向甲方支付保证金人民币【XX】元（大写：【XX】元整）。\n2. 保证金用于担保乙方履行本合同项下的义务，包括但不限于支付货款、承担违约责任等。\n3. 若乙方无违约行为，甲方应在合同履行完毕后【XX】个工作日内将保证金无息退还乙方。\n4. 若乙方发生违约，甲方有权直接从保证金中扣除相应金额作为违约金或赔偿金，保证金不足以弥补甲方损失的，甲方有权继续向乙方追偿。\n5. 保证金应存入甲方指定账户，甲方不得擅自挪用。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-B80819E1",
+    "created_at": "2026-06-22T13:22:03.260348",
+    "updated_at": "2026-06-22T13:22:03.260348"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-05044FCA",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "交付与发票管理风险",
+    "issue_summary": "条款仅规定发票随货同行或交货后7个工作日内送达，未明确发票类型（如增值税专用发票）、交付方式（邮寄或当面交接）以及卖方迟延交付发票的违约责任。若发票延迟或缺失，可能导致买方无法及时进行税务抵扣和财务入账，影响合同履行效果。",
+    "compliance_basis": [],
+    "suggestion": "建议补充发票类型（如增值税专用发票）、具体交付方式（如邮寄须提供物流凭证），并增加迟延交付发票的违约金条款，以约束卖方按时提供合规发票。",
+    "suggested_text": "2. 卖方应在交付货物的同时向买方提供与合同约定货物总价等额的增值税专用发票（税率XX%）。如未能随货同行，卖方应在交货后7个工作日内将发票送达买方指定地址，逾期送达的，每逾期一日，卖方应按该批次发票金额的千分之五向买方支付违约金，且买方有权顺延支付对应货款直至收到合规发票。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'交付与发票管理风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6903029D",
+    "created_at": "2026-06-22T13:22:03.783277",
+    "updated_at": "2026-06-22T13:22:03.783277"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-6E472D05",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "保证金退还争议",
+    "issue_summary": "该条款未明确“完全履约且无违约”的具体判断标准，可能导致甲方单方面认定乙方违约而拒绝退还保证金；同时未约定甲方逾期退还保证金的违约责任，乙方缺乏救济手段。",
+    "compliance_basis": [],
+    "suggestion": "建议细化退还条件，明确“完全履约”的客观标准，并增加甲方逾期退还保证金的违约责任条款（如按日支付违约金）。",
+    "suggested_text": "2. 合同期满后，乙方履行完毕全部合同义务且经甲方书面确认无违约情形的，甲方应在15个工作日内向乙方无息退还保证金。若甲方逾期退还，则每逾期一日，应按应付未付保证金金额的万分之五向乙方支付违约金。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'保证金退还争议'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-58310825",
+    "created_at": "2026-06-22T13:22:05.600796",
+    "updated_at": "2026-06-22T13:22:05.600796"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-A396F9F6",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "履约保证金条款不明确",
+    "issue_summary": "条款仅约定了乙方支付履约保证金的金额和期限，但未明确保证金的退还条件、退还时间、扣除情形、利息归属、违约责任以及甲方不履约时的处理方式，极易导致争议，且对乙方资金占用风险较高。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完善履约保证金的具体条款，包括：明确退还条件（如合同履行完毕且无违约）、退还时间（如合同履行完毕后X个工作日内）、扣除情形（如乙方违约时甲方有权扣除相应金额）、利息归属、甲方不履约时的双倍返还等。同时，可约定保证金采用银行保函或等值现金形式。",
+    "suggested_text": "1. 履约保证金：合同签订后5个工作日内，乙方向甲方支付履约保证金人民币500万元（或提供等额银行保函）。2. 保证金退还：合同项下全部义务履行完毕且无任何违约情形的，甲方应在履行完毕后15个工作日内将保证金无息退还乙方。3. 扣除情形：若乙方发生违约，甲方有权根据本合同违约条款从保证金中直接扣除相应违约金或赔偿金，不足部分乙方应另行补足。4. 甲方违约：若甲方违反本合同导致合同解除或无法履行，甲方应在乙方提出要求后10个工作日内双倍返还保证金。5. 保证金不计利息，但甲方占用期间超过约定退还期限的，应按同期银行贷款利率支付逾期利息。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'履约保证金条款不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6C98180A",
+    "created_at": "2026-06-22T13:22:06.064316",
+    "updated_at": "2026-06-22T13:22:06.064316"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-AC431F36",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款缺失",
+    "issue_summary": "条款仅包含标题“第八条 争议解决”，无任何具体约定，导致双方在发生争议时无法确定解决方式（如仲裁或诉讼、管辖机构等），可能引发程序障碍，增加解决成本和时间。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的争议解决条款，明确选择仲裁或诉讼，并指定具体的仲裁机构、仲裁地或管辖法院，以及适用法律。",
+    "suggested_text": "第八条 争议解决\n因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。协商不成的，任何一方均有权将争议提交[具体仲裁机构名称]按照其届时有效的仲裁规则进行仲裁。仲裁地为[城市名称]，仲裁裁决是终局的，对双方均有约束力。\n（或：协商不成的，任何一方均有权向[具体法院名称]提起诉讼。）",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F5DF8B7C",
+    "created_at": "2026-06-22T13:22:06.613059",
+    "updated_at": "2026-06-22T13:22:06.613059"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-08363A41",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决机制缺失",
+    "issue_summary": "仅约定友好协商，未约定协商不成后的仲裁或诉讼管辖，导致争议解决途径不明确，若双方无法达成一致，将无法有效启动法律程序，可能造成合同目的无法实现或增加解决成本。",
+    "compliance_basis": [],
+    "suggestion": "补充明确的争议解决方式，包括仲裁或诉讼的管辖机构。",
+    "suggested_text": "因本合同引起的或与本合同有关的任何争议，双方应友好协商解决；协商不成的，任何一方均有权向[具体仲裁机构名称]申请仲裁（或向[具体人民法院名称]提起诉讼）。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决机制缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-C0DEB54C",
+    "created_at": "2026-06-22T13:22:07.578077",
+    "updated_at": "2026-06-22T13:22:07.578077"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-433F6E12",
+    "clause_type": "争议解决",
+    "risk_level": "中",
+    "risk_type": "管辖不利",
+    "issue_summary": "约定由甲方所在地法院管辖，可能增加乙方诉讼成本，并存在地方保护风险，对乙方不公平。",
+    "compliance_basis": [],
+    "suggestion": "建议修改为对双方相对公平的管辖条款，如约定由被告所在地或合同履行地法院管辖，或明确选择仲裁。",
+    "suggested_text": "协商不成的，任何一方可向被告所在地有管辖权的人民法院提起诉讼。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'管辖不利'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-07514031",
+    "created_at": "2026-06-22T13:22:08.053989",
+    "updated_at": "2026-06-22T13:22:08.053989"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-9A1E8C16",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-ABB6B3D0",
+    "created_at": "2026-06-22T13:22:08.540350",
+    "updated_at": "2026-06-22T13:22:08.540350"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-C5418488",
+    "clause_type": "不可抗力",
+    "risk_level": "高",
+    "risk_type": "合同条款缺失",
+    "issue_summary": "不可抗力条款仅有标题，无任何具体内容，导致在发生不可抗力事件时双方权利义务无法明确，易引发履约争议或责任不清，可能影响合同目的实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完整的不可抗力条款，明确不可抗力的定义、范围、通知义务、免责条款、减损义务、解除权及后果处理等内容。",
+    "suggested_text": "第九条 不可抗力\n9.1 不可抗力是指不能预见、不能避免并不能克服的客观情况，包括但不限于：自然灾害（如地震、洪水、台风）、战争、动乱、政府行为、罢工、疫情等。\n9.2 任何一方因不可抗力不能履行或不能完全履行本合同的，应在不可抗力事件发生后及时通知对方，并在合理期限内提供相关证明文件。\n9.3 因不可抗力导致合同无法履行的，根据不可抗力的影响，部分或全部免除责任。但一方迟延履行后发生不可抗力的，不能免除责任。\n9.4 不可抗力事件持续超过30天的，任何一方有权书面通知对方解除本合同，双方互不承担违约责任，但已履行的部分应进行清算。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'合同条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-9A77E6AD",
+    "created_at": "2026-06-22T13:22:11.298614",
+    "updated_at": "2026-06-22T13:22:11.298614"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-7B64F1FD",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "通知时限不合理",
+    "issue_summary": "条款要求受影响方在事件发生后48小时内通知对方，该时限可能过短，尤其在复杂交易或跨国情况下难以实现，且未明确逾期通知的后果，容易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议将通知时限延长至合理期限（如7日内），并明确未及时通知的法律后果（例如，未通知或迟延通知将丧失免责权利，但若对方能证明未受影响则除外）。",
+    "suggested_text": "2. 受影响方应在事件发生后7日内通知对方，并在14日内提供书面证明。若受影响方未在约定时限内通知，则视为放弃主张事件免责的权利，除非能证明对方未因此遭受实际损害。",
+    "role_checklist": {
+      "legal": [
+        "评估'通知时限不合理'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A83B6E49",
+    "created_at": "2026-06-22T13:22:11.954006",
+    "updated_at": "2026-06-22T13:22:11.954006"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-FB88FBBF",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "不可抗力范围过宽",
+    "issue_summary": "将“煤矿政策性停产”和“铁路干线中断”列为不可抗力事件，可能不合理扩大免责范围，使卖方容易利用政策变动或运输中断逃避履约责任，增加买方无法按时收货的风险。",
+    "compliance_basis": [],
+    "suggestion": "建议将“煤矿政策性停产”限定为“因政府强制性政策导致的、非因卖方原因且不可预见的停产”，并删除“铁路干线中断”或将其限制为“非因合同任何一方原因导致的、且无法通过合理替代运输方式避免的干线中断”，同时增加兜底条款“以及双方书面认可的其他不可抗力事件”。",
+    "suggested_text": "1. 不可抗力事件包括：地震、洪水、台风、战争、政府禁令、因政府强制性政策导致的、非因卖方原因且不可预见的煤矿停产、非因任何一方原因且无法通过合理替代运输方式避免的铁路干线中断，以及双方书面认可的其他不可抗力事件。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'不可抗力范围过宽'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-721928FC",
+    "created_at": "2026-06-22T13:22:12.445200",
+    "updated_at": "2026-06-22T13:22:12.445200"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-1E564561",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "履约争议",
+    "issue_summary": "条款仅约定双方协商调整合同条款，但未明确协商不成时的后续处理方式，可能导致合同陷入僵局，引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充协商不成的具体机制，如自动终止合同、提交仲裁或按公平原则处理，以明确双方权利义务。",
+    "suggested_text": "3. 不可抗力持续超过30日的，双方应协商调整合同条款；协商不成的，任何一方有权书面通知对方解除合同，双方互不承担违约责任。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅约定双方协商调整合同条款，但未明确协商不成时的后续处理方式，可能导致合同陷入僵局，引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-C6C10370",
+    "created_at": "2026-06-22T13:22:12.982217",
+    "updated_at": "2026-06-22T13:22:12.982217"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-BA5779B4",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-881CD68E",
+    "created_at": "2026-06-22T13:22:14.121234",
+    "updated_at": "2026-06-22T13:22:14.121234"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-D78EB7E8",
+    "clause_type": "其他",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "附则条款缺少具体内容，未规定合同生效条件、份数、解释权、通知送达、争议解决等必要事项，可能导致合同不完整，权利义务无法明确履行。",
+    "compliance_basis": [],
+    "suggestion": "补充附则的具体内容，包括合同生效条件、份数、解释权归属、通知送达方式、争议解决条款等。",
+    "suggested_text": "第十条 附则\n10.1 本合同自双方签字盖章之日起生效。\n10.2 本合同一式两份，双方各执一份，具有同等法律效力。\n10.3 本合同的解释权归双方共同所有。\n10.4 双方因履行本合同发生争议的，应友好协商解决；协商不成的，提交合同签订地人民法院诉讼解决。\n10.5 本合同未尽事宜，双方可另行签订补充协议，补充协议与本合同具有同等法律效力。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-5B75D97C",
+    "created_at": "2026-06-22T13:22:15.127849",
+    "updated_at": "2026-06-22T13:22:15.127849"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-8ECAA38A",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "免责条款不均衡",
+    "issue_summary": "该条款完全排除了因不可抗力导致的利润损失、停产损失等间接损失，范围宽泛且未考虑双方利益平衡，可能导致在不可抗力事件中受损一方无法获得任何间接损失赔偿，增加履约争议风险。",
+    "compliance_basis": [],
+    "suggestion": "建议对间接损失范围进行限定或明确列举，并增加对等适用条款，例如排除主要间接损失但保留可预见的直接关联损失，或约定上限比例。",
+    "suggested_text": "任何一方因不可抗力导致无法履行本合同项下义务的，可免除该等义务的履行，但应尽快通知对方并提供证明。因不可抗力造成的直接损失，双方应合理分担；对于间接损失（包括但不限于利润损失、停产损失），任何一方均不承担责任，但法律另有强制性规定的除外。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'免责条款不均衡'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-577138FE",
+    "created_at": "2026-06-22T13:22:16.320292",
+    "updated_at": "2026-06-22T13:22:16.320292"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-11EC9BBB",
+    "clause_type": "其他",
+    "risk_level": "低",
+    "risk_type": "附件约定不明确",
+    "issue_summary": "条款仅笼统说明附件是合同组成部分，但未明确列出附件名录或确定附件范围，可能导致后续履约中对附件内容存在争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确列举附件清单，如注明附件名称、编号或份数，并增加附件效力与主合同冲突时的处理规则。",
+    "suggested_text": "本合同附件包括但不限于以下文件：附件一：《xxx》、附件二：《xxx》……。附件为本合同不可分割的组成部分，与主合同具有同等法律效力。若附件与主合同条款存在不一致，以主合同为准（或双方另行约定）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-7B5C8075",
+    "created_at": "2026-06-22T13:22:16.999258",
+    "updated_at": "2026-06-22T13:22:16.999258"
+  },
+  {
+    "task_id": "review_tasks-8C14318D",
+    "contract_id": "contracts-4A0069D3",
+    "clause_id": "clauses-4D96F73C",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "格式条款无效风险",
+    "issue_summary": "该条款约定合同最终解释权归甲方单方所有，违反公平原则，属于《民法典》第496条、第497条规定的无效格式条款。司法实践中，此类条款通常被认定无效，无法约束对方，且可能影响合同整体公平性。",
+    "compliance_basis": [],
+    "suggestion": "删除该条款；或修改为双方共同解释，如发生争议协商解决，协商不成通过诉讼或仲裁方式处理。",
+    "suggested_text": "本合同条款的理解与解释，双方应遵循诚实信用原则，协商一致确定；协商不成的，任何一方可依法申请仲裁或向人民法院提起诉讼。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'格式条款无效风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-BEC44A05",
+    "created_at": "2026-06-22T13:22:17.814836",
+    "updated_at": "2026-06-22T13:22:17.814836"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-039B3FF5",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "合同内容缺失",
+    "issue_summary": "标的与数量条款仅有标题，未约定具体货物名称、规格、数量、计量单位等核心要素，合同无法执行，可能导致合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的标的物描述，包括名称、规格型号、质量标准、数量、计量单位、合理磅差等必要内容。",
+    "suggested_text": "第二条 标的与数量\n2.1 标的物名称：________；\n2.2 规格型号：________；\n2.3 质量标准：________；\n2.4 数量：________（大写：________），计量单位：________；\n2.5 允许的磅差：±________%（如适用）；\n2.6 包装方式：________。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同内容缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A28E9F1B",
+    "created_at": "2026-06-22T13:55:14.786682",
+    "updated_at": "2026-06-22T13:55:14.786682"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-8CC65662",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "标的规格不完整",
+    "issue_summary": "规格条款仅列明了厚度和宽度，未明确长度信息，可能导致交付货物长度不符合实际需求，引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "补充长度规格，如定尺长度或长度范围，或注明由买方指定。",
+    "suggested_text": "2. 规格：厚度4.0mm-12.0mm，宽度1500mm，长度6000mm（或另行约定）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'规格条款仅列明了厚度和宽度，未明确长度信息，可能导致交付货物长度不符合实际需求，引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-58DEFED5",
+    "created_at": "2026-06-22T13:55:15.316861",
+    "updated_at": "2026-06-22T13:55:15.316861"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-E6745323",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "主体信息不完整",
+    "issue_summary": "合同主体条款仅列明公司名称，未包含法定代表人、统一社会信用代码、注册地址、联系方式等必要信息，可能导致后续履约中主体识别不清、法律文书送达困难等问题。",
+    "compliance_basis": [],
+    "suggestion": "建议补充甲乙双方的法定代表人、统一社会信用代码、注册地址、联系地址、联系电话等完整信息。",
+    "suggested_text": "第一条 合同双方\n甲方（卖方）：宝山钢铁股份有限公司\n法定代表人：[填写]\n统一社会信用代码：[填写]\n注册地址：[填写]\n联系地址：[填写]\n联系电话：[填写]\n\n乙方（买方）：华南重工集团有限公司\n法定代表人：[填写]\n统一社会信用代码：[填写]\n注册地址：[填写]\n联系地址：[填写]\n联系电话：[填写]\n\n双方依照《中华人民共和国民法典》及相关法律法规，本着平等互利的原则，经友好协商，就热轧卷板销售事宜达成如下协议。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'主体信息不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2077FAEB",
+    "created_at": "2026-06-22T13:55:15.316961",
+    "updated_at": "2026-06-22T13:55:15.316961"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-2E524B61",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的描述不明确",
+    "issue_summary": "条款仅写明标的物为'Q235B热轧卷板'，但未明确卷板的厚度、宽度、长度、厂家、执行标准等关键规格参数，也未约定数量或数量计算方式。这可能导致双方对货物标准产生争议，甚至无法确定履约内容，合同目的难以实现。",
+    "compliance_basis": [],
+    "suggestion": "建议明确Q235B热轧卷板的厚度、宽度、长度范围，执行国家标准（如GB/T 3274等），以及是否指定钢厂或品牌，并明确数量（如具体吨数或理计/过磅方式）。",
+    "suggested_text": "1. 标的：Q235B热轧卷板，规格：厚度 [填写具体范围，如3.0-12.0mm]，宽度 [如1500mm]，材质执行GB/T 3274-2017标准；数量：共计 [具体吨数] 吨（以 [理计/过磅] 方式计量）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅写明标的物为'Q235B热轧卷板'，但未明确卷板的厚度、宽度、长度、厂家、执行标准等关键规格参数，也未约定数量或数量计算方式。这可能导致双方对货物标准产生争议，甚至无法确定履约内容，合同目的难以实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-CCF2358E",
+    "created_at": "2026-06-22T13:55:16.420472",
+    "updated_at": "2026-06-22T13:55:16.420472"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-63BD04D3",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "标准适用风险",
+    "issue_summary": "条款仅引用标准编号，未注明标准名称、版本年份及是否包含修改单，且GB/T 700-2006已被GB/T 700-2019替代，引用过期标准可能导致质量要求不明确或不符合最新行业规范，引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确引用最新有效标准版本，并注明标准全称、发布年份及是否包含修改单，必要时可约定如果标准更新则自动适用新标准或协商确定。",
+    "suggested_text": "3. 执行标准：产品应符合GB/T 700-2019《碳素结构钢》及其后续修改单（如有），若该标准被修订或替换，双方应协商适用最新有效版本。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅引用标准编号，未注明标准名称、版本年份及是否包含修改单，且GB/T 700-2006已被GB/T 700-2019替代，引用过期标准可能导致质量要求不明确或不符合最新行业规范，引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-D4BC7852",
+    "created_at": "2026-06-22T13:55:16.914764",
+    "updated_at": "2026-06-22T13:55:16.914764"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-130738B1",
+    "clause_type": "标的与数量",
+    "risk_level": "低",
+    "risk_type": "数量条款不明确",
+    "issue_summary": "条款未明确±5%浮动权的行使方（买方或卖方），可能导致履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确浮动权的归属，通常由卖方或双方协商确定。",
+    "suggested_text": "4. 数量：20,000吨（允许±5%浮动，浮动权归卖方/买方/双方协商确定）",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-656016DF",
+    "created_at": "2026-06-22T13:55:18.565403",
+    "updated_at": "2026-06-22T13:55:18.565403"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-55F30962",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "价格确定机制不明确",
+    "issue_summary": "条款未明确'月度上海地区Q235B热轧卷板市场均价'的具体数据来源、发布时间及计算方式，可能导致双方对价格取值产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确参考价格的具体发布机构（如我的钢铁网、钢之家等权威平台）、均价计算方式（算术平均、加权平均等）以及取值时间（如当月最后一个工作日或整个月数据）。",
+    "suggested_text": "1. 单价：以当月上海地区Q235B热轧卷板在'我的钢铁网'（Mysteel.com）发布的月度市场均价为基础，上浮50元/吨。月度市场均价指该网站每月最后一个工作日发布的当月每日价格算术平均值。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'价格确定机制不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-623C2BFA",
+    "created_at": "2026-06-22T13:55:20.692628",
+    "updated_at": "2026-06-22T13:55:20.692628"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-2231D9D3",
+    "clause_type": "价格与结算",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "第三条仅列明标题「价格与结算」，无任何具体内容，导致合同核心交易条件（价格、计价单位、结算方式、付款期限、发票等）完全缺失，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充价格条款，明确单价、总价、计价货币、计价基础（如固定价或浮动价）、调价机制；结算条款需明确结算方式（预付、现汇、信用证等）、付款期限、结算单据、发票要求等。",
+    "suggested_text": "第三条 价格与结算\n3.1 合同总价为人民币【】元（大写：【】），该价格为含税价，包括货物价款、包装费、运输费、保险费等所有费用。\n3.2 计价货币为人民币，如涉及外币结算需明确汇率确定方式。\n3.3 结算方式：买方应于【】年【】月【】日前通过银行转账方式支付【】%的预付款，剩余【】%货款在货物验收合格后【】日内付清。\n3.4 卖方应在收到款项后【】日内向买方开具等额增值税专用发票。\n3.5 如价格发生调整，双方应另行签订补充协议。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-BB3B2144",
+    "created_at": "2026-06-22T13:55:22.372874",
+    "updated_at": "2026-06-22T13:55:22.372874"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-A827CAD5",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "计量方式风险",
+    "issue_summary": "计量以甲方出厂磅单为准，乙方仅有权监磅，缺乏独立第三方复核机制；误差超过±3‰时仅约定协商解决，未明确协商不成的处理方式，可能导致数量争议和履约纠纷。",
+    "compliance_basis": [],
+    "suggestion": "建议增加独立第三方计量或双方共同确认的计量方式，并对协商不成的情形约定具体处理机制，如委托有资质的检测机构复检或仲裁。",
+    "suggested_text": "5. 计量方式：以双方共同认可的计量设备称重为准。乙方有权派员监磅。若双方对计量结果有异议，可委托双方认可的第三方有资质的计量机构进行复检，复检费用由过错方承担；若仍无法达成一致，按本合同争议解决条款处理。误差超过±3‰时，双方应友好协商，协商不成的，按前款复检或争议解决方式处理。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'计量以甲方出厂磅单为准，乙方仅有权监磅，缺乏独立第三方复核机制；误差超过±3‰时仅约定协商解决，未明确协商不成的处理方式，可能导致数量争议和履约纠纷。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2C495679",
+    "created_at": "2026-06-22T13:55:23.004718",
+    "updated_at": "2026-06-22T13:55:23.004718"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-76E8D65D",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "付款风险",
+    "issue_summary": "预付款比例较高（30%）且金额较大（2700万元），未约定预付款的用途、担保措施或返还条件，乙方可能面临甲方违约不交货时资金难以追回的风险。",
+    "compliance_basis": [],
+    "suggestion": "建议增加预付款的担保措施（如银行履约保函），并明确预付款的返还条件及违约责任，降低乙方的资金风险。",
+    "suggested_text": "2. 预付款：合同签订后5个工作日内，乙方向甲方预付合同总价的30%，计人民币2,700万元。甲方应在收到预付款后10个工作日内向乙方提供等额的银行履约保函，担保期间至甲方完成全部交货义务之日止。如甲方未能按约定提供保函，乙方有权暂停支付预付款或要求返还已付预付款，并按日万分之五支付逾期返还的利息。若甲方违约导致合同解除，甲方应在解除通知送达后5个工作日内全额返还预付款，并按同期LPR的2倍支付资金占用利息。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'付款风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-79B5C9A9",
+    "created_at": "2026-06-22T13:55:23.004806",
+    "updated_at": "2026-06-22T13:55:23.004806"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-EB2F7621",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算方式不明确",
+    "issue_summary": "条款未明确预付款的具体金额、抵扣计算方式、结算时点、是否需要提供结算单据、以及逾期结算的违约责任，可能导致双方对每月应抵扣金额和预付款余额产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充预付款金额、结算单价、结算单确认流程、发票开具要求、以及逾期结算的违约责任。",
+    "suggested_text": "3. 结算方式：买方应于合同签订后X日内向卖方支付预付款人民币XX元。每月末，双方按当月实际提货数量乘以合同约定单价计算应付货款，从预付款中逐月抵扣。卖方应于每月X日前向买方提供结算单，买方应在X日内确认。卖方在收到确认后的X日内开具增值税专用发票。预付款余额不足时，买方应在收到卖方通知后X日内补足。若买方逾期支付或补足预付款，每逾期一日应按应付金额的X%向卖方支付违约金。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算方式不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2874530E",
+    "created_at": "2026-06-22T13:55:24.066062",
+    "updated_at": "2026-06-22T13:55:24.066062"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-74711889",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "抗辩权限制",
+    "issue_summary": "条款要求乙方不得以产品质量异议为由拒绝或迟延支付尾款，剥夺了乙方依法享有的同时履行抗辩权，可能违反公平原则，导致合同权利义务失衡。若产品质量确实存在问题，乙方将面临被迫支付不合格产品货款的风险，可能遭受重大损失。",
+    "compliance_basis": [],
+    "suggestion": "建议删除该限制性表述，或修改为允许乙方在合理期限内提出质量异议并暂停支付相应款项，待质量争议解决后再行支付。",
+    "suggested_text": "4. 尾款支付：预付款不足以抵扣当月货款时，乙方应在收到甲方结算通知后15个工作日内补足差额。如乙方对产品质量存在异议，应在收到货物后[约定时间]内提出书面异议，双方应协商处理；若质量异议成立，乙方有权暂停支付与质量问题相关的货款，待争议解决后按最终结果支付。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'抗辩权限制'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E462C5B8",
+    "created_at": "2026-06-22T13:55:25.646494",
+    "updated_at": "2026-06-22T13:55:25.646494"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-1B360B5C",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "交付与验收条款未约定具体内容，缺少交货时间、地点、方式、验收标准、验收期限及异议处理等关键要素，可能导致合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "需补充交付与验收的具体条款，明确交货时间、地点、方式、验收程序、标准、期限及不合格处理方式。",
+    "suggested_text": "第四条 交付与验收\n4.1 交货时间：卖方应于【具体日期】前完成交货。\n4.2 交货地点：【具体地点】。\n4.3 交货方式：【例如：卖方负责运输至指定地点并承担运费】。\n4.4 验收标准：【按国家/行业标准或双方确认的样品/规格书】。\n4.5 验收期限：买方应在收到货物后【X】个工作日内完成验收，逾期未提出书面异议视为验收合格。\n4.6 异议处理：如发现数量或质量不符，买方应在验收期限内书面通知卖方，卖方应在【Y】日内处理。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-86885851",
+    "created_at": "2026-06-22T13:55:27.639865",
+    "updated_at": "2026-06-22T13:55:27.639865"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-7736AB27",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "交付期限不明确",
+    "issue_summary": "条款仅规定交货截止日期，未明确具体交货时间、批次或数量安排，可能导致卖方任意延迟交付或买方无法合理预期，增加履约争议风险。",
+    "compliance_basis": [],
+    "suggestion": "建议明确具体交货时间表、数量及批次安排，例如按月、按季度交货，或约定交货通知期限。",
+    "suggested_text": "2. 交货期限：自合同生效之日起至2026年12月31日止。具体交货时间及数量由双方以书面方式确认的交货计划确定，卖方应至少在每次交货前【30】日通知买方交货数量及日期，买方应在收到通知后【5】日内确认。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性",
+        "关注'条款仅规定交货截止日期，未明确具体交货时间、批次或数量安排，可能导致卖方任意延迟交付或买方无法合理预期，增加履约争议风险。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-353AA588",
+    "created_at": "2026-06-22T13:55:28.442249",
+    "updated_at": "2026-06-22T13:55:28.442249"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-78FD91D5",
+    "clause_type": "主体与资质",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "该条款仅约定交货地点和提货方式，未涉及主体资质内容。如涉及特殊货物（如危险品、大宗散货等），建议在合同中另行约定乙方需具备相应的运输、储存或经营资质。",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-C6E4BABE",
+    "created_at": "2026-06-22T13:55:29.677041",
+    "updated_at": "2026-06-22T13:55:29.677041"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-6BE62C21",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "验收条款风险",
+    "issue_summary": "条款约定仅现场检验外观和规格，签署提货确认单即视为验收合格，排除了对内在质量（如化学成分、物理性能）的检验权，可能导致买方接收不合格品后无法追责，违反公平原则且与大宗商品交易惯例相悖。",
+    "compliance_basis": [],
+    "suggestion": "应区分外观检验与内在质量检验，给予买方合理的质量异议期，允许在提货后一定期限内对内在质量进行检测并提出异议。",
+    "suggested_text": "3. 验收标准：3.1 乙方提货时应对货物外观、规格、数量进行现场检验，检验无误后签署提货确认单，该确认单仅证明乙方对货物外观、规格、数量的认可。3.2 货物内在质量（包括但不限于化学成分、物理性能等）以乙方在提货后【15】日内委托具备资质的第三方检测机构出具的检测报告为准。如检测结果不符合合同约定，乙方有权在检测报告出具后【7】日内向甲方提出书面异议，甲方应承担相应违约责任。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款约定仅现场检验外观和规格，签署提货确认单即视为验收合格，排除了对内在质量（如化学成分、物理性能）的检验权，可能导致买方接收不合格品后无法追责，违反公平原则且与大宗商品交易惯例相悖。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-74F87EC4",
+    "created_at": "2026-06-22T13:55:30.333487",
+    "updated_at": "2026-06-22T13:55:30.333487"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-06981530",
+    "clause_type": "质量与违约",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认质量与违约条款的可执行性"
+      ],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-40843457",
+    "created_at": "2026-06-22T13:55:31.287375",
+    "updated_at": "2026-06-22T13:55:31.287375"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-23A6D19E",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量标准约定不明",
+    "issue_summary": "条款仅笼统约定'符合合同约定的标准和规格'，未明确具体的质量标准、规格型号、检验依据或验收方法，可能导致双方对产品质量产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确产品质量的具体标准（如国标、行标或双方约定的技术参数），并补充验收条款（包括检验机构、检验方式、异议期限等）。",
+    "suggested_text": "甲方保证产品符合附件一《产品质量技术标准》中约定的规格、型号及性能指标，且不存在任何权利瑕疵。双方同意以【国家/行业标准】或附件约定的标准作为验收依据，验收方式及异议期按本合同第X条执行。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅笼统约定'符合合同约定的标准和规格'，未明确具体的质量标准、规格型号、检验依据或验收方法，可能导致双方对产品质量产生争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-64E51D92",
+    "created_at": "2026-06-22T13:55:33.478659",
+    "updated_at": "2026-06-22T13:55:33.478659"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-6D65FFD4",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "违约金过高风险",
+    "issue_summary": "逾期提货每日按未提货款总额千分之三收取仓储费，实际为违约金，日费率0.3%，年化高达109.5%，远超法律保护范围，法院可能依据民法典第585条予以调减。",
+    "compliance_basis": [],
+    "suggestion": "建议将每日费率降低至合理水平（如万分之五），或明确为违约金并设置上限（如不超过未提货款的30%），同时明确未提货款总额的计算基数。",
+    "suggested_text": "3. 逾期提货：乙方未按期提货的，每逾期一日按未提货款总额的万分之五支付违约金，但累计违约金总额不超过未提货款的30%。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'违约金过高风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E20D01C2",
+    "created_at": "2026-06-22T13:55:35.324913",
+    "updated_at": "2026-06-22T13:55:35.324913"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-4D83F407",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "违约金过高",
+    "issue_summary": "逾期交付违约金按未交货款总额的千分之三每日计算，折算年化利率高达109.5%，远超法律支持的合理范围，可能被法院认定为过高而调减，导致条款实际约束力下降。",
+    "compliance_basis": [],
+    "suggestion": "建议将每日违约金比例下调至合理水平（如万分之五），并明确违约金累计上限不超过未交货款总额的10%，同时考虑增加因乙方原因或不可抗力导致的免责条款。",
+    "suggested_text": "4. 逾期交付：因甲方原因无法按时交货的，每逾期一日按未交货款总额的万分之五支付违约金，累计违约金总额不超过未交货款总额的10%。因乙方原因或不可抗力导致交货延迟的，甲方不承担违约责任。",
+    "role_checklist": {
+      "legal": [
+        "评估'违约金过高'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-64BE21C6",
+    "created_at": "2026-06-22T13:55:36.258173",
+    "updated_at": "2026-06-22T13:55:36.258173"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-01482EA2",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "责任限制不当",
+    "issue_summary": "该条款完全排除甲方因产品质量问题引起的间接损失、停工损失和利润损失责任，可能构成《民法典》第497条规定的无效格式条款，对乙方极不公平，常见于大宗商品交易中可能导致乙方在发生质量问题时无法就重大损失获得救济，合同目的难以实现。",
+    "compliance_basis": [],
+    "suggestion": "建议修改为：甲方对质量违约造成的直接损失、间接损失（包括停工损失、利润损失等）按约定上限承担赔偿责任，而非一概排除；或者设定合理的赔偿上限（如货款的100%-200%），以平衡双方利益。",
+    "suggested_text": "2. 质量违约：如产品不符合约定标准，甲方负责退换货并承担退换货产生的合理运费。若因产品质量问题给乙方造成损失的，甲方应承担赔偿责任，但甲方对每批次产品的累计赔偿总额（包括直接损失、间接损失、停工损失及利润损失）不超过该批次产品货款的【建议填写具体比例，如100%】。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'责任限制不当'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-9DDBAA27",
+    "created_at": "2026-06-22T13:55:37.672923",
+    "updated_at": "2026-06-22T13:55:37.672923"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-1454E1EF",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "质量异议期限与程序不合理",
+    "issue_summary": "条款要求乙方在提货后30日内发现内在质量问题并提供第三方检测报告，逾期视为质量合格。大宗商品的内在质量问题可能需较长时间才能发现，30天期限过短，且要求乙方单方提供第三方检测报告，加重了乙方举证责任，可能导致乙方丧失质量异议权，涉嫌构成不合理限制乙方权利的格式条款。",
+    "compliance_basis": [],
+    "suggestion": "延长质量异议期限至合理天数（如60-90日），并允许乙方先发出书面通知，随后在一定期限内提供检测报告，或约定双方共同委托检测机构。同时增加例外情形，如甲方明知或应知质量瑕疵的除外。",
+    "suggested_text": "4. 质量异议：乙方提货后发现内在质量问题的，应在60日内书面通知甲方，并自通知之日起30日内提供双方认可的第三方检测报告；若双方对检测机构无法达成一致，可协商或申请法院指定。逾期未通知的，视为质量合格，但甲方知道或应当知道质量瑕疵的除外。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款要求乙方在提货后30日内发现内在质量问题并提供第三方检测报告，逾期视为质量合格。大宗商品的内在质量问题可能需较长时间才能发现，30天期限过短，且要求乙方单方提供第三方检测报告，加重了乙方举证责任，可能导致乙方丧失质量异议权，涉嫌构成不合理限制乙方权利的格式条款。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-B3E74677",
+    "created_at": "2026-06-22T13:55:38.619401",
+    "updated_at": "2026-06-22T13:55:38.619401"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-815726A8",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "条款缺失风险",
+    "issue_summary": "发票与税务条款仅有标题而无具体内容，缺乏对开票时间、发票类型、税率、发票送达、税务合规义务等关键要素的约定，可能导致后续履约争议或税务处理不清。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完整的发票与税务条款，明确开票时间（如付款前/后）、发票类型（增值税专用发票或普通发票）、适用税率、发票交付方式、税务合规责任（如代扣代缴义务）、发票争议处理等内容。",
+    "suggested_text": "第六条 发票与税务\n1. 卖方应在收到买方付款后【】个工作日内，向买方开具合法有效的增值税【专用/普通】发票，发票金额应与合同价款一致。\n2. 发票应通过【邮寄/电子邮件/现场交付】方式送达买方指定地址或联系人。\n3. 如因卖方开具的发票不符合税法规定导致买方无法抵扣或遭受税务机关处罚的，卖方应承担全部损失。\n4. 双方各自承担根据中国税法应缴纳的税费。如交易涉及代扣代缴义务，由负有代扣代缴义务的一方依法办理。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-92B8F889",
+    "created_at": "2026-06-22T13:55:39.509645",
+    "updated_at": "2026-06-22T13:55:39.509645"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-40E07136",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "发票条款不完整",
+    "issue_summary": "条款仅约定开具税率为13%的增值税专用发票，未明确开票时间、开票信息、交付方式、违约责任等关键要素，可能导致付款争议或税务风险。",
+    "compliance_basis": [],
+    "suggestion": "建议补充发票开具的具体时间（如付款后X日内）、开票信息（购买方名称、纳税人识别号等）、交付方式（如纸质或电子发票）、以及若逾期开票或开具不合规发票的违约责任。",
+    "suggested_text": "甲方应在收到乙方全额付款后的5个工作日内，向乙方开具合法有效的税率为13%的增值税专用发票。发票信息应包括：购买方名称、纳税人识别号、地址、电话、开户行及账号等。甲方应通过电子邮件或邮寄方式将发票送达乙方指定地址。如甲方未按时或未按约定开具发票，每逾期一天，应向乙方支付发票金额0.1%的违约金。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核发票与税务条款的财务合规性",
+        "确认'发票条款不完整'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-71DAD43B",
+    "created_at": "2026-06-22T13:55:40.675830",
+    "updated_at": "2026-06-22T13:55:40.675830"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-D252E5DB",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款缺失",
+    "issue_summary": "合同第七条仅列明标题“争议解决”，无任何具体内容，导致发生争议时无法确定解决方式（仲裁或诉讼、管辖机构等），可能造成合同目的无法实现或增加解决成本。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的争议解决条款，明确选择仲裁还是诉讼，并指定具体的仲裁机构或管辖法院以及适用法律。",
+    "suggested_text": "第七条 争议解决\n因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。协商不成的，任何一方均有权将争议提交【具体仲裁委员会名称】按照其届时有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-1983BA02",
+    "created_at": "2026-06-22T13:55:41.254043",
+    "updated_at": "2026-06-22T13:55:41.254043"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-8391A709",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算与发票不一致风险",
+    "issue_summary": "条款未明确发票开具的具体时间节点（如当月最后一日还是次月特定日期前），也未约定发票金额与结算金额不一致时的处理方式（如红冲、补开重开等），可能影响财务对账和税务合规，导致争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确发票开具的时间要求（如次月5日前）、发票类型（增值税专用发票）及税率，并增加结算金额与发票金额不一致的调整机制。",
+    "suggested_text": "2. 卖方应于每月结算金额确定后5个工作日内，向买方开具与当月实际结算金额一致的增值税专用发票（税率【】%）。如结算金额与已开具发票金额不一致，双方应于发现后3个工作日内协商处理，采用红冲或补开等方式确保发票金额与最终结算金额一致。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算与发票不一致风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0A81D1CA",
+    "created_at": "2026-06-22T13:55:41.930351",
+    "updated_at": "2026-06-22T13:55:41.930351"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-F24DD76D",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款缺失",
+    "issue_summary": "条款仅约定友好协商，未明确协商不成后的具体争议解决方式（如诉讼或仲裁），导致争议解决机制不完整，可能引发管辖权争议或无法有效推进纠纷解决。",
+    "compliance_basis": [],
+    "suggestion": "补充明确的争议解决方式，包括选择诉讼或仲裁，并指定具体的管辖法院或仲裁机构。",
+    "suggested_text": "凡因本合同引起的或与本合同有关的任何争议，双方应友好协商解决；协商不成的，任何一方均有权将争议提交[具体仲裁委员会名称]按照其届时有效的仲裁规则进行仲裁，仲裁裁决是终局的，对双方均有约束力。或：协商不成的，任何一方均有权向[具体人民法院名称]提起诉讼。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7DA64536",
+    "created_at": "2026-06-22T13:55:44.339967",
+    "updated_at": "2026-06-22T13:55:44.339967"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-A5E13843",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款不明确",
+    "issue_summary": "条款仅说明仲裁裁决是终局的，但未指定仲裁机构、仲裁地、仲裁规则等关键要素，可能导致仲裁协议无效或无法执行。",
+    "compliance_basis": [],
+    "suggestion": "明确约定仲裁机构、仲裁地、仲裁规则及仲裁语言等具体内容。",
+    "suggested_text": "凡因本合同引起的或与本合同有关的任何争议，双方应友好协商解决；协商不成的，任何一方均有权将争议提交[具体仲裁机构名称，例如：中国国际经济贸易仲裁委员会（CIETAC）]按照其届时有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。仲裁地为[具体城市]，仲裁语言为中文。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款不明确'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-96AB9A88",
+    "created_at": "2026-06-22T13:55:44.913109",
+    "updated_at": "2026-06-22T13:55:44.913109"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-3735D2EA",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-E18370B3",
+    "created_at": "2026-06-22T13:55:45.642515",
+    "updated_at": "2026-06-22T13:55:45.642515"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-02F3554E",
+    "clause_type": "不可抗力",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "不可抗力条款仅有标题“第八条 不可抗力”，无任何实质性内容，导致在发生不可抗力事件时无法确定事件范围、通知义务、证明要求、免责范围及合同解除等法律后果，极易引发履约争议或合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充完整的不可抗力条款，至少包括：（1）不可抗力的定义及列举；（2）受影响方的通知义务及期限；（3）不可抗力证明文件的要求；（4）不可抗力期间的责任豁免及合同延期或解除机制；（5）费用分担等。",
+    "suggested_text": "第八条 不可抗力\n8.1 不可抗力是指本合同双方不能预见、不能避免并不能克服的客观情况，包括但不限于：地震、台风、洪水、战争、政府行为、罢工、疫情等。\n8.2 任何一方因不可抗力导致无法履行或延迟履行本合同项下义务的，不视为违约，但应于不可抗力发生后24小时内书面通知对方，并提供相关部门出具的证明文件。不可抗力持续超过30日的，双方应协商决定是否终止本合同。\n8.3 不可抗力事件消除后，受影响方应尽快恢复履行。因不可抗力造成的损失由双方各自承担。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-9AA54CC4",
+    "created_at": "2026-06-22T13:55:47.958337",
+    "updated_at": "2026-06-22T13:55:47.958337"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-5C41A8C9",
+    "clause_type": "争议解决",
+    "risk_level": "低",
+    "risk_type": "条款表述不完整",
+    "issue_summary": "未明确仲裁裁决的终局性，且对于'在上海仲裁'的表述可能引发对仲裁地或分会指代的歧义",
+    "compliance_basis": [],
+    "suggestion": "建议补充仲裁裁决终局性表述，并明确仲裁机构的具体分会或仲裁地，以避免争议",
+    "suggested_text": "协商不成的，任何一方均可将争议提交中国国际经济贸易仲裁委员会（CIETAC）上海分会，按照申请仲裁时该会现行有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-F751B707",
+    "created_at": "2026-06-22T13:55:48.649361",
+    "updated_at": "2026-06-22T13:55:48.649361"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-4B5F1F6C",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-5D73E62C",
+    "created_at": "2026-06-22T13:55:51.021958",
+    "updated_at": "2026-06-22T13:55:51.021958"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-04942CDB",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "不可抗力条款不完整",
+    "issue_summary": "条款仅规定了受影响方在不可抗力发生时的通知和证明义务，缺乏对不可抗力事件的定义、免责范围、通知时限、减损义务、费用承担、合同解除条件等关键要素，可能导致履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充不可抗力的定义（如列举自然灾害、战争、政府行为等）、明确通知时限（如事件发生后X日内）、要求提供证明的具体形式（如政府或公证机构证明）、规定免责期间及范围、约定减损义务以及合同无法继续履行时的解除程序和法律后果。",
+    "suggested_text": "1. 不可抗力是指合同各方不能预见、不能避免且不能克服的客观情况，包括但不限于地震、台风、洪水、火灾、战争、罢工、政府行为、疫情等。2. 因不可抗力导致合同无法继续履行的，受影响方应在事件发生后3日内书面通知对方，并在15日内提供有权机构出具的证明文件。不可抗力持续超过30日的，任何一方有权解除合同。3. 因不可抗力导致合同部分或全部不能履行的，受影响方根据不可抗力的影响可部分或全部免除责任，但未受影响方仍应履行其未受影响的义务。4. 受影响方应采取一切必要措施减少损失，并及时向对方通报事件进展。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'不可抗力条款不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E67C76B2",
+    "created_at": "2026-06-22T13:55:51.598733",
+    "updated_at": "2026-06-22T13:55:51.598733"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-A65CDBC3",
+    "clause_type": "质量与违约",
+    "risk_level": "中",
+    "risk_type": "合同解除条款不完整",
+    "issue_summary": "条款仅规定了不可抗力持续超过45日可解除合同，但未明确定义不可抗力的范围、通知义务、解除后的法律后果（如已履行部分的结算、货物交付、款项退还等），易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充不可抗力事件的具体定义、通知期限与方式，以及解除合同后的结算处理条款，明确双方责任。",
+    "suggested_text": "3. 不可抗力持续超过45日的，任何一方可书面通知对方解除合同。不可抗力指不能预见、不能避免且不能克服的客观情况，包括但不限于自然灾害、战争、政府行为等。主张不可抗力的一方应在事件发生后7日内书面通知对方，并提供相关证明。合同解除后，双方应就已交付的货物和已支付的款项在30日内进行清算，已交付且合格的货物应按合同价格结算，未交付部分终止履行，已付款未交货的应返还相应款项及同期利息。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同解除条款不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-D8EBA06F",
+    "created_at": "2026-06-22T13:55:51.598810",
+    "updated_at": "2026-06-22T13:55:51.598810"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-4E282D93",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "责任边界模糊",
+    "issue_summary": "不可抗力范围包含'行业政策重大调整'，该表述过于模糊，易被一方滥用作为免责理由，引发履约争议。在价格与结算条款中，行业政策变化通常属于商业风险或情势变更范畴，直接列为不可抗力可能导致责任不清。",
+    "compliance_basis": [],
+    "suggestion": "建议将'行业政策重大调整'从不可抗力中删除，或单独设置情势变更条款，明确政策调整时的价格调整或合同变更机制。若保留，需对'重大调整'进行具体界定，如列举具体情形并设定程序性要求。",
+    "suggested_text": "2. 不可抗力包括：地震、洪水、台风、战争、政府征收或征用。因行业政策重大调整导致合同无法继续履行的，双方应友好协商，可调整价格或终止合同，具体按本合同第X条情势变更条款处理。",
+    "role_checklist": {
+      "legal": [
+        "评估'责任边界模糊'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-50AE8510",
+    "created_at": "2026-06-22T13:55:52.466951",
+    "updated_at": "2026-06-22T13:55:52.466951"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-0CF3278C",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "条款缺失",
+    "issue_summary": "附则条款仅有标题，缺少具体内容，可能导致合同生效、变更、终止、通知送达等关键事项不明确，产生履约争议。",
+    "compliance_basis": [],
+    "suggestion": "补充附则的具体内容，包括但不限于合同生效条件、份数与效力、通知与送达、不可抗力、争议解决方式等。",
+    "suggested_text": "第九条 附则\n9.1 本合同自双方签字盖章之日起生效。\n9.2 本合同一式两份，甲乙双方各执一份，具有同等法律效力。\n9.3 本合同未尽事宜，双方可另行签订补充协议，补充协议与本合同具有同等法律效力。\n9.4 双方因履行本合同发生争议的，应友好协商解决；协商不成的，任何一方均可向合同签订地人民法院提起诉讼。\n9.5 本合同项下的通知、送达均以书面形式（包括但不限于电子邮件、传真、快递等）按本合同记载的地址发送，即视为送达。若一方地址变更，应提前书面通知对方，否则原地址仍视为有效送达地址。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-1E8585FE",
+    "created_at": "2026-06-22T13:55:53.443081",
+    "updated_at": "2026-06-22T13:55:53.443081"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-0E5E753B",
+    "clause_type": "主体与资质",
+    "risk_level": "高",
+    "risk_type": "格式条款无效风险",
+    "issue_summary": "依据《民法典》第496条、第497条，格式条款中不合理地限制对方主要权利（如解释权）的，该条款无效。本条款赋予甲方单方最终解释权，排除乙方合理解释权利，属于典型的霸王条款，可能导致合同部分无效并引发争议。",
+    "compliance_basis": [],
+    "suggestion": "删除该条款或修改为双方共同协商解释，或约定由中立第三方（如仲裁机构、法院）解释。",
+    "suggested_text": "本合同在履行过程中发生争议的，双方应协商解决；协商不成的，适用中华人民共和国法律，并由有管辖权的人民法院或仲裁机构依法解释。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'格式条款无效风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-51E61749",
+    "created_at": "2026-06-22T13:55:56.076564",
+    "updated_at": "2026-06-22T13:55:56.076564"
+  },
+  {
+    "task_id": "review_tasks-60D7F9DF",
+    "contract_id": "contracts-BAD3C111",
+    "clause_id": "clauses-9734C0FA",
+    "clause_type": "其他",
+    "risk_level": "低",
+    "risk_type": "合同生效条件不明确",
+    "issue_summary": "条款仅约定“自双方盖章之日起生效”，未明确生效是否以双方均盖章为前提，也未说明是否需要签字。可能导致对合同生效时间点的理解分歧，影响履约起始日的确定。",
+    "compliance_basis": [],
+    "suggestion": "建议明确生效条件，通常表述为“自双方均签字并盖章之日起生效”，以保证生效时点的明确性和法律效力完整性。",
+    "suggested_text": "2. 本合同自双方均签字并盖章之日起生效。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-0AFE8698",
+    "created_at": "2026-06-22T13:55:58.712372",
+    "updated_at": "2026-06-22T13:55:58.712372"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-001",
+    "clause_type": "主体与资质",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-9F7BB9F2",
+    "created_at": "2026-06-23T04:28:50.295487",
+    "updated_at": "2026-06-23T04:28:50.295487"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-002",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "计量争议风险",
+    "issue_summary": "计量方式约定以甲方地磅计量为准且允许误差±3‰，但未设置双方共同确认或第三方复检机制，可能导致乙方对计量结果提出异议，引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确计量方式为双方共同到场监磅，并增加乙方有权在交货后一定期限内申请第三方复检的条款，以平衡双方权益。",
+    "suggested_text": "4. 计量方式：由甲、乙双方共同在甲方地磅进行计量，计量结果经双方签字确认。若乙方对计量结果有异议，可在交货后24小时内提出，并委托双方认可的第三方检测机构进行复检，复检费用由过错方承担，允许误差±3‰。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'计量方式约定以甲方地磅计量为准且允许误差±3‰，但未设置双方共同确认或第三方复检机制，可能导致乙方对计量结果提出异议，引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-542B16C5",
+    "created_at": "2026-06-23T04:28:53.585435",
+    "updated_at": "2026-06-23T04:28:53.585435"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-003",
+    "clause_type": "价格与结算",
+    "risk_level": "高",
+    "risk_type": "付款条件不明确、单方权利过大",
+    "issue_summary": "条款中“无论何种原因甲方可暂扣结算金额的10%作为质保金”赋予甲方单方无限制暂扣权，未约定质保金退还条件、期限及利息，也未明确质保对应的具体责任，导致乙方收款权利严重不确定，可能构成不公平条款。同时，结算方式与付款条件存在衔接不清（每月25日结算后，付款需待收到发票后30个工作日，且可能被扣质保金），实际付款周期过长且无法预期。",
+    "compliance_basis": [],
+    "suggestion": "建议删除甲方单方暂扣质保金的权利，或明确质保金扣除的具体情形、退还期限（如验收合格后XX日内）及利息；同时统一结算与付款的逻辑顺序，明确结算后开具发票及付款的合理期限。",
+    "suggested_text": "3. 结算方式：每月25日结算当月实际交货数量，双方核对无误后，乙方向甲方开具等额增值税专用发票。4. 付款条件：甲方收到乙方开具的增值税专用发票后30个工作日内，支付该结算周期内对应货款的100%。如双方约定设立质量保证金，应另行签订质保协议，明确质保范围、扣留比例、退还条件及期限，且质保金比例不得超过合同总价的5%。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'付款条件不明确、单方权利过大'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-D1BF35A1",
+    "created_at": "2026-06-23T04:28:55.337775",
+    "updated_at": "2026-06-23T04:28:55.337775"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-005",
+    "clause_type": "质量与违约",
+    "risk_level": "高",
+    "risk_type": "违约金过高风险",
+    "issue_summary": "逾期交货违约金每日千分之五未设上限，可能超过实际损失的30%，根据《民法典》第585条，法院可能调减，导致条款效力不确定。",
+    "compliance_basis": [],
+    "suggestion": "建议参照逾期付款条款设置累计不超过合同总价10%的上限，或调整违约金比例为更低标准（如万分之五）。",
+    "suggested_text": "每逾期一日按未交货款总额的千分之五支付违约金，但累计不超过合同总价的10%。",
+    "role_checklist": {
+      "legal": [
+        "评估'违约金过高风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0AE6E9B1",
+    "created_at": "2026-06-23T04:28:56.554246",
+    "updated_at": "2026-06-23T04:28:56.554246"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-006",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "税务合规与责任风险",
+    "issue_summary": "条款直接约定13%税率，未考虑货物可能适用低税率或简易计税情形，若乙方无法开具13%发票将构成违约；同时损失承担条款未限定范围，可能导致乙方承担未预见到的间接损失，责任无限。",
+    "compliance_basis": [],
+    "suggestion": "建议明确货物/服务的具体适用税率或约定按法律规定执行；并界定损失范围为直接损失，排除间接损失。",
+    "suggested_text": "第六条 发票与税务\n1. 乙方应根据法律法规及合同约定开具合法、有效的增值税专用发票，具体税率按国家税收政策执行。\n2. 发票内容须与实际交货数量、金额一致，不得虚开。\n3. 如因乙方开具的发票不符合法律规定或双方约定，导致甲方无法用于进项税额抵扣的，乙方应赔偿甲方因此遭受的直接损失（不包括间接损失）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核发票与税务条款的财务合规性",
+        "确认'税务合规与责任风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-9717B4AC",
+    "created_at": "2026-06-23T04:28:59.159407",
+    "updated_at": "2026-06-23T04:28:59.159407"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-008",
+    "clause_type": "争议解决",
+    "risk_level": "中",
+    "risk_type": "争议解决管辖约定不公",
+    "issue_summary": "条款约定仅向甲方所在地法院起诉，可能增加乙方诉讼成本，对乙方不公平，且未考虑专属管辖或级别管辖等法定要求。",
+    "compliance_basis": [],
+    "suggestion": "建议修改为被告所在地或合同履行地法院管辖，或约定仲裁，以平衡双方权益。",
+    "suggested_text": "协商不成的，任何一方均有权向被告所在地有管辖权的人民法院提起诉讼。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决管辖约定不公'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-976FA64C",
+    "created_at": "2026-06-23T04:29:00.849421",
+    "updated_at": "2026-06-23T04:29:00.849421"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-007",
+    "clause_type": "担保与保证金",
+    "risk_level": "中",
+    "risk_type": "履约保证金退还条件模糊",
+    "issue_summary": "条款中“无违约情形”定义不明确，可能导致甲方以任意理由拒绝退还保证金，增加乙方资金占用风险；同时，无息退还使乙方承担资金成本，且未明确银行履约保函的具体格式和有效期要求。",
+    "compliance_basis": [],
+    "suggestion": "建议明确“无违约情形”的具体情形，或改为“除乙方发生根本违约外”等限定表述；建议增加保证金计息约定或缩短退还时限；建议补充银行履约保函的格式、有效期及通知要求。",
+    "suggested_text": "1. 乙方须在本合同签订后5个工作日内向甲方支付履约保证金人民币300万元。\n2. 保证金在合同全部履行完毕且除乙方根本违约外无其他违约情形下，于最终结算完成后10个工作日内无息退还。如乙方发生根本违约，甲方有权从保证金中扣除相应违约金，剩余部分应在扣除后5个工作日内退还。\n3. 乙方也可选择提供甲方认可的、有效期覆盖合同履行期间及最终结算后30日的不可撤销银行履约保函替代现金保证金，保函格式须符合甲方要求。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核担保与保证金条款的财务合规性",
+        "确认'履约保证金退还条件模糊'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-EC844101",
+    "created_at": "2026-06-23T04:29:01.126182",
+    "updated_at": "2026-06-23T04:29:01.126182"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-004",
+    "clause_type": "交付与验收",
+    "risk_level": "中",
+    "risk_type": "交付与验收条款不明确",
+    "issue_summary": "交货地点仅模糊描述为‘甲方指定煤场（山西省太原市清徐县）’，未明确具体煤场名称或地址，可能导致交付地点不明确；交货期限未约定每月供货数量及调整机制，可能引发供货争议；验收标准过于简化，缺少取样程序、费用承担、异议处理等细节；卸货责任中‘指定堆放场地’范围不清，可能增加乙方卸货成本或产生争议。",
+    "compliance_basis": [],
+    "suggestion": "1. 明确交货地点具体煤场名称、接货联系人及地理坐标；2. 约定每月供货数量、交付时间窗口及提前通知期限，或设置月度计划确认机制；3. 详细约定共同取样流程（如取样时间、地点、方法、份数）、检测费用承担方、第三方SGS报告出具时限、异议复检程序（包括复检机构、费用承担、检测结果终局性）；4. 限定指定堆放场地的合理范围（如距离交货点一定距离内、具备卸货条件），或约定若甲方指定场地不合理，乙方有权拒绝卸货并协商替代方案。",
+    "suggested_text": "第四条 交付与验收\n1. 交货地点：甲方指定位于山西省太原市清徐县的[具体煤场名称]（精确地址：[XXXX]），甲方应提前72小时通知乙方指定煤场及接货联系人。\n2. 交货期限：自合同生效之日起至2026年12月31日止，乙方应按月均量[XX吨]供货。每月具体交付时间由双方于当月5日前书面确认当月交货计划（包括数量、到货日期），如未确认，则按上月计划执行。甲方需调整月度计划的，应提前15日书面通知乙方并协商一致。\n3. 验收标准：以双方在卸货过程中共同取样、送交第三方SGS检测的结果为准。取样由双方代表共同进行，每批货物随机抽取不少于3份样品，混合后分为两份，一份送SGS检测，一份封存备查。检测费用由[XX方]承担。SGS应于收到样品后5个工作日内出具检测报告。如一方对检测结果有异议，可在收到报告后3个工作日内书面提出，双方封存的备查样品可送另一具备资质的检测机构（如CCIC）复检，复检结果为最终依据，复检费用由错误方承担。\n4. 卸货责任：乙方负责将货物卸至甲方指定的堆放场地，该场地应位于交货煤场内且具备正常卸货条件（如硬质地面、足够空间、照明等），卸货距离从车厢起算不超过50米。如甲方指定场地无法满足卸货要求，乙方不予卸货，相关迟延责任由甲方承担。卸货费用由乙方承担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性",
+        "关注'交货地点仅模糊描述为‘甲方指定煤场（山西省太原市清徐县）’，未明确具体煤场名称或地址，可能导致交付地点不明确；交货期限未约定每月供货数量及调整机制，可能引发供货争议；验收标准过于简化，缺少取样程序、费用承担、异议处理等细节；卸货责任中‘指定堆放场地’范围不清，可能增加乙方卸货成本或产生争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-894A64E2",
+    "created_at": "2026-06-23T04:29:02.727183",
+    "updated_at": "2026-06-23T04:29:02.727183"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-010",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "格式条款风险",
+    "issue_summary": "第2款约定'本合同最终解释权归甲方所有'，属于单方赋予解释权，可能构成不公平的格式条款，在司法实践中可能被认定无效。",
+    "compliance_basis": [],
+    "suggestion": "删除该条款，或改为双方共同解释。",
+    "suggested_text": "删除第2款，或修改为'本合同条款由双方共同解释，如发生争议，按照有关法律法规及交易习惯解释。'",
+    "role_checklist": {
+      "legal": [
+        "评估'格式条款风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-DB559402",
+    "created_at": "2026-06-23T04:29:05.413172",
+    "updated_at": "2026-06-23T04:29:05.413172"
+  },
+  {
+    "task_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "clause_id": "CL-009",
+    "clause_type": "不可抗力",
+    "risk_level": "低",
+    "risk_type": "不可抗力条款模糊性",
+    "issue_summary": "不可抗力事件范围中“双方认可的事件”表述不明确，可能导致履约争议；间接损失排除条款过于绝对，可能在某些情形下被认定为无效或显失公平。",
+    "compliance_basis": [],
+    "suggestion": "建议将“双方认可的事件”修改为更具体的事件类型或明确认可程序；间接损失排除条款可增加合理限制，例如排除因不可抗力导致的基础损失。",
+    "suggested_text": "2. 不可抗力事件包括但不限于：地震、洪水、台风、战争、政府行为或指令、以及其他经双方书面确认的事件。\n4. 因不可抗力导致的合同无法履行，受影响方不承担由此引起的直接或间接损失赔偿责任，但因一方迟延履行或不适当履行后发生不可抗力的除外。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-A9FB5646",
+    "created_at": "2026-06-23T04:29:05.818856",
+    "updated_at": "2026-06-23T04:29:05.818856"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-9B96C57F",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "合同要素缺失",
+    "issue_summary": "条款仅列出标题，未约定标的物的具体名称、规格、型号、数量、计量单位等核心要素，导致合同履行缺乏基本依据，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充详细的标的物描述和数量条款，明确约定标的物的名称、品牌、规格型号、产地、等级、数量及计量单位等，并可根据需要增加质量标准或技术参数。",
+    "suggested_text": "第二条 标的与数量\n2.1 标的物名称：[具体名称]\n2.2 规格型号：[详细规格型号]\n2.3 产地/品牌：[产地或品牌]\n2.4 数量：[具体数量]（单位：[吨/千克/件等]）\n2.5 质量标准：[如适用，可引用国家标准、行业标准或双方约定标准]\n2.6 计量方式：[如过磅、理论计重等，若有约定]",
+    "role_checklist": {
+      "legal": [
+        "评估'合同要素缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-F4055AE7",
+    "created_at": "2026-06-23T04:38:56.003728",
+    "updated_at": "2026-06-23T04:38:56.003728"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-E7978764",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "质量标准不明确",
+    "issue_summary": "条款仅规定有害元素限量数值，未明确检验标准、检验方法及超标后的处理方式（如拒收、降价、索赔等），易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "补充适用的国家标准或行业标准编号作为检验依据，明确检验方法及超标后的具体处理机制。",
+    "suggested_text": "3. 有害元素限量：砷（As）≤0.5%，汞（Hg）≤0.01%，氟（F）≤0.1%。上述指标的检验依据为GB/T XXXX-XXXX（或相应行业标准），检验方法按照该标准执行。若任一项指标超出上述限量，买方有权拒收货物，或要求卖方在[XX]日内更换合格货物，或按每超标0.01%扣减合同价款[XX]元/吨（具体扣减值由双方协商确定）。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款仅规定有害元素限量数值，未明确检验标准、检验方法及超标后的处理方式（如拒收、降价、索赔等），易引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2D0995B2",
+    "created_at": "2026-06-23T04:38:56.653844",
+    "updated_at": "2026-06-23T04:38:56.653844"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-0EEE7EAA",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "标的物品质约定不明确",
+    "issue_summary": "仅列出铜、金、银的最低含量，未明确检验标准、检验方法（如采用国家或行业标准）、是否基于干基或湿基、以及不合格时的处理方式，可能引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充明确的检验标准（如GB/T 标准）、检验方法（如化学分析法）、干基或湿基说明，并约定不合格时的处理机制（如退货、降价、扣款等）。",
+    "suggested_text": "2. 规格：铜含量（Cu）不低于26%（干基），金含量不低于1.5克/干吨，银含量不低于25克/干吨。检验标准按GB/TXXXX执行，检验方法采用XX法。若任一指标未达上述最低要求，买方有权拒收或按双方约定的折价率计价。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'仅列出铜、金、银的最低含量，未明确检验标准、检验方法（如采用国家或行业标准）、是否基于干基或湿基、以及不合格时的处理方式，可能引发履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7C6646B5",
+    "created_at": "2026-06-23T04:38:57.206487",
+    "updated_at": "2026-06-23T04:38:57.206487"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-067114B8",
+    "clause_type": "标的与数量",
+    "risk_level": "高",
+    "risk_type": "标的物约定不明",
+    "issue_summary": "条款仅列明标的物名称为'铜精矿'，未约定具体规格、品质（如铜品位、杂质含量等）、数量、计量单位、产地等关键要素，无法明确双方权利义务，存在重大履约风险。",
+    "compliance_basis": [],
+    "suggestion": "建议补充铜精矿的详细规格、品质标准（可引用国家标准或行业标准如YS/T 318-2007等）、数量（含允许溢短装比例）、计量单位以及产地或来源。同时可约定品质检验标准和方式。",
+    "suggested_text": "1. 标的：铜精矿（Copper Concentrate），具体规格、品质要求如下：Cu含量≥XX%，杂质（As、Pb、Zn等）含量不超过XX%，参照标准GB/T 或YS/T XXX-XXXX。2. 数量：干公吨（DMT），暂定XX吨，允许±X%溢短装。3. 产地：XXXX。具体品质以双方确认的检验证书为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款仅列明标的物名称为'铜精矿'，未约定具体规格、品质（如铜品位、杂质含量等）、数量、计量单位、产地等关键要素，无法明确双方权利义务，存在重大履约风险。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-24DB84C7",
+    "created_at": "2026-06-23T04:38:57.831862",
+    "updated_at": "2026-06-23T04:38:57.831862"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-ADA1449D",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "合同主体资质及法律适用风险",
+    "issue_summary": "1. 未载明乙方（嘉能可国际）的注册地、法律地位及授权代表信息，不利于核实主体合法性及追责。2. 同时援引《中华人民共和国民法典》、国际贸易惯例与《联合国国际货物销售合同公约》，未明确法律适用优先级，可能引发法律冲突或解释分歧。",
+    "compliance_basis": [],
+    "suggestion": "1. 补充乙方完整注册信息（如瑞士注册编号、注册地址、法定代表人等），并要求提供签约代表授权文件。2. 明确法律适用条款，建议约定仅适用《联合国国际货物销售合同公约》及双方同意的国际贸易惯例，并排除国内法（如《民法典》）的适用，或明确CISG优先。",
+    "suggested_text": "第一条 合同双方\n甲方（买方）：江西铜业股份有限公司（统一社会信用代码：XXXXXX，地址：XXXXXX）\n乙方（卖方）：GLENCORE INTERNATIONAL AG（注册地：瑞士巴尔，注册号：CHE-XXX.XXX.XXX，地址：XXXXXX，法定代表人：XXX）\n双方依照《联合国国际货物销售合同公约》及国际商会《国际贸易术语解释通则》等相关国际贸易惯例，就铜精矿进口采购事宜达成如下协议。本合同的解释与争议解决适用《联合国国际货物销售合同公约》，公约未规定的事项适用与合同最密切联系的瑞士法律（或双方另行约定）。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'合同主体资质及法律适用风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2D20FD73",
+    "created_at": "2026-06-23T04:38:58.516403",
+    "updated_at": "2026-06-23T04:38:58.516403"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-6371199F",
+    "clause_type": "标的与数量",
+    "risk_level": "中",
+    "risk_type": "履约争议风险",
+    "issue_summary": "条款中“均匀发货”定义不明确，可能导致双方对每批数量、时间间隔等产生争议。未约定每批具体数量或允许的浮动范围，可能影响合同履行稳定性。",
+    "compliance_basis": [],
+    "suggestion": "建议明确每批发货的具体数量或比例，并设定合理浮动范围（例如±5%），同时明确“均匀”的时间间隔（如每月一批或每批间隔30天）。",
+    "suggested_text": "4. 数量：全年总计80,000干吨（允许±3%的年度总量浮动），分12批均匀发货，每批数量为6,667干吨（允许每批±5%的浮动），每月发货一批，具体发货时间由双方提前15日协商确认。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认标的与数量条款的可执行性",
+        "关注'条款中“均匀发货”定义不明确，可能导致双方对每批数量、时间间隔等产生争议。未约定每批具体数量或允许的浮动范围，可能影响合同履行稳定性。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-71DEC46C",
+    "created_at": "2026-06-23T04:39:00.634196",
+    "updated_at": "2026-06-23T04:39:00.634196"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-460AAE24",
+    "clause_type": "价格与结算",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "条款仅包含标题“第三条 价格与结算”，没有具体内容，无法明确价格确定方式、计价单位、结算币种、付款期限、结算方式等核心交易要素，可能导致合同无法履行或产生重大争议。",
+    "compliance_basis": [],
+    "suggestion": "补充价格与结算的具体条款，明确计价方式（如固定价或浮动价）、计价单位、结算货币、付款时间、结算方式（如电汇、信用证等）、发票要求及逾期付款违约责任等。",
+    "suggested_text": "第三条 价格与结算\n3.1 合同单价为【填写单价及币种】，含增值税。\n3.2 合同总价款为【填写总价】。\n3.3 结算方式：买方应在【填写天数】日内通过电汇支付合同总价款的【填写比例】%作为预付款，余款在货物交付并验收合格后【填写天数】日内付清。\n3.4 卖方应于收到款项后【填写天数】日内向买方开具等额增值税专用发票。\n3.5 逾期付款的，每逾期一日，应按逾期金额的【填写比例】%向卖方支付违约金。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-5F98BB53",
+    "created_at": "2026-06-23T04:39:02.205712",
+    "updated_at": "2026-06-23T04:39:02.205712"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-9942A29A",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "数量溢短装条款模糊",
+    "issue_summary": "条款未明确溢短装的选择权归属（卖方或买方），也未约定溢短装数量的计价方式（按合同价或市场价）。同时，每批±10%与全年总量±5%的约束可能存在冲突：若每批均按上限交货，全年总量可能超过±5%；反之若每批均按下限，也可能低于±5%，导致履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议补充以下内容：明确溢短装选择权归卖方（或买方）；约定溢短装部分按合同价格结算；明确分批交货时每批溢短装不得导致全年总量超出±5%，或约定全年总量优先于每批限制。",
+    "suggested_text": "5. 溢短装：每批交货数量可在±10%范围内由卖方（或买方）选择，但全年累计交货总量不得超过合同总量的±5%。溢短装部分的价格按本合同单价计算。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款未明确溢短装的选择权归属（卖方或买方），也未约定溢短装数量的计价方式（按合同价或市场价）。同时，每批±10%与全年总量±5%的约束可能存在冲突：若每批均按上限交货，全年总量可能超过±5%；反之若每批均按下限，也可能低于±5%，导致履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E3AB3521",
+    "created_at": "2026-06-23T04:39:02.816284",
+    "updated_at": "2026-06-23T04:39:02.816284"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-1EDC09B0",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "定价机制不明确",
+    "issue_summary": "铜价和金银的作价方式缺乏具体计算细节，如月度均价的计算方法（算术平均或加权平均）、定价基准日期、计价货币、汇率转换规则、金银定价参考的具体来源（如LBMA定盘价），可能导致结算争议。",
+    "compliance_basis": [],
+    "suggestion": "明确铜的月度均价计算方式（例如采用每日LME现货结算价的算术平均值），指定金银定价的具体来源（如伦敦金银市场协会（LBMA）的上午或下午定盘价），并约定计价货币、汇率确定规则以及价格调整机制（如升贴水）。",
+    "suggested_text": "1. 作价方式：铜价按伦敦金属交易所（LME）现货结算价的月度算术平均价计算，计价货币为美元。金银价格按伦敦金银市场协会（LBMA）公布的当日定盘价（上午/下午）计算，计价货币为美元。如涉及其他货币，按结算当日中国人民银行公布的中间价折算为美元。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'定价机制不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-68E7F0D1",
+    "created_at": "2026-06-23T04:39:03.703016",
+    "updated_at": "2026-06-23T04:39:03.703016"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-71D4B578",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "计价基础不明确",
+    "issue_summary": "条款仅列明粗炼费和精炼费的具体数值及“年度基准价”，但未明确年度基准价的确定方式、调整机制、与市场价格关联规则以及单位换算（如干湿吨差异）等关键要素，容易在合同履行中因理解分歧产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确年度基准价的定义、调整条件及依据，补充TC/RC的浮动机制（如有），并注明精炼费计算的磅与干吨的换算关系或前提。",
+    "suggested_text": "2. 加工费（TC/RC）：粗炼费85美元/干吨，精炼费8.5美分/磅。年度基准价参照[指定市场/机构]发布的[具体基准名称]确定，双方应在每年[具体日期]前确认下一年度的基准价。若市场价格波动超过[约定幅度]，则TC/RC相应[上浮/下浮/重新协商]。精炼费按[约定换算系数]从铜精矿含铜量计算，且以干吨金属量为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'计价基础不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-4B61E365",
+    "created_at": "2026-06-23T04:39:04.706512",
+    "updated_at": "2026-06-23T04:39:04.706512"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-8EDDB784",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "付款条件不明确",
+    "issue_summary": "尾款支付以目的港检验合格为条件，但未明确检验标准、检验机构、检验时限和合格定义，可能导致付款争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确目的港检验的具体标准、检验机构（如双方认可的第三方）、检验时限（如到港后X个工作日内完成）以及合格的定义，避免因检验结果分歧影响尾款支付。",
+    "suggested_text": "3. 付款条件：甲方在收到乙方提交的全套海运单据（提单、发票、装箱单、原产地证书、装港检验报告）后，以不可撤销即期信用证方式支付货款的95%；尾款5%在货物运抵目的港后【XX】个工作日内，由双方共同委托的【XX检验机构】完成检验，检验结果符合合同约定的质量标准（详见附件【质量条款】）后【XX】个工作日内支付。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'付款条件不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2A9FD2EF",
+    "created_at": "2026-06-23T04:39:05.691109",
+    "updated_at": "2026-06-23T04:39:05.691109"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-D83E1DD8",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "汇率结算风险",
+    "issue_summary": "条款仅约定按付款日中国银行外汇牌价中间价计算汇率，但未明确涉及的外币币种以及结算货币与计价货币的关系，可能导致汇率适用争议，尤其在跨币种交易中。",
+    "compliance_basis": [],
+    "suggestion": "应明确约定计价货币和结算货币的币种，以及汇率换算的具体规则（如是否双向适用、是否包含汇兑费用等），避免歧义。",
+    "suggested_text": "4. 汇率：以付款日中国银行公布的（币种A）对（币种B）的外汇牌价中间价为准。如合同另有约定锁汇或固定汇率的，从其约定。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'汇率结算风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-832711C2",
+    "created_at": "2026-06-23T04:39:06.604823",
+    "updated_at": "2026-06-23T04:39:06.604823"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-18F9725B",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "交付与验收条款完全缺失具体内容，导致合同无法明确交付时间、地点、验收标准等关键要素，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的交付与验收条款，包括交付时间、地点、方式、风险转移、验收标准、验收期限、验收程序、质量异议处理等。",
+    "suggested_text": "4.1 交付时间：卖方应于【具体日期】前将货物交付至买方指定的【具体地点】。4.2 交付方式：【如：卖方负责运输至买方指定仓库，运费由卖方承担】。4.3 风险转移：货物毁损、灭失的风险自【交付完成时】由卖方转移至买方。4.4 验收：买方应在收到货物后【X】日内进行验收。验收标准为【具体质量标准或国家标准】。如发现数量或质量不符，买方应在验收期内书面通知卖方，卖方应在【X】日内处理。逾期未通知视为验收合格。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0A4AE07F",
+    "created_at": "2026-06-23T04:39:08.951432",
+    "updated_at": "2026-06-23T04:39:08.951432"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-0DD6C8B7",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "履约期限不明确",
+    "issue_summary": "条款中'排船通知'的定义、发出主体、形式及确认方式未明确，可能导致双方对装运期起算点产生争议。同时，未约定逾期装船的责任，存在履约风险。",
+    "compliance_basis": [],
+    "suggestion": "建议明确排船通知的发出方（买方或卖方）、通知形式（书面、邮件等）及确认流程（如收到后多少个工作日内书面确认），并增加逾期装船的违约责任条款。",
+    "suggested_text": "2. 装运期：每批货物的装运期限为买方（或卖方）发出的排船通知经双方书面确认后30日内。排船通知应以书面形式（包括但不限于电子邮件、传真）发出，收件方应在收到通知后2个工作日内书面确认，否则视为已确认。如卖方未在约定装运期内完成装船，每逾期一日，应向买方支付该批货物总价款0.1%的违约金。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款中'排船通知'的定义、发出主体、形式及确认方式未明确，可能导致双方对装运期起算点产生争议。同时，未约定逾期装船的责任，存在履约风险。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0864AF2F",
+    "created_at": "2026-06-23T04:39:10.039288",
+    "updated_at": "2026-06-23T04:39:10.039288"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-E002EC42",
+    "clause_type": "交付与验收",
+    "risk_level": "高",
+    "risk_type": "交付条款不完整",
+    "issue_summary": "条款仅规定了贸易术语CIF九江港（Incoterms 2020），但未明确具体交货时间、装运通知、卸货责任、风险转移节点、验收标准、验收程序、质量异议期限等关键内容，可能导致履约争议和合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议补充以下内容：①明确的交货期限或装运日期；②装运通知义务；③卸货港费用及风险承担；④验收标准、方法、期限及异议处理程序；⑤所有权和风险转移的具体时点。",
+    "suggested_text": "1. 交货条件：卖方应按照CIF九江港（Incoterms 2020）的规则完成交货，风险自货物在装运港越过船舷时转移给买方。\n2. 交货时间：卖方应于【YYYY年MM月DD日】前将货物装运，并在装运后【XX】小时内向买方发出装运通知。\n3. 卸货与费用：卸货港的卸货费用及驳船费用由【买方/卖方】承担，具体按Incoterms 2020中CIF规则执行。\n4. 验收：货物到达九江港后【XX】日内，买方有权对货物的数量、外观、规格等进行初步验收。如发现质量问题，应在【XX】日内书面通知卖方，否则视为验收合格。质量异议的最终检测应由双方认可的第三方机构进行。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "确认交付与验收条款的可执行性",
+        "关注'条款仅规定了贸易术语CIF九江港（Incoterms 2020），但未明确具体交货时间、装运通知、卸货责任、风险转移节点、验收标准、验收程序、质量异议期限等关键内容，可能导致履约争议和合同目的无法实现。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0F5F2A58",
+    "created_at": "2026-06-23T04:39:10.732758",
+    "updated_at": "2026-06-23T04:39:10.732758"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-865AA7C4",
+    "clause_type": "价格与结算",
+    "risk_level": "中",
+    "risk_type": "结算依据单一片面风险",
+    "issue_summary": "条款将中国检验认证集团（CCIC）在九江港的检验结果作为唯一最终结算依据，未约定检验结果争议时的复检机制或替代方案，可能导致一方对检验结果不认可时无法有效救济，增加履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议增加检验结果争议的处理机制，明确复检程序、费用承担及最终判定机构，或约定双方共同认可的第三方检验机构作为备选。",
+    "suggested_text": "3. 目的港检验：以中国检验认证集团（CCIC）在九江港的检验结果作为初步结算依据。若任何一方对该检验结果有异议，应在收到检验报告后[5]个工作日内书面提出，并由双方共同委托另一家具备资质的检验机构（如SGS或双方认可的其他机构）进行复检，复检结果作为最终结算依据。复检费用由过错方承担，若无过错则由提出异议方承担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核价格与结算条款的财务合规性",
+        "确认'结算依据单一片面风险'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-643178E2",
+    "created_at": "2026-06-23T04:39:11.417121",
+    "updated_at": "2026-06-23T04:39:11.417121"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-601E660F",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "检验条款不完整",
+    "issue_summary": "装港检验条款仅指定检验机构选项和费用承担，未明确检验的具体标准、项目、检验结果的作用（如是否作为最终结算依据），也未约定复检或争议处理机制，可能导致双方对检验结果产生争议。",
+    "compliance_basis": [],
+    "suggestion": "补充检验的具体标准（如引用相关国际标准或合同约定）、检验项目（品质、数量等）、检验结果的法律效力（如作为最终结算依据或仅为初步依据），并增加买方对检验结果有异议时的复检条款。",
+    "suggested_text": "4. 装港检验：由卖方在装港委托Alex Stewart或SGS（卖方选择其一）进行装港品质和数量检验。检验应按照[具体标准，如ASTM/ISO]执行，检验报告作为装港货物品质和数量的初步依据，但不免除卖方最终交付符合合同要求的货物的责任。若买方对装港检验结果有异议，有权在货物到达目的港后[具体天数]内指定[检验机构]进行复检，复检结果将作为最终结算依据，复检费用由与最终结果不符的一方承担。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'装港检验条款仅指定检验机构选项和费用承担，未明确检验的具体标准、项目、检验结果的作用（如是否作为最终结算依据），也未约定复检或争议处理机制，可能导致双方对检验结果产生争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2AB52E91",
+    "created_at": "2026-06-23T04:39:14.582132",
+    "updated_at": "2026-06-23T04:39:14.582132"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-E683CCF0",
+    "clause_type": "质量与违约",
+    "risk_level": "高",
+    "risk_type": "合同条款缺失",
+    "issue_summary": "第五条仅列明标题，无具体质量要求、验收标准及违约责任条款，导致双方权利义务不清，履约无据。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的质量与违约条款，包括质量要求、技术标准、验收方式、不合格处理、违约责任等。",
+    "suggested_text": "5.1 质量标准：货物应符合国家/行业标准（具体标准号）及合同附件约定的技术规格。5.2 验收：买方有权在货物到达后[ ]日内进行验收，验收标准见附件。如发现质量问题，应在[ ]日内书面通知卖方。5.3 违约责任：若卖方交付货物质量不符合约定，买方有权要求退货、换货、修理或降价，并要求卖方承担合同总价款[ ]%的违约金；如因此造成买方损失的，卖方还应赔偿全部损失。",
+    "role_checklist": {
+      "legal": [
+        "评估'合同条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-87030363",
+    "created_at": "2026-06-23T04:39:15.175338",
+    "updated_at": "2026-06-23T04:39:15.175338"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-7133BAFB",
+    "clause_type": "主体与资质",
+    "risk_level": "低",
+    "risk_type": "合同结构不当",
+    "issue_summary": "条款内容涉及砷含量超标的扣减和拒收，与“主体与资质”类型不匹配，可能导致合同结构混乱，影响条款查找和适用。",
+    "compliance_basis": [],
+    "suggestion": "建议将该条款移至合同中的“质量与检验”或“违约责任”部分，并明确拒收后的处理方式（如退货、换货或价格调整）。",
+    "suggested_text": "（无需改写文本，仅建议移至合适章节）",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-C278B793",
+    "created_at": "2026-06-23T04:39:15.811822",
+    "updated_at": "2026-06-23T04:39:15.811822"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-FCCA00B7",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "质量条款不明确",
+    "issue_summary": "条款未明确“实际金属量”的计算方式（如是否按铜含量百分比乘以总重量），也未规定低于24%拒收后的处理流程（如退货责任、费用承担等），可能引发结算或履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确实际金属量的计算公式，并补充拒收后的处理细则，包括通知时限、退货方式、费用承担及违约责任。",
+    "suggested_text": "铜含量低于26%但高于24%时，按实际金属量（即货物总重量×实测铜含量百分比）与合同单价的90%结算；低于24%时甲方有权拒收，乙方应在收到拒收通知后X日内自行运回货物，并承担因此产生的全部费用及甲方仓储费用；若乙方逾期未处理，甲方有权处置货物并从处置所得中扣除相关费用。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [
+        "关注'条款未明确“实际金属量”的计算方式（如是否按铜含量百分比乘以总重量），也未规定低于24%拒收后的处理流程（如退货责任、费用承担等），可能引发结算或履约争议。'对履约的影响"
+      ],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-8E8F012F",
+    "created_at": "2026-06-23T04:39:15.812018",
+    "updated_at": "2026-06-23T04:39:15.812018"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-C669B93A",
+    "clause_type": "质量与违约",
+    "risk_level": "中",
+    "risk_type": "违约金约定不完整",
+    "issue_summary": "条款仅规定了每日万分之五的违约金比例，但未明确起算时间、计算基数、违约金上限，可能导致履约争议。例如，该批货值是含税价还是不含税价未定义，且未设置违约金总额上限，可能在逾期较长时产生过高的惩罚性违约金，引发公平性争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确逾期交货的起算日期（如从合同约定的交货截止日的次日起算），明确“该批货值”的具体含义（如指合同约定的该批货物不含税价款），并设置违约金总额上限（如不超过该批货值的20%），以降低争议风险。",
+    "suggested_text": "3. 逾期交货：每逾期一日，卖方应按该批货物不含税总价款的万分之五向买方支付违约金，违约金总额不得超过该批货物不含税总价款的20%。逾期天数自合同约定的最迟交货日次日起算，至实际交货日止。",
+    "role_checklist": {
+      "legal": [
+        "评估'违约金约定不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7FA19E4E",
+    "created_at": "2026-06-23T04:39:17.284068",
+    "updated_at": "2026-06-23T04:39:17.284068"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-643450B8",
+    "clause_type": "质量与违约",
+    "risk_level": "中",
+    "risk_type": "约定不明确风险",
+    "issue_summary": "条款中“累计违约超过两批”表述模糊，未明确“批”的定义及违约的具体情形，可能导致双方对是否触发解除权产生争议；同时“合理的利润损失”中的“合理”缺乏客观标准，容易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确“批”的具体含义（如每批次货物交付或每笔付款等），明确违约的具体情形（如质量不合格、延迟交付等），并对利润损失的计算方法或范围进行约定，以避免争议。",
+    "suggested_text": "4. 一方累计违约超过两批次（以合同约定的每批次交货或付款为单位）的，守约方有权单方解除合同并索赔全部直接损失以及经双方确认或按照合同签订时市场可预见的合理利润损失；利润损失的计算方式为：按该批次合同总金额的[XX]%计算，但总额不超过全部合同价款的[XX]%。",
+    "role_checklist": {
+      "legal": [
+        "评估'约定不明确风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2500E98D",
+    "created_at": "2026-06-23T04:39:19.321540",
+    "updated_at": "2026-06-23T04:39:19.321540"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-1337998F",
+    "clause_type": "发票与税务",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "合同仅有“发票与税务”标题，无具体条款内容，无法明确发票开具要求、税率承担、开票时间、税务责任等关键事项，可能导致履约争议和税务合规风险。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的发票与税务条款，明确增值税发票类型、税率、开具时间、收付款与开票的对应关系、税务责任划分及违约处理。",
+    "suggested_text": "第六条 发票与税务\n1. 卖方应在收到买方全额付款后 3 个工作日内，向买方开具合法有效的增值税专用发票，发票金额应与合同总价一致，税率为 [ ]%。\n2. 如因卖方原因导致发票不符合税务机关要求，卖方应在接到买方通知后 3 个工作日内重新开具合规发票，并承担由此产生的全部费用及损失。\n3. 因买方原因需要作废或重开发票的，买方应承担相关税费及手续费。\n4. 双方应按照《中华人民共和国税收征收管理法》及相关法规各自承担应缴纳的税费。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E63147C9",
+    "created_at": "2026-06-23T04:39:20.510902",
+    "updated_at": "2026-06-23T04:39:20.510902"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-B47E7B0D",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "主体资质风险",
+    "issue_summary": "条款未明确甲方是否具备进口报关资质，若甲方无相应资质，可能导致合同无法履行或产生额外成本。同时，未约定乙方在报关过程中的配合义务。",
+    "compliance_basis": [],
+    "suggestion": "建议增加甲方保证具备进口资质的条款，并明确乙方需提供必要的报关单证及配合义务。",
+    "suggested_text": "1. 乙方开具商业发票并提供进口报关所需的单证（包括但不限于发票、装箱单、原产地证明等），甲方负责进口报关并承担关税及增值税。甲方保证其具备履行进口报关的法定资质。如因甲方资质问题导致报关失败或延误，相关责任由甲方承担。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'主体资质风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-BBC438FE",
+    "created_at": "2026-06-23T04:39:21.146500",
+    "updated_at": "2026-06-23T04:39:21.146500"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-58D54617",
+    "clause_type": "发票与税务",
+    "risk_level": "中",
+    "risk_type": "税务责任不明确",
+    "issue_summary": "条款仅简单约定进口增值税率及由甲方缴纳并抵扣，未明确税率适用条件、税负实际承担方（如是否含在价格中或由乙方承担）、以及若因纳税申报问题导致无法抵扣时的责任划分，存在税务成本归属争议的风险。",
+    "compliance_basis": [],
+    "suggestion": "建议明确增值税率依据的政策文件及适用商品范围，补充税负承担主体和抵扣失败的责任分配条款。",
+    "suggested_text": "2. 进口增值税税率按报关时适用的中国法律及政策执行（目前为13%），由甲方在报关时垫付并办理进项抵扣。该增值税最终由【甲方/乙方】承担（若由乙方承担，则应在合同价款中扣除对应税额或另行支付）。若因甲方原因导致无法抵扣，损失由甲方自行承担；若因乙方提供信息错误或商品不符政策导致无法抵扣，乙方应赔偿甲方相应损失。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "审核发票与税务条款的财务合规性",
+        "确认'税务责任不明确'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6802C122",
+    "created_at": "2026-06-23T04:39:21.879650",
+    "updated_at": "2026-06-23T04:39:21.879650"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-738D40B6",
+    "clause_type": "担保与保证金",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "条款仅列明标题，未约定担保方式、保证金金额、支付时间、退还条件、违约责任等核心内容，导致合同缺乏履约保障，可能使一方承担无法追偿的风险。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的担保与保证金条款，明确担保形式（如保证、抵押、质押等）、保证金比例、支付节点、保管方式、计息规则、退还条件及不退还的情形，并约定违约责任。",
+    "suggested_text": "第七条 担保与保证金\n1. 乙方应在本合同签订后[ ]个工作日内，向甲方支付保证金人民币[ ]元（大写：[ ]元整）。\n2. 保证金用于担保乙方履行本合同项下的全部义务，包括但不限于按时支付货款、提货及承担违约责任。\n3. 若乙方发生违约，甲方有权直接从保证金中扣除相应款项用于弥补损失，不足部分仍有权向乙方追偿。\n4. 在乙方全面履行完毕本合同义务且无任何违约情形后的[ ]个工作日内，甲方应将保证金余额（不计息）全额退还乙方。\n5. 若乙方要求以保证金之外的担保方式，可另行签订担保合同作为本合同附件，担保范围应覆盖本合同项下全部债务。",
+    "role_checklist": {
+      "legal": [
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-0A3B5FCB",
+    "created_at": "2026-06-23T04:39:24.606476",
+    "updated_at": "2026-06-23T04:39:24.606476"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-C2BCE17F",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决条款缺失",
+    "issue_summary": "条款仅列明标题，未约定任何争议解决方式（如仲裁或诉讼、管辖机构、适用法律等），一旦发生争议将无法确定纠纷解决路径，可能导致合同目的无法实现或产生重大诉讼成本。",
+    "compliance_basis": [],
+    "suggestion": "补充完整的争议解决条款，明确选择仲裁或诉讼，并指定具体的仲裁机构或管辖法院。",
+    "suggested_text": "第八条 争议解决\n因本合同引起的或与本合同有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均有权将争议提交【仲裁机构名称】按照其届时有效的仲裁规则进行仲裁。仲裁裁决是终局的，对双方均有约束力。或者：任何一方均有权向【有管辖权的人民法院】提起诉讼。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6B6CF613",
+    "created_at": "2026-06-23T04:39:25.153761",
+    "updated_at": "2026-06-23T04:39:25.153761"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-DA5436AB",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "争议解决机制缺失",
+    "issue_summary": "条款仅约定友好协商，未明确协商不成后的仲裁或诉讼解决方式，可能导致争议无法有效解决，合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "增加明确的仲裁或诉讼条款，约定管辖机构或法院。",
+    "suggested_text": "凡因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决；协商不成的，任何一方均有权将争议提交【仲裁机构名称】按照其仲裁规则进行仲裁，仲裁裁决是终局的，对双方均有约束力。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决机制缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-E27F5D27",
+    "created_at": "2026-06-23T04:39:25.775482",
+    "updated_at": "2026-06-23T04:39:25.775482"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-A5FAAFA2",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "定义不明确",
+    "issue_summary": "“国际评级A级银行”的表述存在歧义，不同国际评级机构（如标普、穆迪、惠誉）对“A级”的定义可能不同（如A、A2、A+等），且未明确长期或短期评级，也未指定具体评级机构，容易引发争议。此外，履约保函金额、有效期、索赔条件等关键要素缺失，可能影响保函的实际执行效力。",
+    "compliance_basis": [],
+    "suggestion": "明确评级机构及具体评级等级，建议采用“标准普尔长期信用评级不低于A-、或穆迪长期信用评级不低于A3、或惠誉长期信用评级不低于A-的银行”；补充保函的有效期、索赔条件、格式要求及受益人；同时考虑将保函金额与履约风险匹配，必要时调整比例。",
+    "suggested_text": "乙方须在合同签订后15个工作日内，向甲方提供由以下任一国际评级机构评定的长期信用评级不低于标准普尔A-、或穆迪A3、或惠誉A-的银行开立的、不可撤销的履约保函，金额为年度合同总价的5%，有效期自保函开立之日起至合同项下所有义务履行完毕之日起满六个月，索赔条件为甲方凭书面索赔通知及乙方违约证明即可索赔，保函格式须经甲方事先书面确认。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'定义不明确'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-CFEF0A5F",
+    "created_at": "2026-06-23T04:39:26.367839",
+    "updated_at": "2026-06-23T04:39:26.367839"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-776F8F58",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "付款条件与保证金",
+    "issue_summary": "条款约定甲方可从每批货款中暂扣5%作为履约保证金，但未明确保证金的扣留上限、返还条件（如乙方是否存在违约）、以及未提供履约保函时扣留的合理性。年度合同全部履行完毕后30个工作日内退还，可能因长期合同导致乙方资金被过度占用，且未约定甲方违约或合同解除时保证金的处理方式。",
+    "compliance_basis": [],
+    "suggestion": "建议明确履约保证金的总金额上限（如不超过合同总价的一定比例），并增加条款说明乙方无违约情形时全额退还，同时约定甲方违约或合同提前解除时保证金的返还机制。",
+    "suggested_text": "2. 如乙方未能提供履约保函，甲方有权从每批货款中暂扣5%作为履约保证金，但累计扣留金额不超过合同总价的10%。履约保证金在年度合同全部履行完毕且乙方无违约情形后30个工作日内一次性无息退还。如因甲方原因导致合同提前解除，甲方应在解除后15个工作日内全额退还已扣留的保证金。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": [
+        "确认'付款条件与保证金'的审批和担保要求"
+      ]
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2060EA36",
+    "created_at": "2026-06-23T04:39:27.057148",
+    "updated_at": "2026-06-23T04:39:27.057148"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-3F5FC6D1",
+    "clause_type": "争议解决",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-E893157D",
+    "created_at": "2026-06-23T04:39:28.119700",
+    "updated_at": "2026-06-23T04:39:28.119700"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-914E1FBC",
+    "clause_type": "争议解决",
+    "risk_level": "中",
+    "risk_type": "争议解决程序风险",
+    "issue_summary": "仲裁语言为英文，且仲裁庭由三名仲裁员组成，可能增加当事人的翻译成本、理解障碍及仲裁费用，对非英语母语方不利。",
+    "compliance_basis": [],
+    "suggestion": "建议将仲裁语言改为中文或双方约定的其他语言，并考虑是否可采用独任仲裁员以降低费用和加快程序。",
+    "suggested_text": "3. 仲裁语言为中文。仲裁庭由一名仲裁员组成，除非双方另有约定。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'争议解决程序风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-7C85D0B3",
+    "created_at": "2026-06-23T04:39:29.394445",
+    "updated_at": "2026-06-23T04:39:29.394445"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-F4F6064C",
+    "clause_type": "争议解决",
+    "risk_level": "高",
+    "risk_type": "仲裁条款不完整",
+    "issue_summary": "条款仅表述仲裁裁决的终局性和约束力，未约定仲裁机构、仲裁地、仲裁规则等必要内容，可能导致仲裁协议无效或无法执行。",
+    "compliance_basis": [],
+    "suggestion": "建议补充明确具体的仲裁机构、仲裁地、仲裁规则以及仲裁员产生方式等关键要素。",
+    "suggested_text": "凡因本合同引起的或与本合同有关的任何争议，均应提交[具体仲裁机构名称]按照其届时有效的仲裁规则进行仲裁。仲裁地应在[具体城市]，仲裁裁决是终局的，对双方均有约束力。",
+    "role_checklist": {
+      "legal": [
+        "核查争议解决相关条款的合法性和完整性",
+        "评估'仲裁条款不完整'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-53457FFC",
+    "created_at": "2026-06-23T04:39:30.020761",
+    "updated_at": "2026-06-23T04:39:30.020761"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-E4F9E3DB",
+    "clause_type": "不可抗力",
+    "risk_level": "高",
+    "risk_type": "条款缺失",
+    "issue_summary": "合同第九条仅有“不可抗力”标题，缺少具体内容，未定义不可抗力范围、通知义务、免责条件及法律后果，发生不可抗力事件时无法依据合同处理，可能导致重大争议或合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "建议根据合同交易特点补充完整的不可抗力条款，包括不可抗力事件的定义、受影响方通知义务及证明要求、免责范围、持续时间超过一定期限后的合同解除权以及损失分担等。",
+    "suggested_text": "第九条 不可抗力\n9.1 不可抗力是指本合同双方不能预见、不能避免且不能克服的客观情况，包括但不限于地震、台风、洪水、火灾、战争、政府行为、罢工、流行病等。\n9.2 任何一方因不可抗力导致不能履行或部分履行本合同的，应在不可抗力事件发生后立即通知对方，并在7日内提供有权机关出具的证明文件。\n9.3 因不可抗力导致合同无法履行的，受影响方不承担违约责任，但应采取合理措施减少损失。\n9.4 如果不可抗力事件持续超过30天，任何一方均有权书面通知对方解除本合同，双方互不承担违约责任。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'条款缺失'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-2E9C9413",
+    "created_at": "2026-06-23T04:39:32.416117",
+    "updated_at": "2026-06-23T04:39:32.416117"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-4AF332C7",
+    "clause_type": "其他",
+    "risk_level": "低",
+    "risk_type": "法律适用不明确",
+    "issue_summary": "仅约定适用香港法律，未明确该法律选择是否排除与合同履行地（如内地）的强制法冲突，可能导致在争议解决时对法律适用范围产生分歧，增加不确定性。",
+    "compliance_basis": [],
+    "suggestion": "建议补充说明香港法律适用的具体范围，例如涵盖合同的解释、效力、履行及争议解决，并考虑是否存在与内地强制法相抵触的情形。若合同当事人或履行地主要在内地，可增加衔接条款。",
+    "suggested_text": "5. 本合同的解释、效力、履行及争议解决均适用香港特别行政区法律。若香港法律与中华人民共和国法律（仅适用于强制法规定）存在冲突，在不违反公共政策的前提下，以香港法律为准。",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-E40D9EB5",
+    "created_at": "2026-06-23T04:39:32.416333",
+    "updated_at": "2026-06-23T04:39:32.416333"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-2383C6FB",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "通知义务不明确",
+    "issue_summary": "14日通知期限可能过长，且未约定逾期通知的后果，可能导致另一方无法及时应对事件或产生争议。",
+    "compliance_basis": [],
+    "suggestion": "建议缩短通知期限（如7日内），并明确逾期通知的后果，例如丧失免责权利或承担相应责任。",
+    "suggested_text": "2. 受影响方应在事件发生后7日内书面通知对方并提交相关证明。若受影响方未在约定期限内通知，则视为放弃主张免责的权利，除非其能证明逾期通知系因不可抗力导致。",
+    "role_checklist": {
+      "legal": [
+        "评估'通知义务不明确'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-A14B9751",
+    "created_at": "2026-06-23T04:39:33.689380",
+    "updated_at": "2026-06-23T04:39:33.689380"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-DC4DBC8D",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "不可抗力范围认定风险",
+    "issue_summary": "条款中列举的“矿山停产、铁路或港口关闭”可能不属于典型的不可抗力事件（如因经营原因或第三方责任导致），且“等”字表述模糊，未明确不可抗力需满足“不能预见、不能避免、不能克服”的通用构成要件，易引发履约争议。",
+    "compliance_basis": [],
+    "suggestion": "建议明确不可抗力的通用定义（三不要件），并将列举事件限定为不可预见、不可避免且不可克服的外部事件，避免将可归责于一方或第三方的经营风险纳入。",
+    "suggested_text": "1. 不可抗力是指本合同双方不能预见、不能避免并不能克服的客观情况，包括但不限于战争、内乱、火灾、洪水、地震、风暴、政府禁令（不包括因一方过错导致的禁令），以及经双方书面确认为不可抗力的其他事件。任何一方不得将自身的经营困难、设备故障、供应商或承运人违约等视为不可抗力。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'不可抗力范围认定风险'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-66962F4A",
+    "created_at": "2026-06-23T04:39:34.916686",
+    "updated_at": "2026-06-23T04:39:34.916686"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-E8D06748",
+    "clause_type": "其他",
+    "risk_level": "无明显风险",
+    "risk_type": "",
+    "issue_summary": "未发现明显风险点",
+    "compliance_basis": [],
+    "suggestion": "",
+    "suggested_text": "",
+    "role_checklist": {
+      "legal": [],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": false,
+    "human_status": null,
+    "id": "review_results-77CF2BC2",
+    "created_at": "2026-06-23T04:39:37.264898",
+    "updated_at": "2026-06-23T04:39:37.264898"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-BEE583FF",
+    "clause_type": "其他",
+    "risk_level": "高",
+    "risk_type": "约定不明",
+    "issue_summary": "附则条款仅有标题而无具体内容，导致合同缺乏对生效条件、份数、解释权、通知送达等附属事项的约定，可能引发履约争议或导致合同目的无法实现。",
+    "compliance_basis": [],
+    "suggestion": "补充附则的具体内容，至少包括合同生效条件、份数、解释权归属、通知送达方式等常见条款。",
+    "suggested_text": "第十条 附则\n10.1 本合同自双方签字盖章之日起生效。\n10.2 本合同一式____份，甲方持____份，乙方持____份，具有同等法律效力。\n10.3 本合同的任何修改、补充须经双方协商一致并签署书面补充协议。\n10.4 本合同未尽事宜，双方可另行协商解决。\n10.5 因本合同引起的或与本合同有关的任何争议，双方应友好协商解决；协商不成的，任何一方均有权向合同签订地人民法院提起诉讼。\n10.6 本合同项下的通知、送达等事项，以书面形式按本合同载明的地址或联系方式送达即视为有效。",
+    "role_checklist": {
+      "legal": [
+        "评估'约定不明'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-699180C1",
+    "created_at": "2026-06-23T04:39:37.821523",
+    "updated_at": "2026-06-23T04:39:37.821523"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-ABD3A2C4",
+    "clause_type": "其他",
+    "risk_level": "中",
+    "risk_type": "语言优先权约定不当",
+    "issue_summary": "合同以中英文双语签署，但约定歧义时以英文版本为准。若中方当事人英文能力有限，可能导致对合同条款的理解偏差，在争议解决中处于不利地位，增加履约争议风险。",
+    "compliance_basis": [],
+    "suggestion": "建议修改为以中文版本为准，或约定中英文版本具有同等效力，并在发生歧义时通过协商或第三方翻译机构确认。",
+    "suggested_text": "本合同以英文和中文两种语言书就，两种语言版本具有同等法律效力。如两个版本之间存在任何歧义，应以中文版本为准。",
+    "role_checklist": {
+      "legal": [
+        "评估'语言优先权约定不当'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-44C2CBCB",
+    "created_at": "2026-06-23T04:39:37.957183",
+    "updated_at": "2026-06-23T04:39:37.957183"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-FDD3B5AC",
+    "clause_type": "不可抗力",
+    "risk_level": "中",
+    "risk_type": "不可抗力条款过于简化，缺少定义、通知及减损义务",
+    "issue_summary": "该条款仅笼统约定不可抗力免责，未明确不可抗力的具体范围、当事方的通知义务、减损义务以及不可抗力结束后的续履行安排。根据民法典第590条，不可抗力免责需结合具体情形，且迟延履行后发生不可抗力不免责。过于概括的表述容易引发履约争议，例如一方未及时通知或未采取合理减损措施时，责任归属不清。",
+    "compliance_basis": [],
+    "suggestion": "建议完善不可抗力条款，增加定义、通知期限、减损义务、不可抗力持续或结束后的处理机制，以及排除迟延履行后的免责情形。",
+    "suggested_text": "3. 不可抗力\n3.1 本条款所称“不可抗力”指不能预见、不能避免并不能克服的客观情况，包括但不限于：战争、暴动、严重火灾、洪水、台风、地震、政府行为或公共卫生事件等。\n3.2 任何一方因不可抗力导致无法履行或部分履行本合同义务的，应在不可抗力事件发生后【5】个工作日内书面通知另一方，并提供相关证明文件。未及时通知导致损失扩大的，应对扩大的损失承担责任。\n3.3 遭受不可抗力的一方应采取一切合理措施减少损失，并在不可抗力事件消除后立即恢复履行。若不可抗力持续超过【30】日，双方应友好协商本合同后续处理方案。\n3.4 因迟延履行后发生不可抗力的，不免除违约方的违约责任。\n3.5 任何一方概不承担因不可抗力事件直接导致的任何性质的损失、损害、费用或支出，但本款不影响上述通知、减损义务及迟延履行责任的规定。",
+    "role_checklist": {
+      "legal": [
+        "核查不可抗力相关条款的合法性和完整性",
+        "评估'不可抗力条款过于简化，缺少定义、通知及减损义务'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-AFFD6FD0",
+    "created_at": "2026-06-23T04:39:38.199594",
+    "updated_at": "2026-06-23T04:39:38.199594"
+  },
+  {
+    "task_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "clause_id": "clauses-F2170B93",
+    "clause_type": "主体与资质",
+    "risk_level": "中",
+    "risk_type": "合同生效条件不明确",
+    "issue_summary": "条款仅规定授权代表签字生效，未明确是否需要盖章，也未规定授权代表的授权依据，可能导致合同效力争议或无权代理风险。",
+    "compliance_basis": [],
+    "suggestion": "建议将生效条件明确为双方签字并盖章，同时要求授权代表提供有效的授权委托书。",
+    "suggested_text": "3. 本合同自双方法定代表人或授权代表签字并加盖公章（或合同专用章）之日起生效。授权代表签署本合同时应提供有效的授权委托书。",
+    "role_checklist": {
+      "legal": [
+        "核查主体与资质相关条款的合法性和完整性",
+        "评估'合同生效条件不明确'的法律风险和应对方案"
+      ],
+      "procurement": [],
+      "finance": []
+    },
+    "need_human_review": true,
+    "human_status": null,
+    "id": "review_results-6C522989",
+    "created_at": "2026-06-23T04:39:39.358081",
+    "updated_at": "2026-06-23T04:39:39.358081"
+  }
+]

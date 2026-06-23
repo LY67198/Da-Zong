@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useReviewStore } from '../stores/review'
 import ReviewProgressBar from '../components/ReviewProgressBar.vue'
 import ClausePanel from '../components/ClausePanel.vue'
@@ -59,4 +59,12 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   store.stopSSE()
 })
+
+// store 更新后同步 selected，确保右侧面板拿到最新数据
+watch(() => store.results, () => {
+  if (selected.value) {
+    const updated = store.results.find(r => r.id === selected.value.id)
+    if (updated) selected.value = updated
+  }
+}, { deep: true })
 </script>

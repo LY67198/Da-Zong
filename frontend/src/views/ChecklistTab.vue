@@ -23,6 +23,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useChecklistStore } from '../stores/checklist'
+import { useUserStore } from '../stores/user'
 import RoleTabNav from '../components/RoleTabNav.vue'
 import ChecklistRow from '../components/ChecklistRow.vue'
 import SkeletonTable from '../components/SkeletonTable.vue'
@@ -30,10 +31,14 @@ import EmptyState from '../components/EmptyState.vue'
 
 const props = defineProps({ contractId: String })
 const store = useChecklistStore()
-const activeRole = ref('legal')
+const userStore = useUserStore()
+const activeRole = ref(userStore.currentRoleKey)
 
 const currentItems = computed(() => store.items[activeRole.value] || [])
 
+// 侧边栏切换角色 → 自动切换清单 Tab
+watch(() => userStore.currentRoleKey, (key) => { activeRole.value = key })
+
 onMounted(() => store.fetch(props.contractId))
-watch(() => props.contractId, (id) => store.fetch(id))
+watch(() => props.contractId, (id) => { activeRole.value = userStore.currentRoleKey; store.fetch(id) })
 </script>

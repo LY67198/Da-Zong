@@ -30,7 +30,6 @@ export const useReviewStore = defineStore('review', () => {
       },
       onClauseCompleted(data) {
         // data = { clause_id, clause_no, review_result_id, risk_level, risk_type, issue_summary, suggestion }
-        progress.value.completed += 1
         statusMessage.value = `已完成 ${progress.value.completed} / ${progress.value.total} 条款`
         // 构建轻量结果对象，等任务完成后会被完整数据替换
         results.value.push({

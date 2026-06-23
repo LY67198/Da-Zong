@@ -138,6 +138,31 @@ class RAGEngine:
         self._vector_store.add_documents(split_docs)
         return len(split_docs)
 
+    def delete_document(self, doc_id: str) -> int:
+        """从 Chroma 向量库中删除指定文档的所有分块。
+
+        通过 document_id 元数据字段精确匹配，删除该文档对应的全部向量。
+        未索引的文档（无匹配分块）不会报错，返回 0。
+
+        Args:
+            doc_id: 知识文档唯一标识
+
+        Returns:
+            实际删除的 chunk 数量，引擎未就绪时返回 0
+        """
+        if not self._ready or not self._vector_store:
+            return 0
+
+        collection = self._vector_store._collection
+        # 先查询匹配的分块数量
+        existing = collection.get(where={"document_id": doc_id})
+        count = len(existing.get("ids", [])) if existing else 0
+
+        if count > 0:
+            collection.delete(where={"document_id": doc_id})
+
+        return count
+
 
 # 全局 RAG 引擎单例
 rag_engine = RAGEngine()

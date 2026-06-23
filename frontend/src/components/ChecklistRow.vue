@@ -1,7 +1,7 @@
 <template>
   <div class="border-b border-black/5 py-3">
     <div class="flex items-center gap-4">
-      <span class="text-[13px] text-text-primary flex-1 min-w-0 truncate">{{ item.description }}</span>
+      <span class="text-[13px] text-text-primary flex-1 min-w-0 truncate">{{ item.item }}</span>
       <span :class="riskClass" class="text-[12px] font-medium shrink-0">{{ item.risk_level || '-' }}</span>
       <span :class="statusClass" class="text-[12px] px-2 py-0.5 rounded-full font-medium shrink-0">
         {{ statusLabel }}

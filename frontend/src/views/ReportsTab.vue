@@ -36,6 +36,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useReportsStore } from '../stores/reports'
+import { useUserStore } from '../stores/user'
 import ReportCard from '../components/ReportCard.vue'
 import SkeletonCard from '../components/SkeletonCard.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -44,6 +45,7 @@ import { PhFileText, PhFileDoc } from '@phosphor-icons/vue'
 
 const props = defineProps({ contractId: String })
 const store = useReportsStore()
+const userStore = useUserStore()
 const generating = ref(false)
 const toastMsg = ref('')
 const toastType = ref('info')
@@ -57,7 +59,7 @@ watch(() => props.contractId, (id) => store.fetchContractReports(id))
 async function generateReport(format) {
   generating.value = true
   try {
-    await store.createReport(props.contractId, format)
+    await store.createReport(props.contractId, format, userStore.currentUser.id)
     toastMsg.value = '报告生成任务已创建，稍后刷新查看'
     toastType.value = 'info'
     toastShow.value = true

@@ -358,43 +358,77 @@ def _build_evidence(rag_results: list[dict]) -> list[EvidenceSource]:
     return []
 
 
-def _build_role_checklist(clause_type: str, risks: list[dict]) -> RoleChecklistRef:
-    """根据条款类型和已识别风险，构建法务/采购/财务三侧审查清单。
+def _classify_risk_role(risk_type: str) -> str:
+    """根据风险类型关键词判断归属角色，每条风险只分配给一个角色。
 
-    生成规则:
-    - 法务: 关注主体资质、争议解决、不可抗力类条款 + 中高风险项
-    - 采购: 关注标的、交付、质量类条款 + 中高风险项对履约的影响
-    - 财务: 关注价格结算、发票税务、担保类条款 + 付款/预付相关风险
+    匹配优先级: 财务 → 采购 → 法务（默认兜底）。
+    """
+    # 财务：付款/价格/发票/税务/担保/保证金/结算/汇率/定价/资金
+    for kw in ["付款", "预付", "金额", "价格", "发票", "担保", "保证金", "结算",
+               "汇率", "税务", "计价", "定价", "资金", "款项", "计费"]:
+        if kw in risk_type:
+            return "finance"
+    # 采购：交付/验收/质量/数量/规格/标准/检验/标的/交货/计量/履约
+    for kw in ["交付", "验收", "质量", "数量", "规格", "标准", "检验", "标的",
+               "交货", "计量", "溢短装", "浮动权", "包装", "样品", "品质", "履约",
+               "重量", "磅差"]:
+        if kw in risk_type:
+            return "procurement"
+    # 法务：法律/合规/效力/格式/免责/管辖/仲裁/主体/资质/争议/违约责任/不可抗力等
+    return "legal"
+
+
+def _classify_clause_role(clause_type: str) -> str:
+    """根据条款类型判断归属角色。"""
+    if clause_type in ("主体与资质", "争议解决", "不可抗力"):
+        return "legal"
+    if clause_type in ("标的与数量", "交付与验收", "质量与违约"):
+        return "procurement"
+    if clause_type in ("价格与结算", "发票与税务", "担保与保证金"):
+        return "finance"
+    return "legal"  # "其他"类型默认法务
+
+
+def _build_role_checklist(clause_type: str, risks: list[dict]) -> RoleChecklistRef:
+    """根据条款类型和已识别风险，构建单角色审查清单。
+
+    设计原则：每条审查结果只归属于一个角色，由首条中/高风险决定。
+    若无中/高风险，则由条款类型决定。所有清单项归入同一角色，不交叉。
 
     Args:
         clause_type: 条款类型
         risks: 该条款命中的所有风险列表
 
     Returns:
-        包含 legal/procurement/finance 三个字符串列表的 RoleChecklistRef
+        仅一个角色有内容的 RoleChecklistRef
     """
     ref = RoleChecklistRef()
 
-    # ── 法务清单项 ──
-    if clause_type in ("主体与资质", "争议解决", "不可抗力"):
+    # ── 确定主角色：首条中/高风险 → 条款类型（兜底）──
+    primary_role = _classify_clause_role(clause_type)
+    for r in risks:
+        if r["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM):
+            primary_role = _classify_risk_role(r["risk_type"])
+            break
+
+    # ── 条款类型项（仅主角色）──
+    if clause_type in ("主体与资质", "争议解决", "不可抗力") and primary_role == "legal":
         ref.legal.append(f"核查{clause_type}相关条款的合法性和完整性")
-    for r in risks:
-        if r["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM):
-            ref.legal.append(f"评估'{r['risk_type']}'的法律风险和应对方案")
-
-    # ── 采购清单项 ──
-    if clause_type in ("标的与数量", "交付与验收", "质量与违约"):
+    elif clause_type in ("标的与数量", "交付与验收", "质量与违约") and primary_role == "procurement":
         ref.procurement.append(f"确认{clause_type}条款的可执行性")
-    for r in risks:
-        if r["risk_level"] in (RiskLevel.HIGH, RiskLevel.MEDIUM):
-            ref.procurement.append(f"关注'{r['issue_summary']}'对履约的影响")
-
-    # ── 财务清单项 ──
-    if clause_type in ("价格与结算", "发票与税务", "担保与保证金"):
+    elif clause_type in ("价格与结算", "发票与税务", "担保与保证金") and primary_role == "finance":
         ref.finance.append(f"审核{clause_type}条款的财务合规性")
+
+    # ── 风险项（全部归入主角色）──
     for r in risks:
-        if "付款" in r["risk_type"] or "预付" in r["risk_type"]:
+        if r["risk_level"] not in (RiskLevel.HIGH, RiskLevel.MEDIUM):
+            continue
+        if primary_role == "finance":
             ref.finance.append(f"确认'{r['risk_type']}'的审批和担保要求")
+        elif primary_role == "procurement":
+            ref.procurement.append(f"关注'{r['issue_summary']}'对履约的影响")
+        else:
+            ref.legal.append(f"评估'{r['risk_type']}'的法律风险和应对方案")
 
     return ref
 
@@ -480,6 +514,40 @@ async def get_review_results(contract_id: str) -> list[ReviewResultResponse]:
     return [ReviewResultResponse(**item) for item in items]
 
 
+async def _auto_confirm_checklist_items(review_result: dict, user_role: str) -> None:
+    """复核确认后自动将操作用户角色对应的清单项置为"已确认"。
+
+    根据 review_result 中的 role_checklist 找到匹配的 checklist 项，
+    将其状态从待确认 → 已确认，避免用户重复操作。
+
+    Args:
+        review_result: 审查结果数据
+        user_role: 操作人的英文角色键（legal/procurement/finance/admin）
+    """
+    role_checklist: dict = review_result.get("role_checklist", {})
+    contract_id: str = review_result.get("contract_id", "")
+
+    # 确定需要确认的角色列表
+    roles_to_confirm: list[str] = []
+    if user_role == "admin":
+        roles_to_confirm = ["legal", "procurement", "finance"]
+    elif user_role in ("legal", "procurement", "finance"):
+        roles_to_confirm = [user_role]
+
+    for role_key in roles_to_confirm:
+        target_items: list[str] = role_checklist.get(role_key, [])
+        if not target_items:
+            continue
+
+        # 查找匹配的清单项：contract_id + role + item 文本
+        all_checklists = await store.find("checklists", "contract_id", contract_id)
+        for c in all_checklists:
+            if c.get("role") != role_key:
+                continue
+            if c.get("item") in target_items and c.get("status") == "待确认":
+                await store.update("checklists", c["id"], {"status": "已确认"})
+
+
 async def update_review_result(
     result_id: str,
     human_status: str,
@@ -530,6 +598,13 @@ async def update_review_result(
         old_value={"human_status": old_status, "note": old_note},
         new_value={"human_status": human_status, "note": note},
     )
+
+    # ── 复核"已确认"时自动联动清单项 ──
+    if human_status == "已确认":
+        user = await store.get("users", reviewer_id)
+        if user:
+            user_role: str = user.get("role", "")
+            await _auto_confirm_checklist_items(current, user_role)
 
     return ReviewResultResponse(**item)
 

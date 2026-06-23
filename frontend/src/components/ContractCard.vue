@@ -68,6 +68,8 @@
         </div>
       </div>
     </Teleport>
+
+    <Toast :message="toastMsg" :type="toastType" :show="toastShow" @close="toastShow = false" />
   </div>
 </template>
 
@@ -75,11 +77,15 @@
 import { ref, computed } from 'vue'
 import { useContractsStore } from '../stores/contracts'
 import { PhX } from '@phosphor-icons/vue'
+import Toast from './Toast.vue'
 
 const props = defineProps({ contract: Object })
 const contractsStore = useContractsStore()
 const showConfirm = ref(false)
 const deleting = ref(false)
+const toastMsg = ref('')
+const toastType = ref('info')
+const toastShow = ref(false)
 
 const statusClass = computed(() => {
   const m = {
@@ -102,8 +108,14 @@ async function handleDelete() {
   try {
     await contractsStore.deleteContract(props.contract.id)
     showConfirm.value = false
+    toastMsg.value = `合同「${props.contract.title}」已删除`
+    toastType.value = 'info'
+    toastShow.value = true
   } catch (e) {
     showConfirm.value = false
+    toastMsg.value = e.message || '删除失败'
+    toastType.value = 'error'
+    toastShow.value = true
   } finally {
     deleting.value = false
   }

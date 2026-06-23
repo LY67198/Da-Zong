@@ -43,9 +43,14 @@ export const api = {
   uploadKnowledgeFile: (docId, file) => {
     const form = new FormData()
     form.append('file', file)
-    return fetch(`${BASE}/knowledge/documents/${docId}/upload`, { method: 'POST', body: form }).then(r => r.json())
+    return fetch(`${BASE}/knowledge/documents/${docId}/upload`, { method: 'POST', body: form }).then(r => {
+        if (!r.ok) return r.json().then(body => { throw new Error(body.detail || `HTTP ${r.status}`) })
+        return r.json()
+      })
   },
   indexDocument: (docId) => request(`/knowledge/documents/${docId}/index`, { method: 'POST' }),
+  getKnowledgeContent: (docId) => request(`/knowledge/documents/${docId}/content`),
+  deleteKnowledgeDoc: (id) => request(`/knowledge/documents/${id}`, { method: 'DELETE' }),
 
   // ── 报告 ──
   createReport: (contractId, format, generatedBy) =>

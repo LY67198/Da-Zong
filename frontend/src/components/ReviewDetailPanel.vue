@@ -13,6 +13,12 @@
         {{ result.risk_level }}风险
       </span>
       <span class="text-[14px] text-text-secondary">{{ result.risk_type }}</span>
+      <span
+        v-if="getPrimaryRole(result.role_checklist)"
+        class="text-[12px] px-2 py-0.5 rounded-full font-medium text-text-secondary bg-black/5"
+      >
+        {{ getPrimaryRole(result.role_checklist) }}
+      </span>
     </div>
 
     <!-- 问题说明 -->
@@ -48,8 +54,8 @@
       </div>
     </div>
 
-    <!-- 人工复核按钮 -->
-    <div v-if="result.need_human_review" class="border-t border-black/5 pt-4">
+    <!-- 人工复核按钮 — 当前角色关联时显示 -->
+    <div v-if="canReview" class="border-t border-black/5 pt-4">
       <h4 class="text-[13px] font-medium text-text-secondary mb-3">人工复核</h4>
       <div class="flex items-center gap-2">
         <button
@@ -67,21 +73,25 @@
           {{ opt.label }}
         </button>
       </div>
+      <div v-if="result.human_status" class="mt-2 text-[13px] text-risk-low font-medium">
+        已核验 — {{ result.human_status }}
+      </div>
     </div>
-
-    <div v-if="result.human_status" class="mt-3 text-[13px] text-text-placeholder">
-      当前复核状态: {{ result.human_status }}
+    <div v-if="errorMsg" class="mt-3 text-[13px] text-risk-high bg-risk-high/5 px-3 py-2 rounded-btn">
+      {{ errorMsg }}
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { useChecklistStore } from '../stores/checklist'
 import { useUserStore } from '../stores/user'
 
 const props = defineProps({ result: Object })
 const store = useReviewStore()
+const checklistStore = useChecklistStore()
 const userStore = useUserStore()
 const submitting = ref(false)
 
@@ -91,6 +101,14 @@ const reviewOptions = [
   { value: '需修改', label: '需修改' },
 ]
 
+// 当前角色是否有关联此审查结果的清单项（管理员可见全部）
+const canReview = computed(() => {
+  if (!props.result?.role_checklist) return false
+  if (userStore.currentUser.role === '管理员') return true
+  const roleKey = userStore.currentRoleKey
+  return (props.result.role_checklist[roleKey]?.length > 0)
+})
+
 const riskBgClass = {
   '高': 'text-risk-high bg-risk-high/8',
   '中': 'text-risk-medium bg-risk-medium/8',
@@ -98,13 +116,32 @@ const riskBgClass = {
   '无明显风险': 'text-risk-low bg-risk-low/8',
 }[props.result?.risk_level] || ''
 
+// 从 role_checklist 判定归属角色
+function getPrimaryRole(checklist) {
+  if (!checklist) return null
+  if (checklist.legal?.length > 0) return '法务'
+  if (checklist.procurement?.length > 0) return '采购'
+  if (checklist.finance?.length > 0) return '财务'
+  return null
+}
+
+const errorMsg = ref('')
+
 async function handleReview(resultId, status) {
+  errorMsg.value = ''
   submitting.value = true
   try {
-    await store.updateResult(resultId, {
+    const updated = await store.updateResult(resultId, {
       human_status: status,
       reviewer_id: userStore.currentUser.id,
     })
+    // 后端自动联动清单，前端刷新清单数据
+    if (status === '已确认') {
+      await checklistStore.fetch(updated.contract_id)
+    }
+  } catch (e) {
+    errorMsg.value = e.message || '复核失败'
+    console.error('handleReview failed:', e)
   } finally {
     submitting.value = false
   }
