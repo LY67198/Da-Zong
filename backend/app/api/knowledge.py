@@ -82,3 +82,34 @@ async def index_knowledge_document(doc_id: str):
     if not result:
         raise HTTPException(status_code=404, detail="知识文档不存在或无内容可索引")
     return result
+
+
+@router.delete("/documents/{doc_id}")
+async def delete_knowledge_document(doc_id: str) -> dict:
+    """级联删除知识文档及其 Chroma 向量分块。
+
+    审计日志保留不删，并记录 knowledge_document_deleted 事件。
+
+    Args:
+        doc_id: 知识文档唯一标识
+    """
+    from app.services.audit_service import audit_service
+    from app.schemas.audit import AuditEventType
+
+    doc = await knowledge_service.get_document(doc_id)
+    if not doc:
+        raise HTTPException(status_code=404, detail="知识文档不存在")
+
+    success = await knowledge_service.delete_document(doc_id)
+    if not success:
+        raise HTTPException(status_code=500, detail="删除失败")
+
+    # 审计埋点
+    await audit_service.log_event(
+        event_type=AuditEventType.KNOWLEDGE_DOCUMENT_DELETED,
+        entity_type="knowledge_document",
+        entity_id=doc_id,
+        actor_id="system",
+    )
+
+    return {"deleted": True, "doc_id": doc_id}
