@@ -66,5 +66,5 @@ watch(() => store.results, () => {
     const updated = store.results.find(r => r.id === selected.value.id)
     if (updated) selected.value = updated
   }
-})
+}, { deep: true })
 </script>
