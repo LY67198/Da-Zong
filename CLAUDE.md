@@ -123,6 +123,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 | GET | `/api/knowledge/documents` | 知识文档列表 |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
+| GET | `/api/knowledge/documents/{id}/content` | 获取文档完整正文 |
 | PATCH | `/api/review-results/{id}` | 人工复核结果（含 reviewer_id + 角色校验） |
 | PATCH | `/api/checklists/{item_id}` | 更新清单项状态（含 reviewer_id + 角色校验 + note） |
 | GET | `/api/audit-logs` | 查询审计日志（支持 contract_id / event_type / actor_id 筛选 + 分页） |
@@ -237,10 +238,10 @@ frontend/src/
   router/index.js
   stores/    — user, contracts, review, checklist, knowledge, reports, audit (7)
   utils/     — api.js (fetch wrapper), sse.js (EventSource helper)
-  components/ — 20 组件: AppLayout, Sidebar, Toast, EmptyState, SkeletonCard/Table,
+  components/ — 21 组件: AppLayout, Sidebar, Toast, EmptyState, SkeletonCard/Table,
                 SearchBar, ContractCard, ContractInfoBar, ClauseList, ClausePanel,
                 ReviewProgressBar, ReviewDetailPanel, RoleTabNav, ChecklistRow,
-                DocUploadZone, KnowledgeDocCard, ReportCard, AuditFilterBar
+                CreateDocModal, DocDetailModal, KnowledgeDocCard, ReportCard, AuditFilterBar
   views/     — 11 页面: ContractListPage, ContractNewPage, ContractDetailPage,
                 ClausesTab, ReviewTab, ChecklistTab, ReportsTab,
                 KnowledgePage, ReportsPage, AuditLogPage, NotFoundPage
@@ -311,10 +312,14 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 
 原始 txt 文件备份在 `backend/knowledge_imports/`，可重新编辑后再次上传。
 
-### 知识库前端优化（2026-06-23）
+### 知识库 UX 重构（2026-06-23）
 
-- **新建文档自动弹出文件选择** — 点击"创建文档"建完空记录后，自动弹出系统文件选择框，选中文件直接上传，减少一步操作
-- **已索引文档低调处理** — "上传文件"改为灰色小字"重新上传"，不抢视觉
+- **搜索框** — 顶部搜索框实时过滤文档标题，替换原有内联创建表单
+- **创建文档模态框** (`CreateDocModal.vue`) — 标题 + 来源类型 + 拖拽上传 + 文本粘贴，创建→上传→索引一键完成
+- **文档详情模态框** (`DocDetailModal.vue`) — 点击卡片查看完整正文 + 下载 TXT 文件，新增 `GET /api/knowledge/documents/{id}/content` 端点
+- **has_file 修复** — `KnowledgeDocumentResponse` 新增 `has_file` 字段，修复上传后卡片不显示"索引"按钮导致重复上传的 bug
+- **粘贴文本入库** — `KnowledgeDocumentCreate` 新增 `raw_text` 参数，支持直接粘贴正文创建文档
+- **移除** `DocUploadZone.vue` — 功能整合进 CreateDocModal
 
 ### 他人拉取后启动步骤
 

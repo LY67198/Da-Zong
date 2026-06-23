@@ -119,7 +119,9 @@ da-zong-project/
 - 分页查询，只追加不修改不删除
 
 ### 知识库管理
-- 知识文档创建与文件上传
+- 知识文档创建：标题 + 来源类型 + 拖拽上传 / 文本粘贴
+- 搜索框实时过滤文档标题
+- 点击卡片查看完整正文 + 下载 TXT 文件
 - RAG 索引（文本切分 → 向量化 → 写入 Chroma）
 - 支持 .txt / .docx / .pdf 格式
 
@@ -144,6 +146,7 @@ da-zong-project/
 | GET | `/api/knowledge/documents` | 知识文档列表 |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 |
+| GET | `/api/knowledge/documents/{id}/content` | 获取文档完整正文 |
 | GET | `/api/audit-logs` | 查询审计日志 |
 | POST | `/api/contracts/{id}/reports` | 创建报告生成任务 |
 | GET | `/api/reports/{id}` | 查询报告状态 |
@@ -251,7 +254,7 @@ SSE_HEARTBEAT_SECONDS=15
 | `/contracts` | 合同列表 | 搜索 + 品类筛选 + 毛玻璃卡片 + 风险徽标 + 删除 |
 | `/contracts/new` | 新建合同 | 表单 + 验证 |
 | `/contracts/:id` | 合同详情 | 4 Tab：条款 / 审查结果 / 角色清单 / 报告 |
-| `/knowledge` | 知识库 | 拖拽上传 + 文档卡片 + 索引操作 |
+| `/knowledge` | 知识库 | 搜索 + 创建弹窗（上传/粘贴）+ 文档卡片 + 详情弹窗 + 索引 |
 | `/reports` | 报告仪表盘 | 统计卡片 + 筛选 + 报告列表 + 下载 |
 | `/audit-logs` | 审计日志 | 筛选 + 表格 + 分页 |
 
