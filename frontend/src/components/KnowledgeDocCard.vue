@@ -30,6 +30,7 @@
 
     <!-- 删除按钮 — hover 时显示 -->
     <button
+      v-if="!indexing"
       @click.stop="showConfirm = true"
       class="absolute top-2 right-2 w-7 h-7 rounded-btn text-text-placeholder hover:text-risk-high hover:bg-risk-high/10 transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center"
       title="删除文档"
