@@ -78,6 +78,9 @@
     <div v-if="result.human_status" class="mt-3 text-[13px] text-text-placeholder">
       当前复核状态: {{ result.human_status }}
     </div>
+    <div v-if="errorMsg" class="mt-3 text-[13px] text-risk-high bg-risk-high/5 px-3 py-2 rounded-btn">
+      {{ errorMsg }}
+    </div>
   </div>
 </template>
 
@@ -123,17 +126,23 @@ function getPrimaryRole(checklist) {
   return null
 }
 
+const errorMsg = ref('')
+
 async function handleReview(resultId, status) {
+  errorMsg.value = ''
   submitting.value = true
   try {
-    await store.updateResult(resultId, {
+    const updated = await store.updateResult(resultId, {
       human_status: status,
       reviewer_id: userStore.currentUser.id,
     })
     // 后端自动联动清单，前端刷新清单数据
     if (status === '已确认') {
-      await checklistStore.fetch(props.result.contract_id)
+      await checklistStore.fetch(updated.contract_id)
     }
+  } catch (e) {
+    errorMsg.value = e.message || '复核失败'
+    console.error('handleReview failed:', e)
   } finally {
     submitting.value = false
   }
