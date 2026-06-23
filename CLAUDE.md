@@ -344,7 +344,8 @@ Mock 知识库种子数据已从手写 demo 内容替换为真实法律条文和
 - **目标**：消除"角色清单"独立 Tab，将角色归属和核验状态直接显示在审查结果视图中
 - **方案**：左侧条款列表每条新增角色徽标（法务/采购/财务）+ 核验状态指示器（●已核验 / ○未核验），右侧详情面板头部新增角色标签
 - **效果**：合同详情从 4 Tab 减为 3 Tab（条款 / 审查结果 / 报告），用户无需来回切换即可在同一视图完成角色感知的审查核验
-- **涉及文件**：3 前端文件（`ClausePanel.vue` + `ReviewDetailPanel.vue` + `ContractDetailPage.vue`），后端无变更
+- **核验交互**：所有风险等级均可核验；点击按钮后状态实时刷新（deep watch 同步 selected ref）；已核验按钮蓝色高亮 + 下方显示"已核验 — xxx"
+- **涉及文件**：3 前端文件（`ClausePanel.vue` + `ReviewDetailPanel.vue` + `ContractDetailPage.vue` + `ReviewTab.vue`），后端无变更
 - **保留不删**：`ChecklistTab.vue` 和 `RoleTabNav.vue` 保留在仓库中
 
 ### 2026-06-23 修复的 Bug
