@@ -19,6 +19,7 @@ class AuditEventType(str, Enum):
     CHECKLIST_UPDATED = "checklist_updated"
     REPORT_GENERATED = "report_generated"
     CONTRACT_DELETED = "contract_deleted"
+    KNOWLEDGE_DOCUMENT_DELETED = "knowledge_document_deleted"
 
 
 class AuditLog(BaseModel):
