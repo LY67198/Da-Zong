@@ -34,6 +34,9 @@
       </div>
     </div>
 
+    <!-- 新建后自动弹出文件选择（隐藏 input） -->
+    <input ref="autoFileInput" type="file" accept=".txt,.docx,.pdf" class="hidden" @change="onAutoFileSelected" />
+
     <!-- 上传区 -->
     <DocUploadZone @file-selected="onFileSelected" />
 
@@ -62,16 +65,36 @@ const store = useKnowledgeStore()
 const newTitle = ref('')
 const newSourceType = ref('法规')
 const creating = ref(false)
+const autoFileInput = ref(null)
+// 暂存刚创建的文档 ID，供文件选择后关联
+const pendingDocId = ref(null)
 
 onMounted(() => store.fetchAll())
 
 async function createDoc() {
   creating.value = true
   try {
-    await store.create({ title: newTitle.value, source_type: newSourceType.value })
+    const doc = await store.create({ title: newTitle.value, source_type: newSourceType.value })
     newTitle.value = ''
+    // 自动弹出文件选择框
+    pendingDocId.value = doc.id
+    autoFileInput.value?.click()
   } catch { /* handled by store */ }
   finally { creating.value = false }
+}
+
+async function onAutoFileSelected(e) {
+  const file = e.target.files[0]
+  if (!file || !pendingDocId.value) return
+  try {
+    await store.uploadFile(pendingDocId.value, file)
+    await store.fetchAll()
+  } catch { /* handled upstream */ }
+  finally {
+    pendingDocId.value = null
+    // 清空 input 以便重复选同一个文件
+    e.target.value = ''
+  }
 }
 
 async function onFileSelected(file) {

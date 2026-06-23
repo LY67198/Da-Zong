@@ -29,8 +29,11 @@ class Settings(BaseSettings):
     mock_data_dir: str = "mock"
     sse_heartbeat_seconds: int = 15
 
-    # pydantic-settings: 从 .env 文件加载
-    model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
+    # pydantic-settings: 使用绝对路径加载 .env，避免工作目录不同导致加载失败
+    model_config = {
+        "env_file": str(Path(__file__).resolve().parent.parent.parent / ".env"),
+        "env_file_encoding": "utf-8",
+    }
 
     @property
     def base_dir(self) -> Path:

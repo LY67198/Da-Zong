@@ -11,8 +11,12 @@
       <span v-if="doc.chunk_count" class="text-[12px] text-text-placeholder font-numbers">{{ doc.chunk_count }} 个分块</span>
     </div>
     <div class="flex items-center gap-2">
-      <label class="text-[13px] text-accent-link hover:underline cursor-pointer">
+      <label v-if="!doc.indexed" class="text-[13px] text-accent-link hover:underline cursor-pointer">
         上传文件
+        <input type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
+      </label>
+      <label v-else class="text-[12px] text-text-placeholder hover:text-text-secondary cursor-pointer transition-colors">
+        重新上传
         <input type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
       </label>
       <button
