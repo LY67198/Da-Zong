@@ -378,7 +378,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `e815d7e` — feat: add Ragas evaluation framework with comparison report（2026-06-23）
+- 最新提交: `5bc15f5` — fix: switch reranker to qwen3-vl-rerank, add real BM25 scores, expand eval KB（2026-06-23）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -449,6 +449,58 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
   ```
 - 设计文档: `docs/superpowers/specs/2026-06-23-bm25-rrf-rerank-ragas-design.md`
 - 实现计划: `docs/superpowers/plans/2026-06-23-bm25-rrf-rerank-ragas.md`
+
+#### RAG 管线修复与知识库扩充（2026-06-23）
+
+**Reranker 模型修复 + BM25 真实分数 + 知识库扩充脚本**
+
+**修复 1 — Reranker API 不可用：**
+- **根因**: `gte-rerank` 模型在 DashScope API 中不可用，12/12 评测样本触发降级
+- **修复**:
+  - `reranker.py`: 模型切换为 `qwen3-vl-rerank`，从 `settings.qwen_rank_model` 读取
+  - `config.py`: 新增 `qwen_rank_model` 配置项，默认值 `qwen3-vl-rerank`
+  - 降级日志改为输出异常详情，便于排查
+
+**修复 2 — BM25 分数全为零：**
+- **根因**: LangChain `BM25Retriever` 封装不返回 `bm25_score`，`doc.metadata.get("bm25_score", 0.0)` 始终为 0
+- **修复**:
+  - `retrievers.py`: 重写 `BM25Retriever`，直接使用 `rank_bm25.BM25Okapi` + `get_scores()` 计算真实 BM25 分数
+  - 新增 `_tokenize()`: 中文按字符 + 连续字母数字混合分词，无需 sklearn 依赖
+  - 索引构建/增删改为直接操作 tokenized corpus + BM25Okapi 模型
+
+**知识库扩充脚本：**
+- `backend/knowledge_imports/expand_kb.py`: 一键生成 6 份专业文档并索引到 Chroma
+  - KD-0004: 钢材产品质量标准与验收规范汇编（GB/T 14977、HRB400E 等）
+  - KD-0005: 大宗商品支付结算与票据管理合规指引（银行承兑汇票、增值税发票等）
+  - KD-0006: 大宗商品定价机制与价格风险管理实务（我的钢铁网、指数联动等）
+  - KD-0007: 合同担保与履约保证金制度法律适用指引（保证金、定金、保函等）
+  - KD-0008: 合同违约责任与解除法律适用实务（违约金、合同解除等）
+  - KD-0009: 大宗商品货物交付与运输风险管控指引（交货方式、风险转移、保险等）
+- KB 从 9 chunks / 2 份文档扩展至 34 chunks / 7 份文档
+- 运行方式: `cd backend && uv run python knowledge_imports/expand_kb.py`
+
+**评测数据更新：**
+- `tests/eval_data.json`: 12 条 reference 全部替换为 KB 中实际存在的文本，消除"查不到"导致的虚假低分
+- 新增 reference 覆盖所有 6 份新文档，每条查询对应其领域专业文档
+
+**评估结果（34 chunks / 7 docs）：**
+| | Chroma-Only | BM25+RRF+Rerank |
+|---|---|---|
+| 平均 MRR | 0.569 | 0.542 |
+| Hit@3 | 8/12 (66.7%) | 7/12 (58.3%) |
+- 升级管线胜 2 场（银行承兑汇票关键词命中、违约金精确匹配），负 2 场，平 8 场
+- BM25 在小 KB 下噪声与收益相抵，管线在大规模 KB 下才能充分体现互补优势
+
+**涉及文件：**
+```
+修改:
+  backend/app/core/config.py         — 新增 qwen_rank_model
+  backend/app/rag/reranker.py        — gte-rerank → qwen3-vl-rerank
+  backend/app/rag/retrievers.py      — rank_bm25 直接调用，真实分数 + 中文分词
+  backend/tests/eval_data.json       — 匹配 KB 实际内容的 reference
+新增:
+  backend/knowledge_imports/         — 知识库扩充脚本 + 示例文档
+```
 
 ## 代码注释与类型注解规范
 
