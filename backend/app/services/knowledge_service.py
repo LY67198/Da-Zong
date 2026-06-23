@@ -9,10 +9,10 @@ from app.schemas.knowledge import (
 
 def _to_response(item: dict) -> KnowledgeDocumentResponse:
     """将存储 dict 转为响应模型，自动计算 has_file。"""
-    item.setdefault("indexed", False)
-    item.setdefault("chunk_count", 0)
-    item.setdefault("has_file", bool(item.get("raw_text", "").strip()))
-    return KnowledgeDocumentResponse(**item)
+    return KnowledgeDocumentResponse(
+        **item,
+        has_file=bool(item.get("raw_text", "").strip()),
+    )
 
 
 async def create_document(data: KnowledgeDocumentCreate) -> KnowledgeDocumentResponse:
