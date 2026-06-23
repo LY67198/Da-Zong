@@ -32,7 +32,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useKnowledgeStore } from '../stores/knowledge'
 import Toast from './Toast.vue'
 
@@ -44,7 +44,9 @@ const toastMsg = ref('')
 const toastType = ref('info')
 const toastShow = ref(false)
 
-const indexedClass = props.doc.indexed ? 'bg-risk-low/10 text-risk-low' : 'bg-black/4 text-text-placeholder'
+const indexedClass = computed(() =>
+  props.doc.indexed ? 'bg-risk-low/10 text-risk-low' : 'bg-black/4 text-text-placeholder'
+)
 
 async function handleUpload(e) {
   const file = e.target.files[0]
