@@ -1,0 +1,979 @@
+[
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-EEC4970B",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 12,
+      "medium_risk_count": 20,
+      "low_risk_count": 4
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:47:37.081869",
+    "id": "audit_logs-C50916B0",
+    "updated_at": "2026-06-23T10:47:37.081873"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-EEC4970B",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:46:33.840576",
+    "id": "audit_logs-E66ACBD4",
+    "updated_at": "2026-06-23T10:46:33.840582"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-E79E217C",
+    "contract_id": "contracts-2AF03C17",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 14,
+      "medium_risk_count": 11,
+      "low_risk_count": 2
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:44:44.484693",
+    "id": "audit_logs-BE6EC35E",
+    "updated_at": "2026-06-23T10:44:44.484697"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-E79E217C",
+    "contract_id": "contracts-2AF03C17",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:43:54.087066",
+    "id": "audit_logs-B7011E4F",
+    "updated_at": "2026-06-23T10:43:54.087072"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "CT-0001",
+    "contract_id": "CT-0001",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T10:11:23.723927",
+    "id": "audit_logs-65358451",
+    "updated_at": "2026-06-23T10:11:23.723959"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-EE12FFCE",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T10:11:22.351070",
+    "id": "audit_logs-52C925EA",
+    "updated_at": "2026-06-23T10:11:22.351095"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-3127320D",
+    "contract_id": "contracts-3127320D",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T10:11:20.920335",
+    "id": "audit_logs-40D01275",
+    "updated_at": "2026-06-23T10:11:20.920374"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-4A0069D3",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T10:10:22.930510",
+    "id": "audit_logs-5E24AF84",
+    "updated_at": "2026-06-23T10:10:22.930557"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-4A471CA0",
+    "contract_id": "contracts-3127320D",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 15,
+      "medium_risk_count": 9,
+      "low_risk_count": 6
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:07:14.547668",
+    "id": "audit_logs-75725E7F",
+    "updated_at": "2026-06-23T10:07:14.547673"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-4A471CA0",
+    "contract_id": "contracts-3127320D",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:06:20.888175",
+    "id": "audit_logs-09AF898B",
+    "updated_at": "2026-06-23T10:06:20.888182"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-4D355574",
+    "contract_id": "contracts-4D355574",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T10:05:54.178888",
+    "id": "audit_logs-EF9B9E99",
+    "updated_at": "2026-06-23T10:05:54.178954"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 13,
+      "medium_risk_count": 25,
+      "low_risk_count": 2
+    },
+    "note": null,
+    "created_at": "2026-06-23T04:39:39.364504",
+    "id": "audit_logs-C5776FF8",
+    "updated_at": "2026-06-23T04:39:39.364509"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-F61D6D33",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 42
+    },
+    "note": null,
+    "created_at": "2026-06-23T04:38:48.173683",
+    "id": "audit_logs-4D0B7CF8",
+    "updated_at": "2026-06-23T04:38:48.173706"
+  },
+  {
+    "event_type": "checklist_updated",
+    "entity_type": "checklist",
+    "entity_id": "checklists-20AA2711",
+    "contract_id": "contracts-4D355574",
+    "actor_id": "USER-004",
+    "old_value": {
+      "status": "待确认",
+      "note": null
+    },
+    "new_value": {
+      "status": "已确认",
+      "note": ""
+    },
+    "note": null,
+    "created_at": "2026-06-23T04:36:42.907315",
+    "id": "audit_logs-BA2920C7",
+    "updated_at": "2026-06-23T04:36:42.907341"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 2,
+      "medium_risk_count": 6,
+      "low_risk_count": 1
+    },
+    "note": null,
+    "created_at": "2026-06-23T04:29:05.828594",
+    "id": "audit_logs-6E4631D1",
+    "updated_at": "2026-06-23T04:29:05.828599"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-1F391E65",
+    "contract_id": "CT-0001",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 10
+    },
+    "note": null,
+    "created_at": "2026-06-23T04:28:37.710795",
+    "id": "audit_logs-5E2B132F",
+    "updated_at": "2026-06-23T04:28:37.710807"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-071FA82E",
+    "contract_id": "contracts-071FA82E",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T03:41:46.609987",
+    "id": "audit_logs-DA08F60E",
+    "updated_at": "2026-06-23T03:41:46.610020"
+  },
+  {
+    "event_type": "knowledge_document_deleted",
+    "entity_type": "knowledge_document",
+    "entity_id": "KD-0001",
+    "contract_id": null,
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T03:40:31.365723",
+    "id": "audit_logs-78410F74",
+    "updated_at": "2026-06-23T03:40:31.365763"
+  },
+  {
+    "id": "AUDIT-006",
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "RP-001",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-004",
+    "old_value": null,
+    "new_value": {
+      "format": "docx",
+      "status": "已完成"
+    },
+    "note": "管理员生成了完整审查报告（Word格式）",
+    "created_at": "2026-06-22T16:15:00"
+  },
+  {
+    "id": "AUDIT-005",
+    "event_type": "checklist_updated",
+    "entity_type": "checklist",
+    "entity_id": "CK-007",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-002",
+    "old_value": {
+      "status": "待确认",
+      "note": null
+    },
+    "new_value": {
+      "status": "已确认",
+      "note": "焦煤规格参数与我方采购需求一致，确认无误"
+    },
+    "note": null,
+    "created_at": "2026-06-22T16:10:00"
+  },
+  {
+    "id": "AUDIT-004",
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "RR-009",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "需修改",
+      "note": "'概不承担'必须删除，修改为双方合理分担表述"
+    },
+    "note": null,
+    "created_at": "2026-06-22T16:05:00"
+  },
+  {
+    "id": "AUDIT-003",
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "RR-003",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": "付款条件失衡风险确认，建议修改第三条第4款，删除'无论何种原因'的表述"
+    },
+    "note": null,
+    "created_at": "2026-06-22T16:00:00"
+  },
+  {
+    "id": "AUDIT-002",
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "RT-001",
+    "contract_id": "CT-0001",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 3,
+      "medium_risk_count": 1,
+      "low_risk_count": 1
+    },
+    "note": null,
+    "created_at": "2026-06-22T15:05:00"
+  },
+  {
+    "id": "AUDIT-001",
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "RT-001",
+    "contract_id": "CT-0001",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 10
+    },
+    "note": null,
+    "created_at": "2026-06-22T15:00:00"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-EAF68779",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 13,
+      "medium_risk_count": 19,
+      "low_risk_count": 3
+    },
+    "note": null,
+    "created_at": "2026-06-22T13:19:38.166965",
+    "id": "audit_logs-47097EC6",
+    "updated_at": "2026-06-22T13:19:38.166990"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-EAF68779",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-22T13:15:56.427350",
+    "id": "audit_logs-26F0487E",
+    "updated_at": "2026-06-22T13:15:56.427368"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-478578B9",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 10,
+      "medium_risk_count": 25,
+      "low_risk_count": 3
+    },
+    "note": null,
+    "created_at": "2026-06-22T12:45:05.641250",
+    "id": "audit_logs-DA32223D",
+    "updated_at": "2026-06-22T12:45:05.641293"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-478578B9",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-22T12:41:16.001791",
+    "id": "audit_logs-9C66B48C",
+    "updated_at": "2026-06-22T12:41:16.001808"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 17,
+      "medium_risk_count": 15,
+      "low_risk_count": 3
+    },
+    "note": null,
+    "created_at": "2026-06-22T12:40:34.638152",
+    "id": "audit_logs-84545B62",
+    "updated_at": "2026-06-22T12:40:34.638176"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-B7B9497B",
+    "contract_id": "contracts-4D355574",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-22T12:36:30.214458",
+    "id": "audit_logs-CB08B3E6",
+    "updated_at": "2026-06-22T12:36:30.214480"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-CEF56FF6",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: docx",
+    "created_at": "2026-06-22T12:35:04.435752",
+    "id": "audit_logs-F9BDBA64",
+    "updated_at": "2026-06-22T12:35:04.435774"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-19476809",
+    "contract_id": "contracts-19476809",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-22T12:29:16.112822",
+    "id": "audit_logs-6EBFC545",
+    "updated_at": "2026-06-22T12:29:16.112854"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "CT-0002",
+    "contract_id": "CT-0002",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-22T12:22:01.319929",
+    "id": "audit_logs-F336FAB8",
+    "updated_at": "2026-06-22T12:22:01.319961"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-10105912",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 12,
+      "medium_risk_count": 28,
+      "low_risk_count": 0
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:54:51.230037",
+    "id": "audit_logs-389653AA",
+    "updated_at": "2026-06-22T11:54:51.230058"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-10105912",
+    "contract_id": "contracts-EE12FFCE",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 42
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:50:38.352100",
+    "id": "audit_logs-9A6BD1F3",
+    "updated_at": "2026-06-22T11:50:38.352125"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-59FFEC58",
+    "contract_id": "contracts-19476809",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 18,
+      "medium_risk_count": 14,
+      "low_risk_count": 3
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:47:12.474670",
+    "id": "audit_logs-443224E9",
+    "updated_at": "2026-06-22T11:47:12.474683"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-59FFEC58",
+    "contract_id": "contracts-19476809",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:43:36.795396",
+    "id": "audit_logs-196F3725",
+    "updated_at": "2026-06-22T11:43:36.795421"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-E4A99224",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: md",
+    "created_at": "2026-06-22T11:42:13.040003",
+    "id": "audit_logs-02412304",
+    "updated_at": "2026-06-22T11:42:13.040032"
+  },
+  {
+    "event_type": "checklist_updated",
+    "entity_type": "checklist",
+    "entity_id": "checklists-B3637E95",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "USER-001",
+    "old_value": {
+      "status": "待确认",
+      "note": null
+    },
+    "new_value": {
+      "status": "已确认",
+      "note": ""
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:42:09.332962",
+    "id": "audit_logs-1FA231D0",
+    "updated_at": "2026-06-22T11:42:09.333015"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-DC6C4ACE",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 9,
+      "medium_risk_count": 25,
+      "low_risk_count": 4
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:39:45.076839",
+    "id": "audit_logs-FB81A237",
+    "updated_at": "2026-06-22T11:39:45.076862"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-DC6C4ACE",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:35:04.779448",
+    "id": "audit_logs-2D8ED7B4",
+    "updated_at": "2026-06-22T11:35:04.779474"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-7D2496ED",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 12,
+      "medium_risk_count": 22,
+      "low_risk_count": 5
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:35:04.764460",
+    "id": "audit_logs-A6D7AA73",
+    "updated_at": "2026-06-22T11:35:04.764492"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-7D2496ED",
+    "contract_id": "contracts-4A0069D3",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-22T11:30:28.938393",
+    "id": "audit_logs-7106E841",
+    "updated_at": "2026-06-22T11:30:28.938440"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-3BEB7759",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: md",
+    "created_at": "2026-06-22T11:19:10.523970",
+    "id": "audit_logs-EC4B3C80",
+    "updated_at": "2026-06-22T11:19:10.524005"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-B3566EB1",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: docx",
+    "created_at": "2026-06-22T11:19:09.135696",
+    "id": "audit_logs-8DCB04BE",
+    "updated_at": "2026-06-22T11:19:09.135729"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-A05D2B19",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: docx",
+    "created_at": "2026-06-22T11:19:02.674857",
+    "id": "audit_logs-86D908E0",
+    "updated_at": "2026-06-22T11:19:02.674883"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-9A3C560A",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: md",
+    "created_at": "2026-06-22T11:19:00.953116",
+    "id": "audit_logs-BBB35856",
+    "updated_at": "2026-06-22T11:19:00.953147"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-EA0D413C",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: docx",
+    "created_at": "2026-06-22T11:18:57.993723",
+    "id": "audit_logs-31A7F67D",
+    "updated_at": "2026-06-22T11:18:57.993763"
+  },
+  {
+    "event_type": "report_generated",
+    "entity_type": "report",
+    "entity_id": "report_tasks-B219122C",
+    "contract_id": "CT-0001",
+    "actor_id": "USER-001",
+    "old_value": null,
+    "new_value": null,
+    "note": "格式: docx",
+    "created_at": "2026-06-22T11:18:56.857782",
+    "id": "audit_logs-BC2CE866",
+    "updated_at": "2026-06-22T11:18:56.857805"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-97CC7570",
+    "contract_id": "contracts-2AF03C17",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:56:11.541197",
+    "id": "audit_logs-4F35D9EE",
+    "updated_at": "2026-06-23T10:56:11.541205"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-97CC7570",
+    "contract_id": "contracts-2AF03C17",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 16,
+      "medium_risk_count": 13,
+      "low_risk_count": 3
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:57:36.093443",
+    "id": "audit_logs-F7D3CC96",
+    "updated_at": "2026-06-23T10:57:36.093450"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-75D82896",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:58:10.088911",
+    "id": "audit_logs-EC6824FB",
+    "updated_at": "2026-06-23T10:58:10.088918"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-75D82896",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 10,
+      "medium_risk_count": 18,
+      "low_risk_count": 6
+    },
+    "note": null,
+    "created_at": "2026-06-23T10:59:09.033620",
+    "id": "audit_logs-3254297A",
+    "updated_at": "2026-06-23T10:59:09.033625"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-769ED9DC",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:11.044455",
+    "id": "audit_logs-D12677D5",
+    "updated_at": "2026-06-23T12:00:11.047402"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-769ED9DC",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:18.160769",
+    "id": "audit_logs-D00A2D99",
+    "updated_at": "2026-06-23T12:00:18.160793"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-769ED9DC",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "new_value": {
+      "human_status": "误报",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:19.074753",
+    "id": "audit_logs-A1C83E0C",
+    "updated_at": "2026-06-23T12:00:19.074772"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-769ED9DC",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": "误报",
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:19.668038",
+    "id": "audit_logs-7BC8EBE7",
+    "updated_at": "2026-06-23T12:00:19.668080"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-C189D7FE",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:24.552324",
+    "id": "audit_logs-E39F04F1",
+    "updated_at": "2026-06-23T12:00:24.552363"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-C189D7FE",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "new_value": {
+      "human_status": "误报",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:24.815218",
+    "id": "audit_logs-67E4C466",
+    "updated_at": "2026-06-23T12:00:24.815259"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-C189D7FE",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-004",
+    "old_value": {
+      "human_status": "误报",
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:25.125233",
+    "id": "audit_logs-68E5F30A",
+    "updated_at": "2026-06-23T12:00:25.125252"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-B610FAB9",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-001",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:37.027689",
+    "id": "audit_logs-B33C4C3E",
+    "updated_at": "2026-06-23T12:00:37.027710"
+  },
+  {
+    "event_type": "review_result_updated",
+    "entity_type": "review_result",
+    "entity_id": "review_results-9A2ED217",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "USER-001",
+    "old_value": {
+      "human_status": null,
+      "note": null
+    },
+    "new_value": {
+      "human_status": "已确认",
+      "note": null
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:00:40.681258",
+    "id": "audit_logs-9817A8EC",
+    "updated_at": "2026-06-23T12:00:40.681280"
+  }
+]

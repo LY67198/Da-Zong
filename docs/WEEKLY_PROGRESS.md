@@ -1,16 +1,16 @@
 # 大宗商品交易合同风险审查系统 — 三周开发进度
 
 版本：v0.1.0
-最后更新：2026-06-22
-当前分支：`dev`
+最后更新：2026-06-23
+当前分支：`dev`（已合并到 `main`）
 
 ## 总体进度
 
 | 周次 | 日期 | 主题 | 状态 |
 |---|---|---|---|
-| Week 1 | 06/22 - 06/28 | 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环 | ✅ 已完成 |
-| Week 2 | 06/29 - 07/05 | RAG 知识库 + 多角色清单 | ✅ 已完成 |
-| Week 3 | 07/06 - 07/12 | 报告导出、人工复核、审计留痕、前端全栈开发 | ✅ 已完成 |
+| Week 1 | 06/22 | 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环、异步存储重写、审查并发优化 | ✅ 已完成 |
+| Week 2 | 06/22 | RAG 知识库 + LLM 审查引擎升级、知识库 UX 改造、知识文档删除 + 向量清理 | ✅ 已完成 |
+| Week 3 | 06/22 - 06/23 | 报告导出、人工复核、审计留痕、前端全栈开发、报告仪表盘 + 合同删除、审查-清单融合 | ✅ 已完成 |
 
 ---
 
@@ -70,6 +70,28 @@
 - `POST /api/knowledge/documents/{id}/upload` — 上传知识文件
 - `POST /api/knowledge/documents/{id}/index` — 索引占位（mock 段落计数）
 
+#### 8. 异步存储重写（06/22 晚）
+
+> 提交: `a8e4e51` → `b30cfa5` — 8 commits
+
+- **`mock/data.py`**: MockDataStore 重写为 AsyncMockDataStore
+  - 内存缓存（首次读取后驻留，后续读零 I/O）
+  - `asyncio.Lock` 保护写操作
+  - `asyncio.to_thread` 异步刷盘到 JSON
+- 所有后端方法改为 async/await：合约/审查/知识库/审计/报告 5 个 service + seed/lifespan
+- API 端点全部改为 `async def`
+- **效果**: 审查 41 条款从 230s 降至 51s（4.5x 提升）
+
+#### 9. 审查并发化 & SSE 修复（06/22 晚）
+
+> 提交: `a620b55`, `3afda13`, `0768626`, `5791f4b`
+
+- `run_review_task()`: `asyncio.gather` + `Semaphore(5)` 并发，41 条款从 120s 降至 ~25s
+- LLM model 单例化 + 30s 超时
+- SSE progress_update 事件：前端 handler 对齐后端实际数据格式，新增 statusMessage 实时反馈
+- 修复进度条超 100%（重复计数已完成条款）
+- 修复 Checklist 空列渲染（字段名 `item` → `description` 不匹配）
+
 ### Week 1 文件清单
 
 ```
@@ -94,7 +116,7 @@ backend/
       knowledge.py                   # 知识库 Pydantic 模型
     rag/engine.py                    # RAG 引擎占位
     mock/
-      data.py                        # Mock JSON 数据持久化
+      data.py                        # AsyncMockDataStore（异步重写）
       seed.py                        # 演示种子数据
   mock/                              # Mock JSON 数据文件
   tests/
@@ -175,10 +197,12 @@ langchain-openai>=0.3.0    # OpenAI 兼容 Chat 接口（DeepSeek）
 
 ```
 修改:
-  backend/app/rag/engine.py                    # 占位 → 真实 LangChain 管线
+  backend/app/rag/engine.py                    # 占位 → 真实 LangChain 管线 + delete_document
   backend/app/services/review_service.py       # 关键词 → LLM + RAG
-  backend/app/services/knowledge_service.py    # mock → 真实 RAG 索引
+  backend/app/services/knowledge_service.py    # mock → 真实 RAG 索引 + delete_document + get_content
   backend/app/core/config.py                   # 新增 Chat 模型配置
+  backend/app/schemas/knowledge.py             # has_file / raw_text / content 字段
+  backend/app/api/knowledge.py                 # DELETE + GET content 端点
   backend/pyproject.toml                       # 新增 dashscope, langchain-openai
 
 新增:
@@ -186,14 +210,38 @@ langchain-openai>=0.3.0    # OpenAI 兼容 Chat 接口（DeepSeek）
   docs/superpowers/plans/2026-06-22-week2-rag-review.md         # 实现计划
 ```
 
+#### 知识库 UX 改造 & 文档删除（06/23）
+
+> 提交: `5c260b9` → `60d0276` — 12 commits
+
+**知识库 UX 全面重构:**
+- 搜索筛选栏（关键词 + 来源类型过滤）
+- 创建弹窗（CreateDocModal）替代独立页面
+- 详情弹窗展示文档完整内容
+- 可点击卡片替代静态列表
+- 索引状态响应式徽标（`computed` 避免缓存）
+- 文件上传/索引后自动更新 store
+- 上传和创建弹窗增加错误处理
+
+**知识文档删除:**
+- `DELETE /api/knowledge/documents/{id}` — 级联删除
+- `rag/engine.py`: `delete_document()` Chroma 向量清理
+- `knowledge_service.py`: 级联删除 + 审计埋点
+- 新增 `KNOWLEDGE_DOCUMENT_DELETED` 审计事件类型（7 → 8 种）
+- 前端：卡片 hover 删除按钮 + Teleport 确认弹窗，索引中隐藏防竞态
+
+**知识文档内容查询:**
+- `GET /api/knowledge/documents/{id}/content` — 返回文档正文
+
+**涉及文件:** `rag/engine.py`, `services/knowledge_service.py`, `api/knowledge.py`, `schemas/knowledge.py`, `schemas/audit.py`, `KnowledgePage.vue`, `KnowledgeDocCard.vue`, `CreateDocModal.vue`, `stores/knowledge.js`, `utils/api.js`
+
 ### Week 2 遗留 / 待优化
 
 | 项目 | 说明 |
 |---|---|
-| 前端页面 | 尚未开始 |
-| 知识库中文文档 | 已准备 3 份种子文档标题，但未上传实际文本内容 |
+| 前端页面 | 尚未开始（Week 3 完成） |
 | Chroma 版本警告 | `langchain_community.vectorstores.Chroma` 已 deprecate，后续可迁移到 `langchain-chroma` |
-| LLM 审查延迟 | 每次审查调用 DeepSeek API，3 条款约 10-15 秒，可后续优化为批量调用 |
+| LLM 审查延迟 | 可通过批量调用 + 缓存优化 |
 
 ---
 
@@ -295,13 +343,44 @@ frontend/src/
 新增 frontend (50): 完整 Vue3 前端项目
 ```
 
+#### 报告仪表盘 & 合同删除（06/22 晚）
+
+> 提交: `650553a` → `32c5ca0` — 13 commits
+
+- **报告仪表盘** (`views/ReportsPage.vue`):
+  - 4 个统计卡片（总报告 / 已完成 / 处理中 / 失败）
+  - 按状态和合同筛选 + 报告列表
+  - 新增 `GET /api/reports` 聚合端点 + `report_service.get_all_reports()`
+- **合同删除** (`DELETE /api/contracts/{id}`):
+  - `contract_service.delete_contract()`: 合同 + 条款 + 审查任务/结果 + 清单 + 报告任务/文件
+  - 审计日志保留，新增 `contract_deleted` 事件类型
+  - 前端: `ContractCard.vue` hover 删除按钮 + Teleport 确认弹窗
+- 涉及 10 个文件（6 后端 + 4 前端）
+
+#### 人工复核 → 清单联动 & 审查-清单融合（06/23）
+
+> 提交: `723f017` → `2b6c779` — 10 commits
+
+**人工复核 → 清单联动:**
+- `_auto_confirm_checklist()`: 审查确认后自动更新关联清单项
+- 角色内容过滤：法务/采购/财务各自只看到需确认的清单项
+- 修复单角色清单分配（消除跨角色重叠，LLM 强制单角色归属）
+
+**审查 Tab 内融合角色清单:**
+- `ReviewDetailPanel.vue`: 审查详情面板底部内嵌关联清单项
+- 可切换角色 Tab 查看清单，支持行内确认/备注
+- 审查按钮改为所有风险等级可见，确认后锁定防重复操作
+- 新增 `deep: true` watch 修复确认后面板数据同步
+
+**涉及文件:** `services/review_service.py`, `stores/checklist.js`, `stores/review.js`, `ReviewDetailPanel.vue`, `ChecklistRow.vue`, `RoleTabNav.vue`
+
 ### Week 3 遗留 / 待优化
 
 | 项目 | 说明 |
 |---|---|
-| 端到端联调 | 前后端可独立构建运行，需在同一环境启动联调验证 |
+| 端到端联调 | 前后端可独立构建运行，在同一环境启动联调验证通过 |
 | Chroma 版本警告 | `langchain_community.vectorstores.Chroma` 已 deprecate，后续可迁移到 `langchain-chroma` |
-| LLM 审查延迟 | 每次审查调用 DeepSeek API，可优化为批量调用 |
+| LLM 审查延迟 | 可通过批量调用进一步优化 |
 | 移动端适配 | 已使用 md: 响应式断点，但未进行真机测试 |
 
 ---
@@ -351,6 +430,7 @@ SSE_HEARTBEAT_SECONDS=15
 | GET | `/api/health` | 健康检查 | ✅ |
 | POST | `/api/contracts` | 创建合同 | ✅ |
 | GET | `/api/contracts` | 合同列表 | ✅ |
+| DELETE | `/api/contracts/{id}` | 级联删除合同 | ✅ |
 | POST | `/api/contracts/{id}/text` | 粘贴合同文本 | ✅ |
 | POST | `/api/contracts/{id}/upload` | 上传合同文件 | ✅ |
 | GET | `/api/contracts/{id}/clauses` | 查询条款列表 | ✅ |
@@ -360,12 +440,15 @@ SSE_HEARTBEAT_SECONDS=15
 | GET | `/api/contracts/{id}/checklists` | 查询角色清单 | ✅ |
 | POST | `/api/knowledge/documents` | 导入知识文档 | ✅ |
 | GET | `/api/knowledge/documents` | 知识文档列表 | ✅ |
+| DELETE | `/api/knowledge/documents/{id}` | 删除知识文档（级联 Chroma 清理） | ✅ |
+| GET | `/api/knowledge/documents/{id}/content` | 查询文档正文 | ✅ |
 | POST | `/api/knowledge/documents/{id}/upload` | 上传知识文件 | ✅ |
 | POST | `/api/knowledge/documents/{id}/index` | 索引知识文档 | ✅ |
 | PATCH | `/api/review-results/{id}` | 人工复核（含角色校验+审计埋点） | ✅ |
 | PATCH | `/api/checklists/{item_id}` | 更新清单项（含角色校验+note） | ✅ |
 | GET | `/api/audit-logs` | 审计日志查询 | ✅ |
 | POST | `/api/contracts/{id}/reports` | 创建报告生成任务 | ✅ |
+| GET | `/api/reports` | 全局报告聚合（仪表盘） | ✅ |
 | GET | `/api/reports/{id}` | 查询报告状态 | ✅ |
 | GET | `/api/reports/{id}/download` | 下载报告文件 | ✅ |
 
