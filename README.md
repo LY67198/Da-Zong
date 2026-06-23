@@ -8,9 +8,10 @@
 |---|---|
 | 前端 | Vue 3.5 + Vite 6 + Tailwind 3.4 + Pinia + vue-router 4 |
 | 后端 | Python 3.13 + FastAPI |
-| RAG 编排 | LangChain + LangChain-community |
+| RAG 编排 | LangChain + LangChain-community + rank-bm25 |
 | 向量数据库 | Chroma |
-| 嵌入模型 | 千问 DashScope |
+| 嵌入模型 | 千问 DashScope (text-embedding-v2) |
+| 重排序模型 | 千问 DashScope (qwen3-vl-rerank) |
 | 对话模型 | DeepSeek（OpenAI 兼容接口） |
 | 流式输出 | SSE（sse-starlette + EventSource） |
 | 文档解析 | python-docx, pypdf |
@@ -58,7 +59,7 @@ da-zong-project/
 │   │   │   ├── engine.py             # 管线协调器（BM25 + Chroma → RRF → Rerank）
 │   │   │   ├── retrievers.py         # BM25 稀疏检索 + Chroma 稠密检索
 │   │   │   ├── fusion.py             # RRF (Reciprocal Rank Fusion) 融合
-│   │   │   └── reranker.py           # DashScope 重排序 (gte-rerank)
+│   │   │   └── reranker.py           # DashScope 重排序 (qwen3-vl-rerank)
 │   │   └── mock/                     # Mock 数据持久化
 │   │       ├── data.py               # 异步 JSON 文件存储（内存缓存 + 异步刷盘）
 │   │       └── seed.py               # 演示种子数据
@@ -96,11 +97,10 @@ da-zong-project/
 
 ### 风险审查
 - LLM 驱动的条款级风险审查（DeepSeek）
-- RAG 知识库增强检索（LangChain + Chroma + 千问嵌入）
-- BM25 关键词检索 + RRF 双路融合 + DashScope 重排序精排
+- RAG 三阶段检索管线：BM25 关键词 + Chroma 语义 → RRF 融合 → qwen3-vl-rerank 精排
 - SSE 流式输出审查进度，实时前端展示
 - 风险等级：高 / 中 / 低 / 无明显风险
-- 每条审查结果包含：风险类型、问题说明、修改建议、建议改写文本
+- 每条审查结果包含：风险类型、问题说明、修改建议、建议改写文本、RAG 证据来源
 
 ### 多角色审查清单
 - 法务 / 采购 / 财务三视角自动生成
@@ -125,8 +125,9 @@ da-zong-project/
 
 ### 知识库管理
 - 知识文档创建与文件上传
-- RAG 索引（文本切分 → 向量化 → 写入 Chroma）
+- RAG 索引（文本切分 → 向量化 → 写入 Chroma + BM25）
 - 支持 .txt / .docx / .pdf 格式
+- 一键扩充脚本：`python knowledge_imports/expand_kb.py`（生成 6 份专业文档，KB 扩展至 34 chunks）
 
 ## API 端点
 
@@ -184,6 +185,8 @@ cd backend
 cp .env.example .env
 # 编辑 .env，填写 API Key：
 #   QWEN_API_KEY=<千问 DashScope API Key>
+#   QWEN_EMBEDDING_MODEL=text-embedding-v2
+#   QWEN_RANK_MODEL=qwen3-vl-rerank
 #   API_KEY=<DeepSeek API Key>
 #   BASE_URL=https://api.deepseek.com
 #   MODEL=<模型名称，如 deepseek-v4-flash>
@@ -215,7 +218,15 @@ npm run dev
 
 ```bash
 cd backend
-pytest
+pytest                              # 运行全部测试（27 个）
+pytest tests/test_rag_evaluation.py -v -s  # RAG 检索质量对比评测
+```
+
+### 5. 扩充知识库（可选）
+
+```bash
+cd backend
+python knowledge_imports/expand_kb.py    # 生成 6 份专业文档并索引到 Chroma + BM25
 ```
 
 ## 环境变量
@@ -230,6 +241,7 @@ APP_PORT=8000
 # 千问嵌入模型（DashScope）
 QWEN_API_KEY=<千问 API Key>
 QWEN_EMBEDDING_MODEL=<千问嵌入模型名称>
+QWEN_RANK_MODEL=qwen3-vl-rerank
 
 # Chat 对话模型（DeepSeek / OpenAI 兼容接口）
 API_KEY=<Chat API Key>
@@ -247,7 +259,8 @@ SSE_HEARTBEAT_SECONDS=15
 
 - **4 个用户**: 李法务 (USER-001)、张采购 (USER-002)、王财务 (USER-003)、陈管理 (USER-004)
 - **1 份合同**: 山西焦煤集团煤炭采购合同（待解析状态）
-- **3 份知识文档**: 采购审查指引、民法典合同编、煤炭纠纷案例汇编
+- **7 份知识文档** (34 chunks): 采购审查指引、民法典合同编、煤炭纠纷案例汇编 + 4 份新增专业文档（钢材质量标准、支付结算指南、定价机制实务、担保制度指引、违约责任实务、交付风险管控）
+- **Ragas 评测**: 12 条查询对比 Chroma-Only vs BM25+RRF+Rerank，运行 `pytest tests/test_rag_evaluation.py -v -s`
 
 ## 前端页面
 
@@ -281,3 +294,5 @@ SSE_HEARTBEAT_SECONDS=15
 | Week 3 | 07/06 - 07/12 | 报告导出、人工复核、审计留痕、前端全栈开发 |
 
 **性能优化（2026-06-22）：** MockDataStore 重写为异步内存缓存（AsyncMockDataStore），41 条条款审查从 230s 降至 51s（4.5x），进度实时可见。
+
+**RAG 检索管线升级（2026-06-23）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-vl-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 34 chunks。评测脚本见 `tests/test_rag_evaluation.py`。
