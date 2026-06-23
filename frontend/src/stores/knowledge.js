@@ -37,5 +37,10 @@ export const useKnowledgeStore = defineStore('knowledge', () => {
     return await api.getKnowledgeContent(docId)
   }
 
-  return { docs, loading, fetchAll, create, uploadFile, indexDoc, fetchContent }
+  async function remove(docId) {
+    await api.deleteKnowledgeDoc(docId)
+    docs.value = docs.value.filter(d => d.id !== docId)
+  }
+
+  return { docs, loading, fetchAll, create, uploadFile, indexDoc, fetchContent, remove }
 })
