@@ -1,6 +1,6 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.schemas.knowledge import (
-    KnowledgeDocumentCreate, KnowledgeDocumentResponse,
+    KnowledgeDocumentCreate, KnowledgeDocumentResponse, KnowledgeDocumentContent,
 )
 from app.services import knowledge_service
 
@@ -66,21 +66,13 @@ async def upload_knowledge_file(doc_id: str, file: UploadFile = File(...)):
     return result
 
 
-@router.get("/documents/{doc_id}/content")
-async def get_knowledge_document_content(doc_id: str):
+@router.get("/documents/{doc_id}/content", response_model=KnowledgeDocumentContent)
+async def get_knowledge_document_content(doc_id: str) -> KnowledgeDocumentContent:
     """返回文档完整正文内容，用于前端详情展示和下载。"""
-    from app.mock.data import store
-    doc = await store.get("knowledge_documents", doc_id)
-    if not doc:
-        raise HTTPException(status_code=404, detail="知识文档不存在")
-    raw_text = doc.get("raw_text", "")
-    if not raw_text:
-        raise HTTPException(status_code=404, detail="该文档暂无正文内容")
-    return {
-        "doc_id": doc_id,
-        "title": doc.get("title", ""),
-        "raw_text": raw_text,
-    }
+    result = await knowledge_service.get_document_content(doc_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="知识文档不存在或无正文内容")
+    return KnowledgeDocumentContent(**result)
 
 
 @router.post("/documents/{doc_id}/index", response_model=KnowledgeDocumentResponse)

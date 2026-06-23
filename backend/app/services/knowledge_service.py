@@ -68,6 +68,28 @@ async def set_document_text(doc_id: str, text: str) -> Optional[KnowledgeDocumen
     return await get_document(doc_id)
 
 
+async def get_document_content(doc_id: str) -> Optional[dict]:
+    """获取文档完整正文内容。
+
+    Args:
+        doc_id: 文档唯一标识
+
+    Returns:
+        包含 doc_id, title, raw_text 的字典，文档不存在或无内容返回 None
+    """
+    item = await store.get("knowledge_documents", doc_id)
+    if not item:
+        return None
+    raw_text = item.get("raw_text", "")
+    if not raw_text:
+        return None
+    return {
+        "doc_id": doc_id,
+        "title": item.get("title", ""),
+        "raw_text": raw_text,
+    }
+
+
 async def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
     """使用 LangChain TextSplitter + Qwen Embedding + Chroma 完成向量化索引。
 

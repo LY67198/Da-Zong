@@ -36,6 +36,13 @@ class KnowledgeDocumentResponse(BaseModel):
     created_at: str = Field("", description="创建时间")
 
 
+class KnowledgeDocumentContent(BaseModel):
+    """知识文档正文响应。"""
+    doc_id: str = Field(..., description="文档唯一标识")
+    title: str = Field(..., description="文档标题")
+    raw_text: str = Field(..., description="文档完整正文")
+
+
 class KnowledgeChunk(BaseModel):
     """知识文档分块模型。"""
     chunk_id: str = Field(..., description="分块唯一标识")
