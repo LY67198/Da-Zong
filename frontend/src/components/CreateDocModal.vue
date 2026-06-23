@@ -51,6 +51,9 @@
           rows="6"
         ></textarea>
 
+        <!-- 错误提示 -->
+        <p v-if="errorMsg" class="text-[13px] text-red-500 mb-3">{{ errorMsg }}</p>
+
         <!-- 按钮 -->
         <div class="flex justify-end gap-3 mt-5">
           <button
@@ -84,6 +87,7 @@ const pastedText = ref('')
 const dragOver = ref(false)
 const submitting = ref(false)
 const step = ref('')
+const errorMsg = ref('')
 
 const canSubmit = computed(() => {
   return title.value.trim() && (file.value || pastedText.value.trim())
@@ -128,7 +132,7 @@ async function handleSubmit() {
 
     emit('created')
   } catch (e) {
-    // error handled by store
+    errorMsg.value = e.message || '操作失败，请重试'
   } finally {
     submitting.value = false
     step.value = ''
