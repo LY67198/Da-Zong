@@ -1,4 +1,4 @@
-"""Knowledge document management service - upload, store text, prepare for indexing."""
+"""知识文档管理服务 — 上传、存储文本、索引编排。"""
 from typing import Optional
 
 from app.mock.data import store
