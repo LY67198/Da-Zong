@@ -50,6 +50,7 @@ export const api = {
   },
   indexDocument: (docId) => request(`/knowledge/documents/${docId}/index`, { method: 'POST' }),
   getKnowledgeContent: (docId) => request(`/knowledge/documents/${docId}/content`),
+  deleteKnowledgeDoc: (id) => request(`/knowledge/documents/${id}`, { method: 'DELETE' }),
 
   // ── 报告 ──
   createReport: (contractId, format, generatedBy) =>
