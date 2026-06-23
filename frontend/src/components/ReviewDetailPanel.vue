@@ -54,8 +54,8 @@
       </div>
     </div>
 
-    <!-- 人工复核按钮 — 仅当前角色关联该审查结果时显示 -->
-    <div v-if="result.need_human_review && canReview" class="border-t border-black/5 pt-4">
+    <!-- 人工复核按钮 — 未核验 + 当前角色关联时显示，核验后锁定 -->
+    <div v-if="canReview && !result.human_status" class="border-t border-black/5 pt-4">
       <h4 class="text-[13px] font-medium text-text-secondary mb-3">人工复核</h4>
       <div class="flex items-center gap-2">
         <button
@@ -63,20 +63,15 @@
           :key="opt.value"
           @click="handleReview(result.id, opt.value)"
           :disabled="submitting"
-          :class="[
-            'px-3 py-1.5 text-[13px] rounded-btn border transition-colors',
-            result.human_status === opt.value
-              ? 'bg-accent text-white border-accent'
-              : 'text-text-secondary border-black/10 hover:bg-black/3'
-          ]"
+          class="px-3 py-1.5 text-[13px] rounded-btn border transition-colors text-text-secondary border-black/10 hover:bg-black/3 disabled:opacity-50"
         >
           {{ opt.label }}
         </button>
       </div>
     </div>
 
-    <div v-if="result.human_status" class="mt-3 text-[13px] text-text-placeholder">
-      当前复核状态: {{ result.human_status }}
+    <div v-if="result.human_status" class="mt-3 text-[13px] text-risk-low font-medium">
+      已核验 — {{ result.human_status }}
     </div>
     <div v-if="errorMsg" class="mt-3 text-[13px] text-risk-high bg-risk-high/5 px-3 py-2 rounded-btn">
       {{ errorMsg }}
