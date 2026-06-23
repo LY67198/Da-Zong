@@ -54,14 +54,18 @@ da-zong-project/
 │   │   │   ├── knowledge.py
 │   │   │   ├── audit.py
 │   │   │   └── report.py
-│   │   ├── rag/engine.py             # RAG 引擎 (LangChain + Chroma)
+│   │   ├── rag/                     # RAG 检索引擎
+│   │   │   ├── engine.py             # 管线协调器（BM25 + Chroma → RRF → Rerank）
+│   │   │   ├── retrievers.py         # BM25 稀疏检索 + Chroma 稠密检索
+│   │   │   ├── fusion.py             # RRF (Reciprocal Rank Fusion) 融合
+│   │   │   └── reranker.py           # DashScope 重排序 (gte-rerank)
 │   │   └── mock/                     # Mock 数据持久化
 │   │       ├── data.py               # 异步 JSON 文件存储（内存缓存 + 异步刷盘）
 │   │       └── seed.py               # 演示种子数据
 │   ├── mock/                         # Mock JSON 数据文件
 │   ├── chroma/                       # Chroma 向量库持久化目录
 │   ├── reports/                      # 生成的报告文件
-│   └── tests/
+│   └── tests/                         # 单元测试（27 个，含 Ragas 评测）
 │
 ├── frontend/                         # 前端项目目录
 │   ├── vite.config.js
@@ -93,6 +97,7 @@ da-zong-project/
 ### 风险审查
 - LLM 驱动的条款级风险审查（DeepSeek）
 - RAG 知识库增强检索（LangChain + Chroma + 千问嵌入）
+- BM25 关键词检索 + RRF 双路融合 + DashScope 重排序精排
 - SSE 流式输出审查进度，实时前端展示
 - 风险等级：高 / 中 / 低 / 无明显风险
 - 每条审查结果包含：风险类型、问题说明、修改建议、建议改写文本

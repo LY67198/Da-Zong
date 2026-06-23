@@ -378,7 +378,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `abd9a3c` — Merge branch 'main' into dev（2026-06-23）
+- 最新提交: `e815d7e` — feat: add Ragas evaluation framework with comparison report（2026-06-23）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -421,6 +421,34 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 | RAG 证据全为空（169 条全 0）— RAG/LLM 共用一个 try/except，LLM 异常时 `rag_results = []` | `review_service.py:221-234, 721-742` | `_retrieve_evidence` 异步化 `asyncio.to_thread`；RAG 与 LLM 独立 try/except |
 | `ContractStatus` 缺少 "审查失败" → 合同列表 500 | `schemas/contract.py:32` | 新增 `FAILED = "审查失败"` |
 | Chroma 残留测试文档 `test-1` 污染证据来源 | Chroma 向量库 | 调用 `rag_engine.delete_document("test-1")` 清理 |
+| 相似度分数显示异常（145%）— Chroma 返回 L2 距离但前端当余弦相似度显示 | `rag/engine.py:85`, `ReviewDetailPanel.vue:50` | L2 距离转为 0-1 相似度：`1/(1+distance)` |
+
+#### RAG 检索管线升级（2026-06-23）
+
+**BM25 + RRF 融合 + DashScope 重排序 + Ragas 评估体系**
+
+- **将 `rag/engine.py` 拆分为 4 个模块：** `retrievers.py`（BM25 + Chroma 检索器）、`fusion.py`（RRF 融合）、`reranker.py`（DashScope TextReRank 重排序）、`engine.py`（管线协调器）
+- **双路检索：** BM25 稀疏检索（关键词匹配）+ Chroma 稠密检索（语义相似度），各召回 10 条
+- **RRF 融合：** k=60 Reciprocal Rank Fusion 去重合并双路结果
+- **DashScope 重排序：** `gte-rerank` 模型对融合候选集精排，截断 top_k=3
+- **向后兼容：** `retrieve()` 签名和返回格式不变，`review_service.py` 零改动
+- **优雅降级：** BM25/Chroma/Rerank 任一环节失败不影响审查，回退到可用结果
+- **Ragas 评估：** 12 条手写评测数据 + 对比脚本（Chroma-Only vs 升级后管线），计算 MRR/Hit@3
+- **新增依赖：** `rank-bm25`（LangChain BM25Retriever 依赖）、`ragas>=0.3.0`（dev）
+- **涉及文件：** 新增 5 个 + 修改 2 个
+  ```
+  新增:
+    backend/app/rag/retrievers.py     — ChromaRetriever + BM25Retriever
+    backend/app/rag/fusion.py         — RetrievalHit + rrf_fusion()
+    backend/app/rag/reranker.py       — DashScopeReranker
+    backend/tests/eval_data.json      — 12 条 Ragas 评测数据
+    backend/tests/test_rag_evaluation.py  — 升级前后对比评测脚本
+  修改:
+    backend/app/rag/engine.py         — 重构为管线协调器
+    backend/pyproject.toml            — 新增 rank-bm25, ragas 依赖
+  ```
+- 设计文档: `docs/superpowers/specs/2026-06-23-bm25-rrf-rerank-ragas-design.md`
+- 实现计划: `docs/superpowers/plans/2026-06-23-bm25-rrf-rerank-ragas.md`
 
 ## 代码注释与类型注解规范
 
