@@ -125,3 +125,29 @@ async def index_document(doc_id: str) -> Optional[KnowledgeDocumentResponse]:
         "chunk_count": chunk_count,
     })
     return await get_document(doc_id)
+
+
+async def delete_document(doc_id: str) -> bool:
+    """级联删除知识文档：Chroma 向量 + mock 记录。
+
+    执行流程：
+    1. 从 Chroma 删除该文档的所有向量分块
+    2. 从 mock store 删除文档记录
+
+    Args:
+        doc_id: 知识文档唯一标识
+
+    Returns:
+        是否成功删除（文档不存在返回 False）
+    """
+    from app.rag.engine import rag_engine
+
+    doc = await store.get("knowledge_documents", doc_id)
+    if not doc:
+        return False
+
+    # 删除 Chroma 向量分块
+    rag_engine.delete_document(doc_id)
+
+    # 删除 mock 记录
+    return await store.delete("knowledge_documents", doc_id)
