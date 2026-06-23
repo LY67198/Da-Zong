@@ -1,8 +1,11 @@
 <template>
-  <div class="glass-panel p-5">
+  <div
+    @click="$emit('click')"
+    class="glass-panel p-5 cursor-pointer hover:shadow-md transition-shadow"
+  >
     <div class="flex items-start justify-between mb-3">
       <h3 class="text-[16px] font-semibold text-text-primary">{{ doc.title }}</h3>
-      <span :class="['text-[11px] px-2 py-0.5 rounded-full', indexedClass]">
+      <span :class="['text-[11px] px-2 py-0.5 rounded-full shrink-0', indexedClass]">
         {{ doc.indexed ? '已索引' : '未索引' }}
       </span>
     </div>
@@ -10,13 +13,9 @@
       <span class="text-[12px] px-2 py-0.5 rounded-full bg-black/4 text-text-secondary">{{ doc.source_type }}</span>
       <span v-if="doc.chunk_count" class="text-[12px] text-text-placeholder font-numbers">{{ doc.chunk_count }} 个分块</span>
     </div>
-    <div class="flex items-center gap-2">
-      <label v-if="!doc.indexed" class="text-[13px] text-accent-link hover:underline cursor-pointer">
-        上传文件
-        <input type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
-      </label>
-      <label v-else class="text-[12px] text-text-placeholder hover:text-text-secondary cursor-pointer transition-colors">
-        重新上传
+    <div class="flex items-center gap-2" @click.stop>
+      <label class="text-[12px] text-text-placeholder hover:text-text-secondary cursor-pointer transition-colors">
+        {{ doc.indexed ? '重新上传' : '上传文件' }}
         <input type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
       </label>
       <button
@@ -38,6 +37,7 @@ import { useKnowledgeStore } from '../stores/knowledge'
 import Toast from './Toast.vue'
 
 const props = defineProps({ doc: Object })
+defineEmits(['click'])
 const store = useKnowledgeStore()
 const indexing = ref(false)
 const toastMsg = ref('')
@@ -51,9 +51,8 @@ async function handleUpload(e) {
   if (!file) return
   try {
     await store.uploadFile(props.doc.id, file)
-    props.doc.has_file = true
-  } catch (e) {
-    toastMsg.value = e.message || '上传失败'
+  } catch (err) {
+    toastMsg.value = err.message || '上传失败'
     toastType.value = 'error'
     toastShow.value = true
   }
@@ -63,9 +62,8 @@ async function handleIndex() {
   indexing.value = true
   try {
     await store.indexDoc(props.doc.id)
-    props.doc.indexed = true
-  } catch (e) {
-    toastMsg.value = e.message || '索引失败'
+  } catch (err) {
+    toastMsg.value = err.message || '索引失败'
     toastType.value = 'error'
     toastShow.value = true
   } finally {
