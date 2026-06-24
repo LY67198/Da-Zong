@@ -11,7 +11,7 @@
 | RAG 编排 | LangChain + LangChain-community + rank-bm25 |
 | 向量数据库 | Chroma |
 | 嵌入模型 | 千问 DashScope (text-embedding-v2) |
-| 重排序模型 | 千问 DashScope (qwen3-vl-rerank) |
+| 重排序模型 | 千问 DashScope (qwen3-rerank) |
 | 对话模型 | DeepSeek（OpenAI 兼容接口） |
 | 流式输出 | SSE（sse-starlette + EventSource） |
 | 文档解析 | python-docx, pypdf |
@@ -59,7 +59,7 @@ da-zong-project/
 │   │   │   ├── engine.py             # 管线协调器（BM25 + Chroma → RRF → Rerank）
 │   │   │   ├── retrievers.py         # BM25 稀疏检索 + Chroma 稠密检索
 │   │   │   ├── fusion.py             # RRF (Reciprocal Rank Fusion) 融合
-│   │   │   └── reranker.py           # DashScope 重排序 (qwen3-vl-rerank)
+│   │   │   └── reranker.py           # DashScope 重排序 (qwen3-rerank)
 │   │   └── mock/                     # Mock 数据持久化
 │   │       ├── data.py               # 异步 JSON 文件存储（内存缓存 + 异步刷盘）
 │   │       └── seed.py               # 演示种子数据
@@ -97,7 +97,7 @@ da-zong-project/
 
 ### 风险审查
 - LLM 驱动的条款级风险审查（DeepSeek）
-- RAG 三阶段检索管线：BM25 关键词 + Chroma 语义 → RRF 融合 → qwen3-vl-rerank 精排
+- RAG 三阶段检索管线：BM25 关键词 + Chroma 语义 → RRF 融合 → qwen3-rerank 精排
 - SSE 流式输出审查进度，实时前端展示
 - 风险等级：高 / 中 / 低 / 无明显风险
 - 每条审查结果包含：风险类型、问题说明、修改建议、建议改写文本、RAG 证据来源
@@ -186,7 +186,7 @@ cp .env.example .env
 # 编辑 .env，填写 API Key：
 #   QWEN_API_KEY=<千问 DashScope API Key>
 #   QWEN_EMBEDDING_MODEL=text-embedding-v2
-#   QWEN_RANK_MODEL=qwen3-vl-rerank
+#   QWEN_RANK_MODEL=qwen3-rerank
 #   API_KEY=<DeepSeek API Key>
 #   BASE_URL=https://api.deepseek.com
 #   MODEL=<模型名称，如 deepseek-v4-flash>
@@ -241,7 +241,7 @@ APP_PORT=8000
 # 千问嵌入模型（DashScope）
 QWEN_API_KEY=<千问 API Key>
 QWEN_EMBEDDING_MODEL=<千问嵌入模型名称>
-QWEN_RANK_MODEL=qwen3-vl-rerank
+QWEN_RANK_MODEL=qwen3-rerank
 
 # Chat 对话模型（DeepSeek / OpenAI 兼容接口）
 API_KEY=<Chat API Key>
@@ -295,4 +295,4 @@ SSE_HEARTBEAT_SECONDS=15
 
 **性能优化（2026-06-22）：** MockDataStore 重写为异步内存缓存（AsyncMockDataStore），41 条条款审查从 230s 降至 51s（4.5x），进度实时可见。
 
-**RAG 检索管线升级（2026-06-23）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-vl-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 34 chunks。评测脚本见 `tests/test_rag_evaluation.py`。
+**RAG 检索管线升级（2026-06-23）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 34 chunks。评测脚本见 `tests/test_rag_evaluation.py`。

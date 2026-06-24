@@ -10,13 +10,14 @@
 
 | 模块 | 技术 |
 |---|---|
-| 前端 | Vue3 + Vite + Pinia + vue-router |
+| 前端 | Vue 3.5 + Vite 6 + Tailwind 3.4 + Pinia + vue-router 4 |
 | 后端 | Python 3.13 + FastAPI |
-| RAG 编排 | LangChain + LangChain-community |
+| RAG 编排 | LangChain + LangChain-community + rank-bm25 |
 | 向量数据库 | Chroma |
-| 嵌入模型 | 千问 DashScope |
+| 嵌入模型 | 千问 DashScope (text-embedding-v2) |
+| 重排序模型 | 千问 DashScope (qwen3-rerank) |
 | 对话模型 | DeepSeek（OpenAI 兼容接口） |
-| 流式输出 | SSE（后端 sse-starlette，前端 EventSource） |
+| 流式输出 | SSE（sse-starlette + EventSource） |
 | 文档解析 | python-docx, pypdf |
 | 前端包管理 | npm（pnpm 不可用时回退 npm） |
 | 后端包管理 | uv |
@@ -72,7 +73,8 @@ APP_PORT=8000
 
 # 千问嵌入模型（DashScope）
 QWEN_API_KEY=<千问 API Key>
-QWEN_EMBEDDING_MODEL=<千问嵌入模型>
+QWEN_EMBEDDING_MODEL=<千问嵌入模型名称>
+QWEN_RANK_MODEL=qwen3-rerank
 
 # Chat 对话模型（DeepSeek / OpenAI 兼容接口）
 API_KEY=<Chat API Key>
@@ -378,7 +380,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `5bc15f5` — fix: switch reranker to qwen3-vl-rerank, add real BM25 scores, expand eval KB（2026-06-23）
+- 最新提交: `5bc15f5` — fix: switch reranker to qwen3-rerank, add real BM25 scores, expand eval KB（2026-06-23）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -430,7 +432,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 - **将 `rag/engine.py` 拆分为 4 个模块：** `retrievers.py`（BM25 + Chroma 检索器）、`fusion.py`（RRF 融合）、`reranker.py`（DashScope TextReRank 重排序）、`engine.py`（管线协调器）
 - **双路检索：** BM25 稀疏检索（关键词匹配）+ Chroma 稠密检索（语义相似度），各召回 10 条
 - **RRF 融合：** k=60 Reciprocal Rank Fusion 去重合并双路结果
-- **DashScope 重排序：** `gte-rerank` 模型对融合候选集精排，截断 top_k=3
+- **DashScope 重排序：** `qwen3-rerank` 模型对融合候选集精排，截断 top_k=3
 - **向后兼容：** `retrieve()` 签名和返回格式不变，`review_service.py` 零改动
 - **优雅降级：** BM25/Chroma/Rerank 任一环节失败不影响审查，回退到可用结果
 - **Ragas 评估：** 12 条手写评测数据 + 对比脚本（Chroma-Only vs 升级后管线），计算 MRR/Hit@3
@@ -457,8 +459,8 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 **修复 1 — Reranker API 不可用：**
 - **根因**: `gte-rerank` 模型在 DashScope API 中不可用，12/12 评测样本触发降级
 - **修复**:
-  - `reranker.py`: 模型切换为 `qwen3-vl-rerank`，从 `settings.qwen_rank_model` 读取
-  - `config.py`: 新增 `qwen_rank_model` 配置项，默认值 `qwen3-vl-rerank`
+  - `reranker.py`: 模型切换为 `qwen3-rerank`，从 `settings.qwen_rank_model` 读取
+  - `config.py`: 新增 `qwen_rank_model` 配置项，默认值 `qwen3-rerank`
   - 降级日志改为输出异常详情，便于排查
 
 **修复 2 — BM25 分数全为零：**
@@ -495,7 +497,7 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 修改:
   backend/app/core/config.py         — 新增 qwen_rank_model
-  backend/app/rag/reranker.py        — gte-rerank → qwen3-vl-rerank
+  backend/app/rag/reranker.py        — gte-rerank → qwen3-rerank
   backend/app/rag/retrievers.py      — rank_bm25 直接调用，真实分数 + 中文分词
   backend/tests/eval_data.json       — 匹配 KB 实际内容的 reference
 新增:

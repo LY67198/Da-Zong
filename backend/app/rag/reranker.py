@@ -1,6 +1,6 @@
 """DashScope 重排序模块 — 对 RRF 融合后的候选集进行语义精排。
 
-使用 DashScope TextReRank API (qwen3-vl-rerank)，复用现有千问 API Key。
+使用 DashScope TextReRank API (qwen3-rerank)，复用现有千问 API Key。
 失败时优雅降级回退 Chroma 原始排序。
 """
 
@@ -20,7 +20,7 @@ logger = logging.getLogger("rag")
 class DashScopeReranker:
     """DashScope TextReRank API 封装 — 对候选文档列表进行语义重排序。
 
-    使用 qwen3-vl-rerank 模型，输入 query + 候选文档文本列表，
+    使用 qwen3-rerank 模型，输入 query + 候选文档文本列表，
     返回按 relevance_score 降序排列的候选子集。
     """
 
