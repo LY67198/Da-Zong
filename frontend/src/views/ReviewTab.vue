@@ -7,7 +7,8 @@
       <button
         v-if="!hasStarted"
         @click="startReview"
-        :disabled="starting"
+        :disabled="starting || !isAdmin"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
         class="px-5 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
       >
         {{ starting ? '启动中...' : '开始审查' }}
@@ -27,14 +28,17 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { useUserStore } from '../stores/user'
 import ReviewProgressBar from '../components/ReviewProgressBar.vue'
 import ClausePanel from '../components/ClausePanel.vue'
 import ReviewDetailPanel from '../components/ReviewDetailPanel.vue'
 
 const props = defineProps({ contractId: String })
 const store = useReviewStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const selected = ref(null)
 const starting = ref(false)
 const hasStarted = ref(false)
