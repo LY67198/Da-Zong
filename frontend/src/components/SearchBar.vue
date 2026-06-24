@@ -22,19 +22,34 @@
       <option value="其他">其他</option>
     </select>
     <router-link
+      v-if="isAdmin"
       to="/contracts/new"
       class="shrink-0 px-4 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors"
     >
       新建合同
     </router-link>
+    <button
+      v-else
+      disabled
+      title="仅管理员可操作"
+      class="shrink-0 px-4 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn opacity-50 cursor-not-allowed"
+    >
+      新建合同
+    </button>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useUserStore } from '../stores/user'
 import { PhMagnifyingGlass } from '@phosphor-icons/vue'
+
 defineProps({
   modelValue: String,
   commodityType: String,
 })
 defineEmits(['update:modelValue', 'update:commodityType'])
+
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 </script>
