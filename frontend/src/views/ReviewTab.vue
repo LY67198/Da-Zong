@@ -3,16 +3,30 @@
     <ReviewProgressBar />
 
     <div v-if="store.results.length === 0 && !store.isRunning" class="text-center py-10">
-      <p v-if="!hasStarted" class="text-text-secondary text-[14px] mb-4">尚未开始审查</p>
-      <button
-        v-if="!hasStarted"
-        @click="startReview"
-        :disabled="starting || !isAdmin"
-        :title="!isAdmin ? '仅管理员可操作' : ''"
-        class="px-5 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
-      >
-        {{ starting ? '启动中...' : '开始审查' }}
-      </button>
+      <!-- 审查失败：可重新审查 -->
+      <template v-if="contractFailed">
+        <p class="text-text-secondary text-[14px] mb-4">审查任务失败，可重新发起审查</p>
+        <button
+          @click="startReview"
+          :disabled="starting || !isAdmin"
+          :title="!isAdmin ? '仅管理员可操作' : ''"
+          class="px-5 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
+        >
+          {{ starting ? '启动中...' : '重新审查' }}
+        </button>
+      </template>
+      <!-- 尚未开始 -->
+      <template v-else-if="!hasStarted">
+        <p class="text-text-secondary text-[14px] mb-4">尚未开始审查</p>
+        <button
+          @click="startReview"
+          :disabled="starting || !isAdmin"
+          :title="!isAdmin ? '仅管理员可操作' : ''"
+          class="px-5 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
+        >
+          {{ starting ? '启动中...' : '开始审查' }}
+        </button>
+      </template>
       <p v-else class="text-text-placeholder text-[14px]">暂无审查数据</p>
     </div>
 
@@ -21,6 +35,18 @@
         <ClausePanel :selected-id="selected?.id" @select="selected = $event" />
       </div>
       <div class="flex-1">
+        <!-- 审查失败提示（有旧结果时显示） -->
+        <div v-if="contractFailed" class="mb-3 flex items-center justify-between p-3 bg-amber-50 border border-amber-200 rounded-lg">
+          <span class="text-[13px] text-amber-700">审查任务失败，可重新发起审查</span>
+          <button
+            @click="startReview"
+            :disabled="starting || !isAdmin"
+            :title="!isAdmin ? '仅管理员可操作' : ''"
+            class="px-3 py-1.5 text-[12px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
+          >
+            {{ starting ? '启动中...' : '重新审查' }}
+          </button>
+        </div>
         <ReviewDetailPanel :result="selected" />
       </div>
     </div>
@@ -30,6 +56,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useReviewStore } from '../stores/review'
+import { useContractsStore } from '../stores/contracts'
 import { useUserStore } from '../stores/user'
 import ReviewProgressBar from '../components/ReviewProgressBar.vue'
 import ClausePanel from '../components/ClausePanel.vue'
@@ -37,8 +64,10 @@ import ReviewDetailPanel from '../components/ReviewDetailPanel.vue'
 
 const props = defineProps({ contractId: String })
 const store = useReviewStore()
+const contractsStore = useContractsStore()
 const userStore = useUserStore()
 const isAdmin = computed(() => userStore.currentUser.role === '管理员')
+const contractFailed = computed(() => contractsStore.current?.status === '审查失败')
 const selected = ref(null)
 const starting = ref(false)
 const hasStarted = ref(false)
