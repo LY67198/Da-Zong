@@ -109,7 +109,16 @@ export const useReviewStore = defineStore('review', () => {
 
   async function fetchResults(cid) {
     try {
-      results.value = await api.getReviewResults(cid || contractId)
+      const data = await api.getReviewResults(cid || contractId)
+      results.value = data
+      // 无审查数据时重置 store，避免残留上一个合同的状态
+      if (data.length === 0) {
+        currentTask.value = null
+        progress.value = { completed: 0, total: 0 }
+        statusMessage.value = ''
+        isRunning.value = false
+        contractId = null
+      }
     } catch {
       // keep existing partial results
     }

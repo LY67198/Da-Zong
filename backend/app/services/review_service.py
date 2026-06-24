@@ -749,8 +749,8 @@ async def run_review_task(task_id: str) -> None:
                 risks.sort(key=lambda r: risk_order.get(r["risk_level"], 99))
                 primary = risks[0]
 
-                # ── 生成证据和清单 ──
-                evidence = _build_evidence(rag_results)
+                # ── 生成证据和清单（无明显风险时不附带 RAG 来源）──
+                evidence = [] if primary["risk_level"] == RiskLevel.NONE else _build_evidence(rag_results)
                 role_checklist = _build_role_checklist(clause["clause_type"], risks)
 
                 # ── 持久化审查结果 ──

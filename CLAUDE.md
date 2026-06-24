@@ -667,6 +667,16 @@ sse_manager = SSEManager()
 - **`KnowledgeSourceType`**: 新增 `行业指引`、`标准`（KD-0012/KD-0013）
 - **合同数据**: `化工` → `化工品`、`购销合同` → `销售合同`（对齐已有 enum 值）
 
+### 无明显风险条款不再附带 RAG 证据（2026-06-24）
+- **根因**: `_build_evidence` 对所有条款无条件执行，无明显风险条款也附带 RAG 来源
+- **修复**: `review_service.py:752` — `risk_level == "无明显风险"` 时 `evidence = []`
+- 减少前端噪音，审查人员只看到有风险条款的证据来源
+
+### 切换合同时审查状态残留（2026-06-24）
+- **根因**: `stores/review.js:fetchResults` 只更新 `results`，不重置 `progress`/`statusMessage`/`currentTask`
+- **表现**: 从已审查合同切换到未审查合同时，进度条仍显示旧合同的风险统计和 100%
+- **修复**: `fetchResults` 返回空结果时重置全部 store 状态，进度条不再显示
+
 ### 涉及文件
 ```
 修改:
@@ -676,4 +686,6 @@ sse_manager = SSEManager()
   backend/mock/contracts.json              — 2→6 份合同
   backend/mock/clauses.json                — 79→369 条条款
   backend/mock/knowledge_documents.json    — chunk_count -1→真实值
+  backend/app/services/review_service.py   — 无明显风险条款不附带 RAG 证据
+  frontend/src/stores/review.js            — 切换合同时重置审查状态
 ```
