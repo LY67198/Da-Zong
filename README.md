@@ -24,7 +24,7 @@
 da-zong-project/
 ├── README.md
 ├── CLAUDE.md                         # AI 开发上下文与约束
-├── pyproject.toml                    # 根配置
+├── AGENT.MD                          # 开发代理约束
 ├── .venv/                            # 根虚拟环境（IDE 勿选）
 │
 ├── backend/                          # 后端项目目录

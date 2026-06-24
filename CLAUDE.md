@@ -600,50 +600,15 @@ class ContractCreate(BaseModel):
 sse_manager = SSEManager()
 ```
 
-## 进行中的工作（未提交）
+## 项目清理（2026-06-24）
 
-### Reranker 模型切换 ✅ 已提交 (b2b8cd4)
+清理废弃文件和目录，不影响项目运行：
 
-`qwen3-vl-rerank` → `qwen3-rerank`（纯文本专用模型），评测提升明显：
-- MRR: 0.605 → 0.708, Hit@3: 7/12 → 11/12
-- 修改文件: `config.py`, `reranker.py`, `CLAUDE.md`, `README.md`
-
-### Ragas 评估框架改造 ✅ 已提交 (55f2415)
-
-**目标：** 用 Ragas `context_precision` + `context_recall` 替代子串匹配 MRR/Hit@3。
-
-**已完成：**
-- `tests/eval_data.json` — 新增 `ground_truth` 字段（完整答案文本）
-- `tests/test_rag_evaluation.py` — 重写为 Ragas 评测脚本
-  - 自动初始化 RAG 引擎（不再依赖 FastAPI lifespan）
-  - 使用旧版 `ragas.metrics._context_precision.ContextPrecision`（兼容 `evaluate()`）
-  - 同时保留简化 MRR/Hit@3 作为补充参考
-- `pyproject.toml` / `uv.lock` — 新增 `langchain-google-vertexai` 依赖（解决 Ragas 0.4.3 导入兼容性）
-
-**Bug 修复 (55f2415)：**
-- `ContextRecall` 返回 `nan` — 根因：`llm_factory(model_args={"max_tokens": 4096})` 与 `InstructorAdapter.create_llm()` 内部硬编码的 `model_args=InstructorModelArgs()` 冲突，自定义配置未生效
-- 修复：`_create_judge_llm()` 直接用 `instructor.from_openai(client)` + `InstructorLLM(model_args=InstructorModelArgs(max_tokens=4096))` 绕过 `llm_factory`
-- 评测从短 `reference` 切换为完整 `ground_truth`
-
-**评测结果（12 样本 / 34 chunks）：**
-
-| 指标 | Chroma-Only | Upgraded | 改善 |
-|---|---|---|---|
-| context_precision | 0.5000 | 1.0000 | +0.5000 |
-| context_recall | 0.5000 | 0.5000 | — |
-| MRR (简化) | 0.569 | 0.708 | +0.139 |
-| Hit@3 (简化) | 8/12 | 11/12 | +3 |
-
-- 设计文档: `docs/superpowers/specs/2026-06-24-ragas-eval-fix-design.md`
-
-**待处理文件：**
-```
-modified:   CLAUDE.md
-modified:   backend/mock/*.json (6 个)
-modified:   backend/pyproject.toml
-modified:   backend/uv.lock
-modified:   backend/tests/eval_data.json
-modified:   backend/tests/test_reranker.py
-modified:   backend/uv.lock
-untracked:  AGENT.MD
-```
+**删除项：**
+- 根目录 `main.py`、`pyproject.toml`、`uv.lock` — 冗余桩代码和配置，真正入口在 `backend/`
+- `backend/app/review/` — 空目录，审查逻辑在 `services/review_service.py`
+- `backend/da_zong_backend.egg-info/` — pip 安装残留
+- `backend/storage/` — 废弃 Chroma 路径（实际路径为 `backend/chroma/`）
+- `ANGENT.md` — 历史拼写错误遗留，正版为 `AGENT.MD`
+- `frontend/dist/` — 构建产物，随时可重新生成
+- 全部 `__pycache__/`、`.pytest_cache/`、`.superpowers/brainstorm/`、`.agents/` — 缓存和旧会话数据
