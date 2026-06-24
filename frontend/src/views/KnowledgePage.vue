@@ -13,7 +13,9 @@
       </div>
       <button
         @click="showCreateModal = true"
-        class="px-4 py-2 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors whitespace-nowrap"
+        :disabled="!isAdmin"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
+        class="px-4 py-2 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors whitespace-nowrap disabled:opacity-50"
       >
         + 创建文档
       </button>
@@ -56,6 +58,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useKnowledgeStore } from '../stores/knowledge'
+import { useUserStore } from '../stores/user'
 import KnowledgeDocCard from '../components/KnowledgeDocCard.vue'
 import CreateDocModal from '../components/CreateDocModal.vue'
 import DocDetailModal from '../components/DocDetailModal.vue'
@@ -63,6 +66,8 @@ import SkeletonCard from '../components/SkeletonCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 
 const store = useKnowledgeStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const searchQuery = ref('')
 const showCreateModal = ref(false)
 const detailDoc = ref(null)
