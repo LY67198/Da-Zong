@@ -27,9 +27,13 @@
 
     <!-- 删除按钮 — hover 时显示 -->
     <button
-      @click.prevent="showConfirm = true"
-      class="absolute top-2 right-2 w-7 h-7 rounded-btn text-text-placeholder hover:text-risk-high hover:bg-risk-high/10 transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center"
-      title="删除合同"
+      @click.prevent="isAdmin && (showConfirm = true)"
+      :disabled="!isAdmin"
+      :class="[
+        'absolute top-2 right-2 w-7 h-7 rounded-btn transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center',
+        isAdmin ? 'text-text-placeholder hover:text-risk-high hover:bg-risk-high/10 cursor-pointer' : 'text-text-placeholder/30 cursor-not-allowed'
+      ]"
+      :title="isAdmin ? '删除合同' : '仅管理员可操作'"
     >
       <PhX :size="14" />
     </button>
@@ -76,11 +80,14 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useContractsStore } from '../stores/contracts'
+import { useUserStore } from '../stores/user'
 import { PhX } from '@phosphor-icons/vue'
 import Toast from './Toast.vue'
 
 const props = defineProps({ contract: Object })
 const contractsStore = useContractsStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const showConfirm = ref(false)
 const deleting = ref(false)
 const toastMsg = ref('')

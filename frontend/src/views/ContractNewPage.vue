@@ -68,7 +68,8 @@
         <div class="flex items-center gap-3 pt-2">
           <button
             type="submit"
-            :disabled="submitting"
+            :disabled="submitting || !isAdmin"
+            :title="!isAdmin ? '仅管理员可操作' : ''"
             class="px-6 py-2.5 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50"
           >
             {{ submitting ? '创建中...' : '创建合同' }}
@@ -85,14 +86,17 @@
 </template>
 
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useContractsStore } from '../stores/contracts'
+import { useUserStore } from '../stores/user'
 import Toast from '../components/Toast.vue'
 import { PhCaretLeft } from '@phosphor-icons/vue'
 
 const router = useRouter()
 const store = useContractsStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 
 const form = reactive({
   title: '',

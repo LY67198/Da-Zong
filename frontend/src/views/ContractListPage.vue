@@ -21,7 +21,8 @@
     <!-- 空列表 -->
     <EmptyState v-else-if="filteredList.length === 0" title="暂无合同" description="创建第一份合同开始审查">
       <template #action>
-        <router-link to="/contracts/new" class="px-4 py-2 text-[14px] bg-accent text-white rounded-btn">新建合同</router-link>
+        <router-link v-if="isAdmin" to="/contracts/new" class="px-4 py-2 text-[14px] bg-accent text-white rounded-btn">新建合同</router-link>
+        <button v-else disabled :title="'仅管理员可操作'" class="px-4 py-2 text-[14px] bg-accent text-white rounded-btn opacity-50 cursor-not-allowed">新建合同</button>
       </template>
     </EmptyState>
 
@@ -35,12 +36,15 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useContractsStore } from '../stores/contracts'
+import { useUserStore } from '../stores/user'
 import SearchBar from '../components/SearchBar.vue'
 import ContractCard from '../components/ContractCard.vue'
 import SkeletonCard from '../components/SkeletonCard.vue'
 import EmptyState from '../components/EmptyState.vue'
 
 const store = useContractsStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const searchQuery = ref('')
 const commodityFilter = ref('')
 
