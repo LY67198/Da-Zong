@@ -360,8 +360,8 @@ backend/
   mock/
     contracts.json          — 6 份合同（覆盖 6 品类，状态"已解析"）
     clauses.json            — 369 条条款
-    review_tasks.json       — 空（重新发起审查即生成）
-    review_results.json     — 空（重新发起审查即生成）
+    review_tasks.json       — 含审查任务记录（运行时生成，清空后重新审查即重新生成）
+    review_results.json     — 含审查结果记录（运行时生成，清空后重新审查即重新生成）
     checklists.json         — 空（重新发起审查即生成）
     audit_logs.json         — 68 条审计记录（只追加，不修改不删除）
     report_tasks.json       — 空
@@ -392,7 +392,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `583a349` — feat: restrict SearchBar "新建合同" button to admin only（2026-06-24）
+- 最新提交: `c6d5618` — fix: prevent ensure endpoint from auto-creating review tasks（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -703,6 +703,23 @@ sse_manager = SSEManager()
   backend/app/services/review_service.py   — 无明显风险不附带 RAG 证据；SSE 推送 role_checklist
   frontend/src/stores/review.js            — 切换合同重置状态；resumeIfRunning SSE 恢复；role_checklist 解析
   frontend/src/views/ReviewTab.vue         — onMounted resumeIfRunning 替代 fetchResults
+```
+
+### ensure 端点自动创建任务导致审查数据丢失 + 自动审查（2026-06-24）
+
+**两个 Bug 同一根因：`ensure_review_task` 在没有活跃任务时自动创建新任务。**
+
+- **Bug 1 — 已审查合同退出后记录丢失**:
+  - **根因**: `ensure_review_task` 找不到活跃任务（已完成的不算活跃）→ 创建新任务 → `create_review_task` 先删除所有旧审查结果 → 数据丢失
+  - **修复**: `api/review.py:63-64` — `ensure` 不再创建新任务，返回 404
+- **Bug 2 — 切换 Tab 自动触发审查**:
+  - **根因**: `ReviewTab.onMounted` → `resumeIfRunning` → `ensure` 自动创建任务并启动审查
+  - **修复**: 同上，`ensure` 返回 404 后前端 `resumeIfRunning` 捕获错误，只调 `fetchResults` 加载已有数据
+
+**涉及文件：**
+```
+修改:
+  backend/app/api/review.py  — ensure 端点去掉自动创建逻辑，返回 404
 ```
 
 ### 角色权限控制（2026-06-24）
