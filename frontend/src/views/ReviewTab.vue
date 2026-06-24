@@ -51,7 +51,8 @@ async function startReview() {
 
 onMounted(async () => {
   try {
-    await store.fetchResults(props.contractId)
+    // 尝试恢复进行中的审查 SSE 连接并拉取最新结果
+    await store.resumeIfRunning(props.contractId)
     if (store.results.length > 0) hasStarted.value = true
   } catch { /* no results yet */ }
 })

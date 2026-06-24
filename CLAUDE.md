@@ -677,6 +677,20 @@ sse_manager = SSEManager()
 - **表现**: 从已审查合同切换到未审查合同时，进度条仍显示旧合同的风险统计和 100%
 - **修复**: `fetchResults` 返回空结果时重置全部 store 状态，进度条不再显示
 
+### SSE 断线后页面切换回来进度卡住（2026-06-24）
+- **根因**: `ReviewTab.vue` 离开时 `stopSSE()` 关闭连接，回来时只调 REST `fetchResults`，不重连 SSE
+- **表现**: 审查中途切到其他 Tab 再回来，进度条不再更新，停在旧的百分比
+- **修复**:
+  - `stores/review.js`: 新增 `resumeIfRunning()` — 通过 ensure 端点检查活跃任务，运行中则重连 SSE；提取 `_createSSECallbacks()` 消除重复
+  - `ReviewTab.vue`: `onMounted` 改为调 `resumeIfRunning` 而非仅 `fetchResults`
+
+### SSE 实时推送缺少 role_checklist 导致角色过滤失效（2026-06-24）
+- **根因**: SSE `clause_completed` 事件只传了 `compliance_basis`，没传 `role_checklist`
+- **表现**: 审查中 `ClausePanel` 按角色过滤时 `r.role_checklist?.[roleKey]` → `undefined`，全部条款被过滤隐藏；审查结束后 `fetchResults` 重新拉取完整数据才突然全部出现
+- **修复**:
+  - `review_service.py:809`: SSE `clause_completed` 新增 `role_checklist` 字段
+  - `stores/review.js:onClauseCompleted`: 解析结果对象时包含 `role_checklist`
+
 ### 涉及文件
 ```
 修改:
@@ -686,6 +700,7 @@ sse_manager = SSEManager()
   backend/mock/contracts.json              — 2→6 份合同
   backend/mock/clauses.json                — 79→369 条条款
   backend/mock/knowledge_documents.json    — chunk_count -1→真实值
-  backend/app/services/review_service.py   — 无明显风险条款不附带 RAG 证据
-  frontend/src/stores/review.js            — 切换合同时重置审查状态
+  backend/app/services/review_service.py   — 无明显风险不附带 RAG 证据；SSE 推送 role_checklist
+  frontend/src/stores/review.js            — 切换合同重置状态；resumeIfRunning SSE 恢复；role_checklist 解析
+  frontend/src/views/ReviewTab.vue         — onMounted resumeIfRunning 替代 fetchResults
 ```

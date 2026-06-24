@@ -806,6 +806,7 @@ async def run_review_task(task_id: str) -> None:
                     "suggestion": primary["suggestion"],
                     "suggested_text": primary["suggested_text"],
                     "compliance_basis": [e.model_dump(mode="json") for e in evidence],
+                    "role_checklist": role_checklist.model_dump(mode="json"),
                 })
 
         # 并发执行所有条款

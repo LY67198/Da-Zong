@@ -298,3 +298,5 @@ SSE_HEARTBEAT_SECONDS=15
 **RAG 检索管线升级（2026-06-24）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 68 chunks（13 份文档，覆盖合规监管、合同法律、质量标准、支付结算、定价风控、担保违约、交付运输、仓单管理、风险全周期等 10 大领域）。
 
 **Ragas 评估体系（2026-06-24）：** context_precision + context_recall 双指标评估，直接构造 `InstructorLLM(max_tokens=4096)` 修复长文本结构化输出截断 Bug。评测脚本 `tests/test_rag_evaluation.py` 每次运行后自动输出结果文档 `tests/ragas_results_latest.md`。
+
+**SSE 弹性和角色过滤修复（2026-06-24）：** 新增 `resumeIfRunning` 机制，审查中切换页面回来自动重连 SSE；修复 SSE 推送缺少 `role_checklist` 导致实时角色过滤失效（条款直到审查结束才出现）；无明显风险条款不再附带 RAG 证据来源，减少噪音。

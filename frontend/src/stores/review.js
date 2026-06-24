@@ -12,33 +12,10 @@ export const useReviewStore = defineStore('review', () => {
   let sseConnection = null
   let contractId = null
 
-  async function startReview(cid) {
-    contractId = cid
-    // 使用 ensure 端点：如果已有活跃任务则复用，否则创建新任务
-    try {
-      currentTask.value = await api.ensureReviewTask(contractId)
-    } catch {
-      // ensure 端点不可用时回退到普通创建
-      try {
-        currentTask.value = await api.createReviewTask(contractId)
-      } catch (e) {
-        // 409 表示已有活跃任务，尝试从现有状态恢复
-        if (e.status === 409) {
-          statusMessage.value = '该合同已有审查任务在进行中'
-          isRunning.value = false
-          return
-        }
-        throw e
-      }
-    }
-    results.value = []
-    progress.value = { completed: 0, total: 0 }
-    statusMessage.value = '正在连接...'
-    isRunning.value = true
-
-    sseConnection = subscribeToReviewEvents(currentTask.value.id, {
+  // ── 共享 SSE 回调（startReview / resumeIfRunning 共用）──
+  function _createSSECallbacks(taskId) {
+    return {
       onStateSync(data) {
-        // 服务器发送的完整状态同步（首次连接或重连时）
         progress.value = {
           completed: data.completed_clauses,
           total: data.total_clauses,
@@ -67,9 +44,7 @@ export const useReviewStore = defineStore('review', () => {
         statusMessage.value = `正在审查第 ${data.clause_no} 条 — ${data.clause_type}`
       },
       onClauseCompleted(data) {
-        // data = { clause_id, clause_no, review_result_id, risk_level, risk_type, issue_summary, suggestion, compliance_basis }
         statusMessage.value = `已完成 ${progress.value.completed} / ${progress.value.total} 条款`
-        // 避免 state_sync 已加载的数据被重复追加
         const exists = results.value.find(r => r.id === data.review_result_id)
         if (!exists) {
           results.value.push({
@@ -81,6 +56,7 @@ export const useReviewStore = defineStore('review', () => {
             suggestion: data.suggestion,
             suggested_text: data.suggested_text || '',
             compliance_basis: data.compliance_basis || [],
+            role_checklist: data.role_checklist || {},
             need_human_review: data.risk_level === '高' || data.risk_level === '中',
             human_status: null,
           })
@@ -89,9 +65,7 @@ export const useReviewStore = defineStore('review', () => {
       onTaskCompleted(data) {
         isRunning.value = false
         statusMessage.value = '审查完成，正在加载结果...'
-        // data = { task_id, contract_id, high_risk_count, medium_risk_count, low_risk_count }
         currentTask.value = { ...currentTask.value, ...data }
-        // 拉取完整审查结果替换 SSE 轻量数据
         fetchResults(data.contract_id || contractId).then(() => {
           statusMessage.value = `审查完成 — ${data.high_risk_count} 高风险, ${data.medium_risk_count} 中风险, ${data.low_risk_count} 低风险`
         })
@@ -102,16 +76,70 @@ export const useReviewStore = defineStore('review', () => {
       },
       onError(err) {
         statusMessage.value = `连接中断: ${err || '未知错误'}`
-        // 不再把 isRunning 设为 false，让 EventSource 自动重连
       },
-    })
+    }
+  }
+
+  async function startReview(cid) {
+    contractId = cid
+    try {
+      currentTask.value = await api.ensureReviewTask(contractId)
+    } catch {
+      try {
+        currentTask.value = await api.createReviewTask(contractId)
+      } catch (e) {
+        if (e.status === 409) {
+          statusMessage.value = '该合同已有审查任务在进行中'
+          isRunning.value = false
+          return
+        }
+        throw e
+      }
+    }
+    results.value = []
+    progress.value = { completed: 0, total: 0 }
+    statusMessage.value = '正在连接...'
+    isRunning.value = true
+
+    sseConnection = subscribeToReviewEvents(currentTask.value.id, _createSSECallbacks())
+  }
+
+  // ── 页面切换回来后恢复 SSE 连接 ──
+  async function resumeIfRunning(cid) {
+    // 先关闭旧连接（如果有）
+    if (sseConnection) { sseConnection.close(); sseConnection = null }
+    contractId = cid
+    try {
+      const task = await api.ensureReviewTask(cid)
+      currentTask.value = task
+      // 先拉取最新已持久化的结果
+      await fetchResults(cid)
+      if (task.status === '审查中' || task.status === '待处理') {
+        isRunning.value = true
+        progress.value = {
+          completed: task.completed_clauses || 0,
+          total: task.total_clauses || 0,
+        }
+        statusMessage.value = `审查中 ${progress.value.completed} / ${progress.value.total} — ${task.high_risk_count || 0} 高风险, ${task.medium_risk_count || 0} 中风险`
+        sseConnection = subscribeToReviewEvents(task.id, _createSSECallbacks())
+      } else if (task.status === '已完成') {
+        isRunning.value = false
+        progress.value = { completed: task.total_clauses, total: task.total_clauses }
+        statusMessage.value = `审查完成 — ${task.high_risk_count} 高风险, ${task.medium_risk_count} 中风险, ${task.low_risk_count} 低风险`
+      } else {
+        // 失败等其他状态：只展示已持久化结果
+        isRunning.value = false
+      }
+    } catch {
+      // 无活跃任务，只拉取已有结果
+      await fetchResults(cid)
+    }
   }
 
   async function fetchResults(cid) {
     try {
       const data = await api.getReviewResults(cid || contractId)
       results.value = data
-      // 无审查数据时重置 store，避免残留上一个合同的状态
       if (data.length === 0) {
         currentTask.value = null
         progress.value = { completed: 0, total: 0 }
@@ -136,5 +164,5 @@ export const useReviewStore = defineStore('review', () => {
     isRunning.value = false
   }
 
-  return { currentTask, results, progress, isRunning, statusMessage, startReview, fetchResults, updateResult, stopSSE }
+  return { currentTask, results, progress, isRunning, statusMessage, startReview, resumeIfRunning, fetchResults, updateResult, stopSSE }
 })
