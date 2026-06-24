@@ -3,7 +3,8 @@
     <div class="flex items-center gap-3 mb-4">
       <button
         @click="generateReport('md')"
-        :disabled="generating"
+        :disabled="generating || !isAdmin"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
         class="px-4 py-2 text-[14px] font-medium bg-accent text-white rounded-btn hover:bg-accent-hover transition-colors disabled:opacity-50 flex items-center gap-2"
       >
         <PhFileText :size="16" />
@@ -11,7 +12,8 @@
       </button>
       <button
         @click="generateReport('docx')"
-        :disabled="generating"
+        :disabled="generating || !isAdmin"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
         class="px-4 py-2 text-[14px] font-medium border border-accent text-accent rounded-btn hover:bg-accent/5 transition-colors disabled:opacity-50 flex items-center gap-2"
       >
         <PhFileDoc :size="16" />
@@ -46,6 +48,7 @@ import { PhFileText, PhFileDoc } from '@phosphor-icons/vue'
 const props = defineProps({ contractId: String })
 const store = useReportsStore()
 const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const generating = ref(false)
 const toastMsg = ref('')
 const toastType = ref('info')
