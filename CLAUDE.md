@@ -392,7 +392,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `6b73d26` — chore: remove unused files and update docs（2026-06-24）
+- 最新提交: `cc0906b` — feat: restrict knowledge upload/index/delete to admin only（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -703,4 +703,29 @@ sse_manager = SSEManager()
   backend/app/services/review_service.py   — 无明显风险不附带 RAG 证据；SSE 推送 role_checklist
   frontend/src/stores/review.js            — 切换合同重置状态；resumeIfRunning SSE 恢复；role_checklist 解析
   frontend/src/views/ReviewTab.vue         — onMounted resumeIfRunning 替代 fetchResults
+```
+
+### 角色权限控制（2026-06-24）
+
+**简化审查流程权限模型：管理员发起审查 + 导出报告，角色用户只管核验。**
+
+| 操作 | 管理员 | 法务/采购/财务 |
+|---|---|---|
+| 发起审查 | ✅ | 灰掉 + tooltip "仅管理员可操作" |
+| 查看审查结果 | ✅ 全部条款 | ✅ 仅自己角色的条款 |
+| 确认/误报/备注 | ✅ | ✅ 仅自己角色的条款 |
+| 导出报告 | ✅ | 灰掉 + tooltip "仅管理员可操作" |
+| 知识库创建/删除 | ✅ | 灰掉 + tooltip "仅管理员可操作" |
+| 知识库查看/下载 | ✅ | ✅ |
+
+- **设计文档**: `docs/superpowers/specs/2026-06-24-role-based-permission-design.md`
+- **实现计划**: `docs/superpowers/plans/2026-06-24-role-based-permission.md`
+
+**涉及文件：**
+```
+修改:
+  frontend/src/views/ReviewTab.vue          — "开始审查"按钮非管理员禁用
+  frontend/src/views/ReportsTab.vue         — "生成报告"按钮非管理员禁用
+  frontend/src/views/KnowledgePage.vue      — "+ 创建文档"按钮非管理员禁用
+  frontend/src/components/KnowledgeDocCard.vue — 上传/索引/删除按钮非管理员禁用
 ```
