@@ -392,7 +392,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `cc0906b` — feat: restrict knowledge upload/index/delete to admin only（2026-06-24）
+- 最新提交: `92c4938` — feat: restrict contract create/delete to admin only（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -728,4 +728,7 @@ sse_manager = SSEManager()
   frontend/src/views/ReportsTab.vue         — "生成报告"按钮非管理员禁用
   frontend/src/views/KnowledgePage.vue      — "+ 创建文档"按钮非管理员禁用
   frontend/src/components/KnowledgeDocCard.vue — 上传/索引/删除按钮非管理员禁用
+  frontend/src/views/ContractListPage.vue   — "新建合同"按钮非管理员禁用
+  frontend/src/views/ContractNewPage.vue    — "创建合同"提交按钮非管理员禁用
+  frontend/src/components/ContractCard.vue  — "删除合同"按钮非管理员禁用
 ```
