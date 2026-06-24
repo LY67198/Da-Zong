@@ -47,11 +47,12 @@ class TestDashScopeReranker:
         assert len(result) == 2
         assert result == candidates
 
-    def test_api_failure_fallback(self):
+    def test_api_failure_fallback(self, monkeypatch):
         """API 调用失败时回退到截断 top_n。"""
+        # 清空 API Key 确保调用必定失败
+        monkeypatch.setattr("app.rag.reranker.settings.qwen_api_key", "")
         reranker = DashScopeReranker()
         candidates = [make_hit(f"c{i}") for i in range(10)]
-        # 不设置真实 API key，调用会失败
         result = reranker.rerank("查询", candidates, top_n=3)
         assert len(result) == 3
         # 截断取前 3 条

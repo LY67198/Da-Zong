@@ -10,6 +10,8 @@ class KnowledgeSourceType(str, Enum):
     REGULATION = "法规"
     ENTERPRISE = "企业合同知识库"
     INDUSTRY_CASE = "行业案例"
+    INDUSTRY_GUIDE = "行业指引"
+    STANDARD = "标准"
 
 
 class KnowledgeDocumentCreate(BaseModel):

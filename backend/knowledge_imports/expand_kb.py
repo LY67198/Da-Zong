@@ -1,4 +1,4 @@
-"""知识库扩充脚本 — 生成 6 份文档并索引到 Chroma，更新评测数据。"""
+"""知识库扩充脚本 — 生成 10 份文档并索引到 Chroma，更新评测数据。"""
 
 import json, logging, sys
 from pathlib import Path
@@ -423,16 +423,58 @@ HRB400E螺纹钢应符合以下技术要求：
 ]
 
 
+def _load_extra_docs():
+    """从 knowledge_imports/ 目录加载额外 TXT 知识文档。"""
+    kb_dir = Path(__file__).resolve().parent
+    extra = []
+
+    # (doc_id, title, filename, source_type, scope)
+    files = [
+        ("KD-0010", '国资委"十不准"贸易合规解读与实操指南',
+         "国资委十不准贸易合规解读与实操指南", "法规",
+         "国资委74号文全条款解读与国企合规应对"),
+        ("KD-0011", "国内贸易交易指引（2026）核心审查要点",
+         "国内贸易交易指引2026核心要点", "法规",
+         "商务部指导17家行业协会联合发布的贸易交易标准指引"),
+        ("KD-0012", "大宗商品贸易仓单管理与货权风险防控实务",
+         "大宗商品贸易仓单管理与货权风险防控实务", "行业指引",
+         "民法典仓单制度+GB/T 30332-2024+真实案例"),
+        ("KD-0013", "大宗商品合同风险全生命周期管理规范",
+         "大宗商品合同风险全生命周期管理规范", "标准",
+         "T/GXDSL 233-2025风险评估五阶段矩阵"),
+    ]
+
+    for doc_id, title, fname, source_type, scope in files:
+        fpath = kb_dir / (fname + ".txt")
+        if not fpath.exists():
+            print(f"  ⚠ {fname} 未找到，跳过")
+            continue
+        raw = fpath.read_text(encoding="utf-8")
+        extra.append({
+            "id": doc_id,
+            "title": title,
+            "source_type": source_type,
+            "effective_date": "2025-01-01",
+            "scope": scope,
+            "raw_text": raw,
+        })
+
+    return extra
+
+
 def index_new_documents():
-    """将 6 份新文档索引到 RAG 引擎。"""
+    """将所有知识文档索引到 RAG 引擎。"""
     from app.rag.engine import rag_engine
+
+    # 合并硬编码文档 + 基于 TXT 文件的额外文档
+    all_docs = list(NEW_DOCS) + _load_extra_docs()
 
     if not rag_engine.is_ready:
         rag_engine.initialize()
 
     print(f"当前 Chroma chunks: {len(rag_engine._vector_store.get().get('ids', []))}")
 
-    for doc in NEW_DOCS:
+    for doc in all_docs:
         # 检查是否已索引
         existing = rag_engine._vector_store.get()
         already_indexed = False
@@ -465,7 +507,7 @@ def index_new_documents():
     final_count = len(final.get("ids", [])) if final else 0
     print(f"\n索引后 Chroma chunks: {final_count}")
 
-    # 输出各文档 chunk 分布
+    # 输出各文档 chunk 分布，并汇总 chunk_count
     from collections import Counter
     doc_counts = Counter(
         m.get("document_id", "?") for m in (final.get("metadatas") or [])
@@ -477,6 +519,59 @@ def index_new_documents():
             if m.get("document_id") == doc_id
         ]
         print(f"  {doc_id}: {cnt} chunks — {titles[0][:70]}")
+
+    # ── 同步到 knowledge_documents.json（前端可见），传入真实 chunk_count ──
+    _sync_to_mock_store(all_docs, doc_counts=dict(doc_counts))
+
+
+def _sync_to_mock_store(all_docs: list, doc_counts: dict = None):
+    """将文档元数据写入 mock/knowledge_documents.json，使前端知识库页面可见。
+
+    Args:
+        all_docs: 文档元数据列表
+        doc_counts: {doc_id: chunk_count} 从 Chroma 统计的真实分块数
+    """
+    import time
+
+    if doc_counts is None:
+        doc_counts = {}
+
+    kb_path = MOCK_DIR / "knowledge_documents.json"
+    if kb_path.exists():
+        existing = json.loads(kb_path.read_text(encoding="utf-8"))
+    else:
+        existing = []
+
+    existing_ids = {d["id"] for d in existing}
+    updated = list(existing)
+
+    for doc in all_docs:
+        chunk_count = doc_counts.get(doc["id"], 0)
+        entry = {
+            "id": doc["id"],
+            "title": doc["title"],
+            "source_type": doc["source_type"],
+            "effective_date": doc.get("effective_date", "2025-01-01"),
+            "scope": doc.get("scope", ""),
+            "raw_text": doc["raw_text"],
+            "indexed": True,
+            "chunk_count": chunk_count,
+            "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+            "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }
+        if doc["id"] in existing_ids:
+            # 更新已存在的文档
+            for i, d in enumerate(updated):
+                if d["id"] == doc["id"]:
+                    updated[i] = entry
+                    break
+            print(f"  {doc['id']} 已更新到 knowledge_documents.json")
+        else:
+            updated.append(entry)
+            print(f"  {doc['id']} 已写入 knowledge_documents.json")
+
+    kb_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nknowledge_documents.json 共 {len(updated)} 条记录")
 
 
 if __name__ == "__main__":

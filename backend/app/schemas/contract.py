@@ -11,6 +11,8 @@ class CommodityType(str, Enum):
     STEEL = "钢材"
     NONFERROUS = "有色金属"
     CHEMICAL = "化工品"
+    IRON_ORE = "铁矿"
+    AGRICULTURAL = "农产品"
     OTHER = "其他"
 
 

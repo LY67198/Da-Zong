@@ -975,5 +975,95 @@
     "created_at": "2026-06-23T12:00:40.681258",
     "id": "audit_logs-9817A8EC",
     "updated_at": "2026-06-23T12:00:40.681280"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-20C212E2",
+    "contract_id": "contracts-20C212E2",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T12:32:06.496973",
+    "id": "audit_logs-BD4F11B9",
+    "updated_at": "2026-06-23T12:32:06.497019"
+  },
+  {
+    "event_type": "contract_deleted",
+    "entity_type": "contract",
+    "entity_id": "contracts-2AF03C17",
+    "contract_id": "contracts-2AF03C17",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": null,
+    "note": null,
+    "created_at": "2026-06-23T12:32:08.457242",
+    "id": "audit_logs-CC3962CE",
+    "updated_at": "2026-06-23T12:32:08.457279"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-C2322F61",
+    "contract_id": "contracts-E813D8C8",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 38
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:32:41.211038",
+    "id": "audit_logs-251AC0EF",
+    "updated_at": "2026-06-23T12:32:41.211044"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-C2322F61",
+    "contract_id": "contracts-E813D8C8",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 13,
+      "medium_risk_count": 13,
+      "low_risk_count": 2
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:33:40.455359",
+    "id": "audit_logs-F5AA0ACD",
+    "updated_at": "2026-06-23T12:33:40.455364"
+  },
+  {
+    "event_type": "task_created",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-4B20573B",
+    "contract_id": "contracts-1CBC5467",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "total_clauses": 41
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:36:04.508990",
+    "id": "audit_logs-0D77CD45",
+    "updated_at": "2026-06-23T12:36:04.509001"
+  },
+  {
+    "event_type": "task_completed",
+    "entity_type": "review_task",
+    "entity_id": "review_tasks-4B20573B",
+    "contract_id": "contracts-1CBC5467",
+    "actor_id": "system",
+    "old_value": null,
+    "new_value": {
+      "high_risk_count": 11,
+      "medium_risk_count": 19,
+      "low_risk_count": 6
+    },
+    "note": null,
+    "created_at": "2026-06-23T12:37:06.409012",
+    "id": "audit_logs-60288F18",
+    "updated_at": "2026-06-23T12:37:06.409019"
   }
 ]

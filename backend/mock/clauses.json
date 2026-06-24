@@ -1,871 +1,3481 @@
 [
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 1,
     "clause_type": "主体与资质",
     "original_text": "第一条 合同双方\n甲方（卖方）：宝山钢铁股份有限公司\n乙方（买方）：华南重工集团有限公司\n双方依照《中华人民共和国民法典》及相关法律法规，本着平等互利的原则，经友好协商，就热轧卷板销售事宜达成如下协议。",
     "start_position": 8,
     "end_position": 111,
-    "id": "clauses-754FD42E",
-    "created_at": "2026-06-23T10:43:50.028054",
-    "updated_at": "2026-06-23T10:43:50.028054"
+    "id": "clauses-493E9023",
+    "created_at": "2026-06-23T12:32:39.633882",
+    "updated_at": "2026-06-23T12:32:39.633882"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 2,
     "clause_type": "标的与数量",
     "original_text": "第二条 标的与数量",
     "start_position": 111,
     "end_position": 122,
-    "id": "clauses-8985BFA1",
-    "created_at": "2026-06-23T10:43:50.028080",
-    "updated_at": "2026-06-23T10:43:50.028080"
+    "id": "clauses-C2E2199B",
+    "created_at": "2026-06-23T12:32:39.633909",
+    "updated_at": "2026-06-23T12:32:39.633909"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 3,
     "clause_type": "标的与数量",
     "original_text": "1. 标的：Q235B热轧卷板",
     "start_position": 122,
     "end_position": 138,
-    "id": "clauses-CE23E79D",
-    "created_at": "2026-06-23T10:43:50.028094",
-    "updated_at": "2026-06-23T10:43:50.028094"
+    "id": "clauses-0BC92E0B",
+    "created_at": "2026-06-23T12:32:39.633925",
+    "updated_at": "2026-06-23T12:32:39.633925"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 4,
     "clause_type": "标的与数量",
     "original_text": "2. 规格：厚度4.0mm-12.0mm，宽度1500mm",
     "start_position": 138,
     "end_position": 168,
-    "id": "clauses-052A8F59",
-    "created_at": "2026-06-23T10:43:50.028108",
-    "updated_at": "2026-06-23T10:43:50.028108"
+    "id": "clauses-78E4F05B",
+    "created_at": "2026-06-23T12:32:39.633940",
+    "updated_at": "2026-06-23T12:32:39.633940"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 5,
     "clause_type": "其他",
     "original_text": "3. 执行标准：GB/T 700-2006",
     "start_position": 168,
     "end_position": 190,
-    "id": "clauses-F9772B53",
-    "created_at": "2026-06-23T10:43:50.028122",
-    "updated_at": "2026-06-23T10:43:50.028122"
+    "id": "clauses-F82DABEC",
+    "created_at": "2026-06-23T12:32:39.633955",
+    "updated_at": "2026-06-23T12:32:39.633955"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 6,
     "clause_type": "标的与数量",
     "original_text": "4. 数量：20,000吨（允许±5%浮动）",
     "start_position": 190,
     "end_position": 213,
-    "id": "clauses-34D880FE",
-    "created_at": "2026-06-23T10:43:50.028136",
-    "updated_at": "2026-06-23T10:43:50.028136"
+    "id": "clauses-1D3F6BC1",
+    "created_at": "2026-06-23T12:32:39.633968",
+    "updated_at": "2026-06-23T12:32:39.633968"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 7,
     "clause_type": "主体与资质",
     "original_text": "5. 计量方式：以甲方出厂磅单为准，乙方可派员监磅，计量误差超过±3‰时由双方协商解决",
     "start_position": 213,
     "end_position": 257,
-    "id": "clauses-F4BCF75F",
-    "created_at": "2026-06-23T10:43:50.028151",
-    "updated_at": "2026-06-23T10:43:50.028151"
+    "id": "clauses-A630EDCC",
+    "created_at": "2026-06-23T12:32:39.633983",
+    "updated_at": "2026-06-23T12:32:39.633983"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 8,
     "clause_type": "价格与结算",
     "original_text": "第三条 价格与结算",
     "start_position": 257,
     "end_position": 268,
-    "id": "clauses-60420A9B",
-    "created_at": "2026-06-23T10:43:50.028164",
-    "updated_at": "2026-06-23T10:43:50.028164"
+    "id": "clauses-0496B4BD",
+    "created_at": "2026-06-23T12:32:39.633996",
+    "updated_at": "2026-06-23T12:32:39.633996"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 9,
     "clause_type": "价格与结算",
     "original_text": "1. 单价：以月度上海地区Q235B热轧卷板市场均价为基础，上浮50元/吨",
     "start_position": 268,
     "end_position": 306,
-    "id": "clauses-221BBCDC",
-    "created_at": "2026-06-23T10:43:50.028178",
-    "updated_at": "2026-06-23T10:43:50.028178"
+    "id": "clauses-5170AD80",
+    "created_at": "2026-06-23T12:32:39.634010",
+    "updated_at": "2026-06-23T12:32:39.634010"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 10,
     "clause_type": "价格与结算",
     "original_text": "2. 预付款：合同签订后5个工作日内，乙方向甲方预付合同总价的30%，计人民币2,700万元",
     "start_position": 306,
     "end_position": 353,
-    "id": "clauses-4731342B",
-    "created_at": "2026-06-23T10:43:50.028193",
-    "updated_at": "2026-06-23T10:43:50.028193"
+    "id": "clauses-853FC59D",
+    "created_at": "2026-06-23T12:32:39.634024",
+    "updated_at": "2026-06-23T12:32:39.634024"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 11,
     "clause_type": "价格与结算",
     "original_text": "3. 结算方式：每月末按实际提货量结算，从预付款中逐月抵扣",
     "start_position": 353,
     "end_position": 383,
-    "id": "clauses-41829361",
-    "created_at": "2026-06-23T10:43:50.028206",
-    "updated_at": "2026-06-23T10:43:50.028206"
+    "id": "clauses-8B0058E0",
+    "created_at": "2026-06-23T12:32:39.634037",
+    "updated_at": "2026-06-23T12:32:39.634037"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 12,
     "clause_type": "主体与资质",
     "original_text": "4. 尾款支付：预付款不足以抵扣当月货款时，乙方应在收到甲方结算通知后15个工作日内补足差额，无论何种原因乙方不得以产品质量异议为由拒绝或迟延支付",
     "start_position": 383,
     "end_position": 457,
-    "id": "clauses-68DAAD40",
-    "created_at": "2026-06-23T10:43:50.028221",
-    "updated_at": "2026-06-23T10:43:50.028221"
+    "id": "clauses-BA7E2539",
+    "created_at": "2026-06-23T12:32:39.634053",
+    "updated_at": "2026-06-23T12:32:39.634053"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 13,
     "clause_type": "交付与验收",
     "original_text": "第四条 交付与验收",
     "start_position": 457,
     "end_position": 468,
-    "id": "clauses-C47960C2",
-    "created_at": "2026-06-23T10:43:50.028234",
-    "updated_at": "2026-06-23T10:43:50.028234"
+    "id": "clauses-8B8578CC",
+    "created_at": "2026-06-23T12:32:39.634065",
+    "updated_at": "2026-06-23T12:32:39.634065"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 14,
     "clause_type": "主体与资质",
     "original_text": "1. 交货地点：甲方厂区仓库（上海市宝山区），乙方自提",
     "start_position": 468,
     "end_position": 496,
-    "id": "clauses-2C15BBA1",
-    "created_at": "2026-06-23T10:43:50.028248",
-    "updated_at": "2026-06-23T10:43:50.028248"
+    "id": "clauses-C783FC3A",
+    "created_at": "2026-06-23T12:32:39.634077",
+    "updated_at": "2026-06-23T12:32:39.634077"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 15,
     "clause_type": "交付与验收",
     "original_text": "2. 交货期限：自合同生效之日起至2026年12月31日止",
     "start_position": 496,
     "end_position": 526,
-    "id": "clauses-AB9676A0",
-    "created_at": "2026-06-23T10:43:50.028261",
-    "updated_at": "2026-06-23T10:43:50.028261"
+    "id": "clauses-D9C407DE",
+    "created_at": "2026-06-23T12:32:39.634089",
+    "updated_at": "2026-06-23T12:32:39.634089"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 16,
     "clause_type": "主体与资质",
     "original_text": "3. 验收标准：乙方提货时现场检验外观质量和规格，签署提货确认单后视为验收合格",
     "start_position": 526,
     "end_position": 566,
-    "id": "clauses-AA6F1891",
-    "created_at": "2026-06-23T10:43:50.028275",
-    "updated_at": "2026-06-23T10:43:50.028275"
+    "id": "clauses-801B4008",
+    "created_at": "2026-06-23T12:32:39.634102",
+    "updated_at": "2026-06-23T12:32:39.634102"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 17,
     "clause_type": "主体与资质",
     "original_text": "4. 质量异议：乙方提货后发现内在质量问题的，应在30日内书面通知甲方并提供第三方检测报告，逾期视为质量合格",
     "start_position": 566,
     "end_position": 621,
-    "id": "clauses-7A1ED3C8",
-    "created_at": "2026-06-23T10:43:50.028289",
-    "updated_at": "2026-06-23T10:43:50.028289"
+    "id": "clauses-2E2F39DE",
+    "created_at": "2026-06-23T12:32:39.634116",
+    "updated_at": "2026-06-23T12:32:39.634116"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 18,
     "clause_type": "质量与违约",
     "original_text": "第五条 质量与违约",
     "start_position": 621,
     "end_position": 632,
-    "id": "clauses-DD01C9CC",
-    "created_at": "2026-06-23T10:43:50.028303",
-    "updated_at": "2026-06-23T10:43:50.028303"
+    "id": "clauses-F9D1BF28",
+    "created_at": "2026-06-23T12:32:39.634128",
+    "updated_at": "2026-06-23T12:32:39.634128"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 19,
     "clause_type": "主体与资质",
     "original_text": "1. 质量保证：甲方保证产品符合合同约定的标准和规格",
     "start_position": 632,
     "end_position": 659,
-    "id": "clauses-3A42CF06",
-    "created_at": "2026-06-23T10:43:50.028317",
-    "updated_at": "2026-06-23T10:43:50.028317"
+    "id": "clauses-089C506C",
+    "created_at": "2026-06-23T12:32:39.634141",
+    "updated_at": "2026-06-23T12:32:39.634141"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 20,
     "clause_type": "主体与资质",
     "original_text": "2. 质量违约：如产品不符合约定标准，甲方负责退换货并承担退换货产生的合理运费。但甲方概不负责因产品质量问题引起的间接损失、停工损失或利润损失。",
     "start_position": 659,
     "end_position": 732,
-    "id": "clauses-8D3F941E",
-    "created_at": "2026-06-23T10:43:50.028331",
-    "updated_at": "2026-06-23T10:43:50.028331"
+    "id": "clauses-CE124CF2",
+    "created_at": "2026-06-23T12:32:39.634155",
+    "updated_at": "2026-06-23T12:32:39.634155"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 21,
     "clause_type": "主体与资质",
     "original_text": "3. 逾期提货：乙方未按期提货的，每逾期一日按未提货款总额的千分之三支付仓储费",
     "start_position": 732,
     "end_position": 772,
-    "id": "clauses-DD7F72A1",
-    "created_at": "2026-06-23T10:43:50.028345",
-    "updated_at": "2026-06-23T10:43:50.028345"
+    "id": "clauses-BAA3B969",
+    "created_at": "2026-06-23T12:32:39.634168",
+    "updated_at": "2026-06-23T12:32:39.634168"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 22,
     "clause_type": "交付与验收",
     "original_text": "4. 逾期交付：因甲方原因无法按时交货的，每逾期一日按未交货款总额的千分之三支付违约金，累计不超过未交货款总额的10%",
     "start_position": 772,
     "end_position": 832,
-    "id": "clauses-A0B37CCF",
-    "created_at": "2026-06-23T10:43:50.028359",
-    "updated_at": "2026-06-23T10:43:50.028359"
+    "id": "clauses-9AE84F46",
+    "created_at": "2026-06-23T12:32:39.634181",
+    "updated_at": "2026-06-23T12:32:39.634181"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 23,
     "clause_type": "发票与税务",
     "original_text": "第六条 发票与税务",
     "start_position": 832,
     "end_position": 843,
-    "id": "clauses-CE364DE6",
-    "created_at": "2026-06-23T10:43:50.028372",
-    "updated_at": "2026-06-23T10:43:50.028372"
+    "id": "clauses-EB5A15BB",
+    "created_at": "2026-06-23T12:32:39.634195",
+    "updated_at": "2026-06-23T12:32:39.634195"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 24,
     "clause_type": "发票与税务",
     "original_text": "1. 甲方开具税率为13%的增值税专用发票",
     "start_position": 843,
     "end_position": 865,
-    "id": "clauses-33215D4C",
-    "created_at": "2026-06-23T10:43:50.028385",
-    "updated_at": "2026-06-23T10:43:50.028385"
+    "id": "clauses-1A455702",
+    "created_at": "2026-06-23T12:32:39.634208",
+    "updated_at": "2026-06-23T12:32:39.634208"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 25,
     "clause_type": "价格与结算",
     "original_text": "2. 发票按月开具，与当月实际结算金额一致",
     "start_position": 865,
     "end_position": 887,
-    "id": "clauses-AB573D4C",
-    "created_at": "2026-06-23T10:43:50.028404",
-    "updated_at": "2026-06-23T10:43:50.028404"
+    "id": "clauses-A2EB559B",
+    "created_at": "2026-06-23T12:32:39.634222",
+    "updated_at": "2026-06-23T12:32:39.634222"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 26,
     "clause_type": "争议解决",
     "original_text": "第七条 争议解决",
     "start_position": 887,
     "end_position": 897,
-    "id": "clauses-10D7E95D",
-    "created_at": "2026-06-23T10:43:50.028417",
-    "updated_at": "2026-06-23T10:43:50.028417"
+    "id": "clauses-F86CEFA6",
+    "created_at": "2026-06-23T12:32:39.634233",
+    "updated_at": "2026-06-23T12:32:39.634233"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 27,
     "clause_type": "争议解决",
     "original_text": "1. 凡因本合同引起的或与本合同有关的任何争议，双方应友好协商解决",
     "start_position": 897,
     "end_position": 931,
-    "id": "clauses-6CD1A9D0",
-    "created_at": "2026-06-23T10:43:50.028430",
-    "updated_at": "2026-06-23T10:43:50.028430"
+    "id": "clauses-5FEDC991",
+    "created_at": "2026-06-23T12:32:39.634253",
+    "updated_at": "2026-06-23T12:32:39.634253"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 28,
     "clause_type": "争议解决",
     "original_text": "2. 协商不成的，任何一方均可提交中国国际经济贸易仲裁委员会（CIETAC）按其届时有效的仲裁规则在上海仲裁",
     "start_position": 931,
     "end_position": 986,
-    "id": "clauses-82DFF045",
-    "created_at": "2026-06-23T10:43:50.028443",
-    "updated_at": "2026-06-23T10:43:50.028443"
+    "id": "clauses-2512A343",
+    "created_at": "2026-06-23T12:32:39.634278",
+    "updated_at": "2026-06-23T12:32:39.634278"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 29,
     "clause_type": "争议解决",
     "original_text": "3. 仲裁裁决是终局的，对双方均有约束力",
     "start_position": 986,
     "end_position": 1007,
-    "id": "clauses-A4AF8211",
-    "created_at": "2026-06-23T10:43:50.028455",
-    "updated_at": "2026-06-23T10:43:50.028455"
+    "id": "clauses-135BAFEE",
+    "created_at": "2026-06-23T12:32:39.634302",
+    "updated_at": "2026-06-23T12:32:39.634302"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 30,
     "clause_type": "其他",
     "original_text": "4. 本合同适用中华人民共和国法律",
     "start_position": 1007,
     "end_position": 1025,
-    "id": "clauses-76515283",
-    "created_at": "2026-06-23T10:43:50.028467",
-    "updated_at": "2026-06-23T10:43:50.028467"
+    "id": "clauses-6CA37BAC",
+    "created_at": "2026-06-23T12:32:39.634324",
+    "updated_at": "2026-06-23T12:32:39.634324"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 31,
     "clause_type": "不可抗力",
     "original_text": "第八条 不可抗力",
     "start_position": 1025,
     "end_position": 1035,
-    "id": "clauses-49EBD412",
-    "created_at": "2026-06-23T10:43:50.028479",
-    "updated_at": "2026-06-23T10:43:50.028479"
+    "id": "clauses-F43A87F0",
+    "created_at": "2026-06-23T12:32:39.634348",
+    "updated_at": "2026-06-23T12:32:39.634348"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 32,
     "clause_type": "不可抗力",
     "original_text": "1. 因不可抗力导致合同无法履行的，受影响方应及时通知对方并提供证明",
     "start_position": 1035,
     "end_position": 1070,
-    "id": "clauses-D9CCA7AD",
-    "created_at": "2026-06-23T10:43:50.028491",
-    "updated_at": "2026-06-23T10:43:50.028491"
+    "id": "clauses-9B6F203E",
+    "created_at": "2026-06-23T12:32:39.634373",
+    "updated_at": "2026-06-23T12:32:39.634373"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 33,
     "clause_type": "价格与结算",
     "original_text": "2. 不可抗力包括：地震、洪水、台风、战争、政府征收或征用、行业政策重大调整",
     "start_position": 1070,
     "end_position": 1109,
-    "id": "clauses-7EDAB4F6",
-    "created_at": "2026-06-23T10:43:50.028507",
-    "updated_at": "2026-06-23T10:43:50.028507"
+    "id": "clauses-BC7A892D",
+    "created_at": "2026-06-23T12:32:39.634398",
+    "updated_at": "2026-06-23T12:32:39.634398"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 34,
     "clause_type": "质量与违约",
     "original_text": "3. 不可抗力持续超过45日的，任何一方可书面通知对方解除合同",
     "start_position": 1109,
     "end_position": 1141,
-    "id": "clauses-D2E2A8BA",
-    "created_at": "2026-06-23T10:43:50.028520",
-    "updated_at": "2026-06-23T10:43:50.028520"
+    "id": "clauses-34E59B42",
+    "created_at": "2026-06-23T12:32:39.634425",
+    "updated_at": "2026-06-23T12:32:39.634425"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 35,
     "clause_type": "其他",
     "original_text": "第九条 附则",
     "start_position": 1141,
     "end_position": 1149,
-    "id": "clauses-EA4B85F3",
-    "created_at": "2026-06-23T10:43:50.028532",
-    "updated_at": "2026-06-23T10:43:50.028532"
+    "id": "clauses-B7A86745",
+    "created_at": "2026-06-23T12:32:39.634447",
+    "updated_at": "2026-06-23T12:32:39.634447"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 36,
     "clause_type": "其他",
     "original_text": "1. 本合同一式四份，甲乙双方各执两份",
     "start_position": 1149,
     "end_position": 1169,
-    "id": "clauses-854F7BA8",
-    "created_at": "2026-06-23T10:43:50.028545",
-    "updated_at": "2026-06-23T10:43:50.028545"
+    "id": "clauses-32822A4C",
+    "created_at": "2026-06-23T12:32:39.634470",
+    "updated_at": "2026-06-23T12:32:39.634470"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 37,
     "clause_type": "其他",
     "original_text": "2. 本合同自双方盖章之日起生效",
     "start_position": 1169,
     "end_position": 1186,
-    "id": "clauses-C6C05188",
-    "created_at": "2026-06-23T10:43:50.028557",
-    "updated_at": "2026-06-23T10:43:50.028557"
+    "id": "clauses-EC7B73C6",
+    "created_at": "2026-06-23T12:32:39.634492",
+    "updated_at": "2026-06-23T12:32:39.634492"
   },
   {
-    "contract_id": "contracts-2AF03C17",
+    "contract_id": "contracts-E813D8C8",
     "clause_no": 38,
     "clause_type": "主体与资质",
     "original_text": "3. 本合同最终解释权归甲方所有",
     "start_position": 1186,
     "end_position": 1204,
-    "id": "clauses-FBD4773D",
-    "created_at": "2026-06-23T10:43:50.028570",
-    "updated_at": "2026-06-23T10:43:50.028570"
+    "id": "clauses-46694E2A",
+    "created_at": "2026-06-23T12:32:39.634513",
+    "updated_at": "2026-06-23T12:32:39.634513"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 1,
     "clause_type": "主体与资质",
     "original_text": "第一条 合同双方\n甲方（买方）：大唐国际发电股份有限公司\n乙方（卖方）：内蒙古伊泰煤炭股份有限公司\n双方经友好协商，依照《中华人民共和国民法典》及相关法律法规，就动力煤采购事宜达成如下协议。",
     "start_position": 7,
     "end_position": 104,
-    "id": "clauses-67D418A5",
-    "created_at": "2026-06-23T10:46:32.486808",
-    "updated_at": "2026-06-23T10:46:32.486808"
+    "id": "clauses-B4613F6B",
+    "created_at": "2026-06-23T12:36:01.751255",
+    "updated_at": "2026-06-23T12:36:01.751255"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 2,
     "clause_type": "标的与数量",
     "original_text": "第二条 标的与数量",
     "start_position": 104,
     "end_position": 115,
-    "id": "clauses-C6BC2328",
-    "created_at": "2026-06-23T10:46:32.486844",
-    "updated_at": "2026-06-23T10:46:32.486844"
+    "id": "clauses-8195C7B9",
+    "created_at": "2026-06-23T12:36:01.751291",
+    "updated_at": "2026-06-23T12:36:01.751291"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 3,
     "clause_type": "标的与数量",
     "original_text": "1. 标的：动力煤（烟煤）",
     "start_position": 115,
     "end_position": 129,
-    "id": "clauses-AAFF8396",
-    "created_at": "2026-06-23T10:46:32.486870",
-    "updated_at": "2026-06-23T10:46:32.486870"
+    "id": "clauses-307BCD9E",
+    "created_at": "2026-06-23T12:36:01.751319",
+    "updated_at": "2026-06-23T12:36:01.751319"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 4,
     "clause_type": "标的与数量",
     "original_text": "2. 规格：收到基低位发热量（Qnet,ar）≥5500大卡/千克，全水分（Mt）≤12%，灰分（Aar）≤18%，挥发分（Var）≥25%，硫分（St,ar）≤0.8%",
     "start_position": 129,
     "end_position": 215,
-    "id": "clauses-03E883EC",
-    "created_at": "2026-06-23T10:46:32.486898",
-    "updated_at": "2026-06-23T10:46:32.486898"
+    "id": "clauses-FF9360B8",
+    "created_at": "2026-06-23T12:36:01.751348",
+    "updated_at": "2026-06-23T12:36:01.751348"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 5,
     "clause_type": "标的与数量",
     "original_text": "3. 数量：全年120万吨，按月均量10万吨供货",
     "start_position": 215,
     "end_position": 240,
-    "id": "clauses-F80163FA",
-    "created_at": "2026-06-23T10:46:32.486924",
-    "updated_at": "2026-06-23T10:46:32.486924"
+    "id": "clauses-39041BC5",
+    "created_at": "2026-06-23T12:36:01.751373",
+    "updated_at": "2026-06-23T12:36:01.751373"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 6,
     "clause_type": "标的与数量",
     "original_text": "4. 计量方式：以到厂轨道衡计量为准，允许误差±5‰",
     "start_position": 240,
     "end_position": 267,
-    "id": "clauses-C90814EC",
-    "created_at": "2026-06-23T10:46:32.486949",
-    "updated_at": "2026-06-23T10:46:32.486949"
+    "id": "clauses-B605089F",
+    "created_at": "2026-06-23T12:36:01.751397",
+    "updated_at": "2026-06-23T12:36:01.751397"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 7,
     "clause_type": "价格与结算",
     "original_text": "第三条 价格与结算",
     "start_position": 267,
     "end_position": 278,
-    "id": "clauses-09128E81",
-    "created_at": "2026-06-23T10:46:32.486974",
-    "updated_at": "2026-06-23T10:46:32.486974"
+    "id": "clauses-5DF228EC",
+    "created_at": "2026-06-23T12:36:01.751422",
+    "updated_at": "2026-06-23T12:36:01.751422"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 8,
     "clause_type": "标的与数量",
     "original_text": "1. 基准价：以环渤海动力煤价格指数（BSPI）5500大卡规格品月度均价为基准",
     "start_position": 278,
     "end_position": 319,
-    "id": "clauses-C6337F68",
-    "created_at": "2026-06-23T10:46:32.486998",
-    "updated_at": "2026-06-23T10:46:32.486998"
+    "id": "clauses-94C3D4F3",
+    "created_at": "2026-06-23T12:36:01.751446",
+    "updated_at": "2026-06-23T12:36:01.751446"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 9,
     "clause_type": "价格与结算",
     "original_text": "2. 热值计价：实际热值高于基准200大卡以内不加价，高于200大卡以上部分每增加1大卡加价0.15元/吨；低于基准每减少1大卡扣减0.15元/吨",
     "start_position": 319,
     "end_position": 393,
-    "id": "clauses-B466D109",
-    "created_at": "2026-06-23T10:46:32.487025",
-    "updated_at": "2026-06-23T10:46:32.487025"
+    "id": "clauses-70991BA8",
+    "created_at": "2026-06-23T12:36:01.751472",
+    "updated_at": "2026-06-23T12:36:01.751472"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 10,
     "clause_type": "主体与资质",
     "original_text": "3. 结算周期：每月结算一次，乙方开具发票后甲方在45个工作日内支付货款",
     "start_position": 393,
     "end_position": 430,
-    "id": "clauses-0EE91F9F",
-    "created_at": "2026-06-23T10:46:32.487049",
-    "updated_at": "2026-06-23T10:46:32.487049"
+    "id": "clauses-866D811A",
+    "created_at": "2026-06-23T12:36:01.751523",
+    "updated_at": "2026-06-23T12:36:01.751523"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 11,
     "clause_type": "价格与结算",
     "original_text": "4. 预付款：甲方在合同签订后10个工作日内向乙方预付人民币1,000万元，在最后一个月结算时抵扣。如乙方未能正常供煤，预付款应在5个工作日内全额退还。",
     "start_position": 430,
     "end_position": 507,
-    "id": "clauses-3E982AC7",
-    "created_at": "2026-06-23T10:46:32.487075",
-    "updated_at": "2026-06-23T10:46:32.487075"
+    "id": "clauses-8549D4AC",
+    "created_at": "2026-06-23T12:36:01.751577",
+    "updated_at": "2026-06-23T12:36:01.751577"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 12,
     "clause_type": "交付与验收",
     "original_text": "第四条 交付与验收",
     "start_position": 507,
     "end_position": 518,
-    "id": "clauses-9CBD8F12",
-    "created_at": "2026-06-23T10:46:32.487098",
-    "updated_at": "2026-06-23T10:46:32.487098"
+    "id": "clauses-339B5F5F",
+    "created_at": "2026-06-23T12:36:01.751624",
+    "updated_at": "2026-06-23T12:36:01.751624"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 13,
     "clause_type": "主体与资质",
     "original_text": "1. 交货地点：甲方电厂煤场（各电厂具体地址见附件）",
     "start_position": 518,
     "end_position": 545,
-    "id": "clauses-01F74552",
-    "created_at": "2026-06-23T10:46:32.487121",
-    "updated_at": "2026-06-23T10:46:32.487121"
+    "id": "clauses-47B2BCED",
+    "created_at": "2026-06-23T12:36:01.751673",
+    "updated_at": "2026-06-23T12:36:01.751673"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 14,
     "clause_type": "交付与验收",
     "original_text": "2. 交货期限：自2026年7月1日起至2027年6月30日止",
     "start_position": 545,
     "end_position": 577,
-    "id": "clauses-A39E825E",
-    "created_at": "2026-06-23T10:46:32.487145",
-    "updated_at": "2026-06-23T10:46:32.487145"
+    "id": "clauses-A7F37C33",
+    "created_at": "2026-06-23T12:36:01.751721",
+    "updated_at": "2026-06-23T12:36:01.751721"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 15,
     "clause_type": "主体与资质",
     "original_text": "3. 验收标准：以甲方到厂第三方检测机构检测结果为准",
     "start_position": 577,
     "end_position": 604,
-    "id": "clauses-93850C5B",
-    "created_at": "2026-06-23T10:46:32.487167",
-    "updated_at": "2026-06-23T10:46:32.487167"
+    "id": "clauses-FBCCFE43",
+    "created_at": "2026-06-23T12:36:01.751771",
+    "updated_at": "2026-06-23T12:36:01.751771"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 16,
     "clause_type": "标的与数量",
     "original_text": "4. 数量和质量争议：双方对验收结果有争议时，以双方共同委托的第三方复检结果为准，复检费用由责任方承担",
     "start_position": 604,
     "end_position": 656,
-    "id": "clauses-543B6F5C",
-    "created_at": "2026-06-23T10:46:32.487191",
-    "updated_at": "2026-06-23T10:46:32.487191"
+    "id": "clauses-3A8EC21C",
+    "created_at": "2026-06-23T12:36:01.751822",
+    "updated_at": "2026-06-23T12:36:01.751822"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 17,
     "clause_type": "质量与违约",
     "original_text": "第五条 质量与违约",
     "start_position": 656,
     "end_position": 667,
-    "id": "clauses-B9A3FEFD",
-    "created_at": "2026-06-23T10:46:32.487214",
-    "updated_at": "2026-06-23T10:46:32.487214"
+    "id": "clauses-4255F287",
+    "created_at": "2026-06-23T12:36:01.751868",
+    "updated_at": "2026-06-23T12:36:01.751868"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 18,
     "clause_type": "主体与资质",
     "original_text": "1. 热值低于5000大卡时，甲方有权拒收该批煤炭",
     "start_position": 667,
     "end_position": 693,
-    "id": "clauses-A6C1CE14",
-    "created_at": "2026-06-23T10:46:32.487237",
-    "updated_at": "2026-06-23T10:46:32.487237"
+    "id": "clauses-F43F5F9E",
+    "created_at": "2026-06-23T12:36:01.751917",
+    "updated_at": "2026-06-23T12:36:01.751917"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 19,
     "clause_type": "主体与资质",
     "original_text": "2. 硫分超过1.2%时视为不合格品，甲方有权拒收或按合同价的85%折价结算",
     "start_position": 693,
     "end_position": 732,
-    "id": "clauses-D6179871",
-    "created_at": "2026-06-23T10:46:32.487262",
-    "updated_at": "2026-06-23T10:46:32.487262"
+    "id": "clauses-4C40BABF",
+    "created_at": "2026-06-23T12:36:01.751967",
+    "updated_at": "2026-06-23T12:36:01.751967"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 20,
     "clause_type": "价格与结算",
     "original_text": "3. 全水分超过15%时，超出部分按实际重量扣除后结算",
     "start_position": 732,
     "end_position": 760,
-    "id": "clauses-ECA294D1",
-    "created_at": "2026-06-23T10:46:32.487301",
-    "updated_at": "2026-06-23T10:46:32.487301"
+    "id": "clauses-9C6B3BC1",
+    "created_at": "2026-06-23T12:36:01.752046",
+    "updated_at": "2026-06-23T12:36:01.752046"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 21,
     "clause_type": "交付与验收",
     "original_text": "4. 逾期交货：月度完成率低于80%的，差额部分每吨扣罚5元",
     "start_position": 760,
     "end_position": 791,
-    "id": "clauses-2C5C5B3E",
-    "created_at": "2026-06-23T10:46:32.487350",
-    "updated_at": "2026-06-23T10:46:32.487350"
+    "id": "clauses-C3E1BE1A",
+    "created_at": "2026-06-23T12:36:01.752095",
+    "updated_at": "2026-06-23T12:36:01.752095"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 22,
     "clause_type": "质量与违约",
     "original_text": "5. 重大违约：连续两个月供货不足约定量70%的，甲方有权单方解除合同并向乙方索赔实际损失",
     "start_position": 791,
     "end_position": 837,
-    "id": "clauses-DE3206BE",
-    "created_at": "2026-06-23T10:46:32.487399",
-    "updated_at": "2026-06-23T10:46:32.487399"
+    "id": "clauses-F54E1C5B",
+    "created_at": "2026-06-23T12:36:01.752145",
+    "updated_at": "2026-06-23T12:36:01.752145"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 23,
     "clause_type": "发票与税务",
     "original_text": "第六条 发票与税务",
     "start_position": 837,
     "end_position": 848,
-    "id": "clauses-748895A0",
-    "created_at": "2026-06-23T10:46:32.487444",
-    "updated_at": "2026-06-23T10:46:32.487444"
+    "id": "clauses-FD5B3D90",
+    "created_at": "2026-06-23T12:36:01.752191",
+    "updated_at": "2026-06-23T12:36:01.752191"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 24,
     "clause_type": "发票与税务",
     "original_text": "1. 乙方须开具税率为13%的增值税专用发票",
     "start_position": 848,
     "end_position": 871,
-    "id": "clauses-2EF7E65D",
-    "created_at": "2026-06-23T10:46:32.487490",
-    "updated_at": "2026-06-23T10:46:32.487490"
+    "id": "clauses-02D811CE",
+    "created_at": "2026-06-23T12:36:01.752240",
+    "updated_at": "2026-06-23T12:36:01.752240"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 25,
     "clause_type": "交付与验收",
     "original_text": "2. 发票须随货同行或于交货后7个工作日内送达",
     "start_position": 871,
     "end_position": 895,
-    "id": "clauses-3B2226AF",
-    "created_at": "2026-06-23T10:46:32.487581",
-    "updated_at": "2026-06-23T10:46:32.487581"
+    "id": "clauses-2203DA03",
+    "created_at": "2026-06-23T12:36:01.752288",
+    "updated_at": "2026-06-23T12:36:01.752288"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 26,
     "clause_type": "担保与保证金",
     "original_text": "第七条 担保与保证金",
     "start_position": 895,
     "end_position": 907,
-    "id": "clauses-8370F71A",
-    "created_at": "2026-06-23T10:46:32.487628",
-    "updated_at": "2026-06-23T10:46:32.487628"
+    "id": "clauses-32994258",
+    "created_at": "2026-06-23T12:36:01.752336",
+    "updated_at": "2026-06-23T12:36:01.752336"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 27,
     "clause_type": "主体与资质",
     "original_text": "1. 履约保证金：合同签订后5个工作日内，乙方向甲方支付履约保证金人民币500万元",
     "start_position": 907,
     "end_position": 949,
-    "id": "clauses-7B98858E",
-    "created_at": "2026-06-23T10:46:32.487676",
-    "updated_at": "2026-06-23T10:46:32.487676"
+    "id": "clauses-2313EFAC",
+    "created_at": "2026-06-23T12:36:01.752386",
+    "updated_at": "2026-06-23T12:36:01.752386"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 28,
     "clause_type": "主体与资质",
     "original_text": "2. 如合同期满乙方完全履约且无违约，保证金在合同期满后30个工作日内无息退还",
     "start_position": 949,
     "end_position": 989,
-    "id": "clauses-81CD38DE",
-    "created_at": "2026-06-23T10:46:32.487726",
-    "updated_at": "2026-06-23T10:46:32.487726"
+    "id": "clauses-A7FF3279",
+    "created_at": "2026-06-23T12:36:01.752437",
+    "updated_at": "2026-06-23T12:36:01.752437"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 29,
     "clause_type": "争议解决",
     "original_text": "第八条 争议解决",
     "start_position": 989,
     "end_position": 999,
-    "id": "clauses-8ECFCCD2",
-    "created_at": "2026-06-23T10:46:32.487771",
-    "updated_at": "2026-06-23T10:46:32.487771"
+    "id": "clauses-D3608C53",
+    "created_at": "2026-06-23T12:36:01.752483",
+    "updated_at": "2026-06-23T12:36:01.752483"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 30,
     "clause_type": "争议解决",
     "original_text": "1. 因本合同引起的争议，双方应友好协商解决",
     "start_position": 999,
     "end_position": 1022,
-    "id": "clauses-BF0A53BC",
-    "created_at": "2026-06-23T10:46:32.487818",
-    "updated_at": "2026-06-23T10:46:32.487818"
+    "id": "clauses-1B6FE2F5",
+    "created_at": "2026-06-23T12:36:01.752530",
+    "updated_at": "2026-06-23T12:36:01.752530"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 31,
     "clause_type": "争议解决",
     "original_text": "2. 协商不成的，任何一方可向甲方所在地有管辖权的人民法院提起诉讼",
     "start_position": 1022,
     "end_position": 1056,
-    "id": "clauses-6D9B62CE",
-    "created_at": "2026-06-23T10:46:32.487864",
-    "updated_at": "2026-06-23T10:46:32.487864"
+    "id": "clauses-94504E94",
+    "created_at": "2026-06-23T12:36:01.752578",
+    "updated_at": "2026-06-23T12:36:01.752578"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 32,
     "clause_type": "其他",
     "original_text": "3. 本合同适用中华人民共和国法律",
     "start_position": 1056,
     "end_position": 1074,
-    "id": "clauses-5D849FE6",
-    "created_at": "2026-06-23T10:46:32.487909",
-    "updated_at": "2026-06-23T10:46:32.487909"
+    "id": "clauses-740F54C6",
+    "created_at": "2026-06-23T12:36:01.752735",
+    "updated_at": "2026-06-23T12:36:01.752735"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 33,
     "clause_type": "不可抗力",
     "original_text": "第九条 不可抗力",
     "start_position": 1074,
     "end_position": 1084,
-    "id": "clauses-3B87A568",
-    "created_at": "2026-06-23T10:46:32.487954",
-    "updated_at": "2026-06-23T10:46:32.487954"
+    "id": "clauses-9BA63DCE",
+    "created_at": "2026-06-23T12:36:01.752793",
+    "updated_at": "2026-06-23T12:36:01.752793"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 34,
     "clause_type": "不可抗力",
     "original_text": "1. 不可抗力事件包括：地震、洪水、台风、战争、政府禁令、煤矿政策性停产、铁路干线中断",
     "start_position": 1084,
     "end_position": 1128,
-    "id": "clauses-12C6E057",
-    "created_at": "2026-06-23T10:46:32.488002",
-    "updated_at": "2026-06-23T10:46:32.488002"
+    "id": "clauses-9A7C39D2",
+    "created_at": "2026-06-23T12:36:01.752846",
+    "updated_at": "2026-06-23T12:36:01.752846"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 35,
     "clause_type": "其他",
     "original_text": "2. 受影响方应在事件发生后48小时内通知对方，7日内提供书面证明",
     "start_position": 1128,
     "end_position": 1162,
-    "id": "clauses-97DBFCF9",
-    "created_at": "2026-06-23T10:46:32.488050",
-    "updated_at": "2026-06-23T10:46:32.488050"
+    "id": "clauses-49C845F7",
+    "created_at": "2026-06-23T12:36:01.752894",
+    "updated_at": "2026-06-23T12:36:01.752894"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 36,
     "clause_type": "价格与结算",
     "original_text": "3. 不可抗力持续超过30日的，双方应协商调整合同条款",
     "start_position": 1162,
     "end_position": 1190,
-    "id": "clauses-C8B6EE7B",
-    "created_at": "2026-06-23T10:46:32.488098",
-    "updated_at": "2026-06-23T10:46:32.488098"
+    "id": "clauses-ABB1B2DF",
+    "created_at": "2026-06-23T12:36:01.752943",
+    "updated_at": "2026-06-23T12:36:01.752943"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 37,
     "clause_type": "不可抗力",
     "original_text": "4. 任何一方概不承担因不可抗力导致的利润损失、停产损失等间接损失",
     "start_position": 1190,
     "end_position": 1224,
-    "id": "clauses-C440FD6D",
-    "created_at": "2026-06-23T10:46:32.488144",
-    "updated_at": "2026-06-23T10:46:32.488144"
+    "id": "clauses-F51CBBA1",
+    "created_at": "2026-06-23T12:36:01.752991",
+    "updated_at": "2026-06-23T12:36:01.752991"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 38,
     "clause_type": "其他",
     "original_text": "第十条 附则",
     "start_position": 1224,
     "end_position": 1232,
-    "id": "clauses-92238DD3",
-    "created_at": "2026-06-23T10:46:32.488188",
-    "updated_at": "2026-06-23T10:46:32.488188"
+    "id": "clauses-6AA682A1",
+    "created_at": "2026-06-23T12:36:01.753037",
+    "updated_at": "2026-06-23T12:36:01.753037"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 39,
     "clause_type": "其他",
     "original_text": "1. 本合同一式四份，甲乙双方各执两份",
     "start_position": 1232,
     "end_position": 1252,
-    "id": "clauses-8969038C",
-    "created_at": "2026-06-23T10:46:32.488234",
-    "updated_at": "2026-06-23T10:46:32.488234"
+    "id": "clauses-E552A7C8",
+    "created_at": "2026-06-23T12:36:01.753065",
+    "updated_at": "2026-06-23T12:36:01.753065"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 40,
     "clause_type": "主体与资质",
     "original_text": "2. 本合同最终解释权归甲方所有",
     "start_position": 1252,
     "end_position": 1269,
-    "id": "clauses-6E0AAE31",
-    "created_at": "2026-06-23T10:46:32.488281",
-    "updated_at": "2026-06-23T10:46:32.488281"
+    "id": "clauses-34BD8D1E",
+    "created_at": "2026-06-23T12:36:01.753088",
+    "updated_at": "2026-06-23T12:36:01.753088"
   },
   {
-    "contract_id": "contracts-20C212E2",
+    "contract_id": "contracts-1CBC5467",
     "clause_no": 41,
     "clause_type": "其他",
     "original_text": "3. 本合同附件为合同不可分割的组成部分",
     "start_position": 1269,
     "end_position": 1291,
-    "id": "clauses-E221BE54",
-    "created_at": "2026-06-23T10:46:32.488330",
-    "updated_at": "2026-06-23T10:46:32.488330"
+    "id": "clauses-A43F001F",
+    "created_at": "2026-06-23T12:36:01.753111",
+    "updated_at": "2026-06-23T12:36:01.753111"
+  },
+  {
+    "id": "clause-32994259",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 1,
+    "clause_type": "主体与资质",
+    "original_text": "第一条 合同双方\n甲方（卖方）：江西铜业集团有限公司\n法定代表人：郑高清\n地址：江西省南昌市高新开发区高新大道1129号\n乙方（买方）：华南铜材精加工有限公司\n法定代表人：李明辉\n地址：广东省佛山市南海区狮山镇有色金属产业园\n双方依照《中华人民共和国民法典》及相关法律法规，本着平等互利的原则，经友好协商，就电解铜现货买卖事宜达成如下协议。",
+    "start_position": 9,
+    "end_position": 181
+  },
+  {
+    "id": "clause-32994260",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 2,
+    "clause_type": "标的与数量",
+    "original_text": "第二条 标的物",
+    "start_position": 181,
+    "end_position": 190
+  },
+  {
+    "id": "clause-32994261",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 3,
+    "clause_type": "标的与数量",
+    "original_text": "1. 标的物名称：电解铜（阴极铜）",
+    "start_position": 190,
+    "end_position": 209
+  },
+  {
+    "id": "clause-32994262",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 4,
+    "clause_type": "其他",
+    "original_text": "2. 牌号：Cu-CATH-1（A级铜）",
+    "start_position": 209,
+    "end_position": 230
+  },
+  {
+    "id": "clause-32994263",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 5,
+    "clause_type": "其他",
+    "original_text": "3. 执行标准：GB/T 467-2010《阴极铜》",
+    "start_position": 230,
+    "end_position": 257
+  },
+  {
+    "id": "clause-32994264",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 6,
+    "clause_type": "标的与数量",
+    "original_text": "4. 规格：约1030mm×1010mm×10mm/块，约125kg/块，捆装",
+    "start_position": 257,
+    "end_position": 297
+  },
+  {
+    "id": "clause-32994265",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 7,
+    "clause_type": "其他",
+    "original_text": "5. 铜含量：Cu≥99.9935%（以LME注册品牌A级铜标准为准）",
+    "start_position": 297,
+    "end_position": 333
+  },
+  {
+    "id": "clause-32994266",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 8,
+    "clause_type": "其他",
+    "original_text": "6. 杂质含量上限：\n   - 砷（As）≤0.0005%\n   - 锑（Sb）≤0.0004%\n   - 铋（Bi）≤0.0002%\n   - 铅（Pb）≤0.0005%\n   - 总杂质≤0.0065%",
+    "start_position": 333,
+    "end_position": 437
+  },
+  {
+    "id": "clause-32994267",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 9,
+    "clause_type": "其他",
+    "original_text": "7. 品牌要求：须为上海期货交易所（SHFE）注册品牌或伦敦金属交易所（LME）注册品牌。",
+    "start_position": 437,
+    "end_position": 483
+  },
+  {
+    "id": "clause-32994268",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 10,
+    "clause_type": "标的与数量",
+    "original_text": "8. 数量：5,000公吨（±5%，由卖方选择）",
+    "start_position": 483,
+    "end_position": 508
+  },
+  {
+    "id": "clause-32994269",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 11,
+    "clause_type": "标的与数量",
+    "original_text": "9. 溢短装处理：最终交货数量与合同数量的差额，按合同签订日的结算价结算。",
+    "start_position": 508,
+    "end_position": 546
+  },
+  {
+    "id": "clause-32994270",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 12,
+    "clause_type": "价格与结算",
+    "original_text": "第三条 价格与作价机制",
+    "start_position": 546,
+    "end_position": 559
+  },
+  {
+    "id": "clause-32994271",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 13,
+    "clause_type": "其他",
+    "original_text": "1. 作价方式：期货点价 + 现货升贴水",
+    "start_position": 559,
+    "end_position": 581
+  },
+  {
+    "id": "clause-32994272",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 14,
+    "clause_type": "价格与结算",
+    "original_text": "2. 价格公式：最终结算价 = 点价价格 + 升贴水",
+    "start_position": 581,
+    "end_position": 608
+  },
+  {
+    "id": "clause-32994273",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 15,
+    "clause_type": "价格与结算",
+    "original_text": "3. 点价基准：以上海期货交易所（SHFE）铜期货主力合约（连续最近合约）的日盘结算价为基准。",
+    "start_position": 608,
+    "end_position": 656
+  },
+  {
+    "id": "clause-32994274",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 16,
+    "clause_type": "价格与结算",
+    "original_text": "4. 升贴水：合同签订日升贴水为-50元/吨（贴水），在整个作价期内固定不变。该升贴水已包含运输至佛山地区的运费、保险费和一切杂费。",
+    "start_position": 656,
+    "end_position": 723
+  },
+  {
+    "id": "clause-32994275",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 17,
+    "clause_type": "其他",
+    "original_text": "5. 点价规则：",
+    "start_position": 723,
+    "end_position": 732
+  },
+  {
+    "id": "clause-32994276",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 18,
+    "clause_type": "主体与资质",
+    "original_text": "（1）乙方有权在合同签订之日起30个自然日内（作价期）分批次进行点价，每批次的点价数量由乙方自行决定。",
+    "start_position": 732,
+    "end_position": 787
+  },
+  {
+    "id": "clause-32994277",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 19,
+    "clause_type": "主体与资质",
+    "original_text": "（2）乙方应于每个交易日下午14:30前向甲方发出书面点价通知（含数量和目标价格或市价指令），以甲方收到通知的时间为准。14:30后发出的通知视为下一交易日发出。",
+    "start_position": 787,
+    "end_position": 872
+  },
+  {
+    "id": "clause-32994278",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 20,
+    "clause_type": "主体与资质",
+    "original_text": "（3）逾期未完成点价的部分，甲方有权在作价期满后的第一个交易日以当日结算价强制点价。",
+    "start_position": 872,
+    "end_position": 918
+  },
+  {
+    "id": "clause-32994279",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 21,
+    "clause_type": "主体与资质",
+    "original_text": "（4）每次点价后，甲方应在当日收市后2小时内向乙方发出点价确认函。",
+    "start_position": 918,
+    "end_position": 955
+  },
+  {
+    "id": "clause-32994280",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 22,
+    "clause_type": "价格与结算",
+    "original_text": "6. 暂定结算价：合同签订日SHFE铜主力合约结算价±0元/吨作为暂定价，用于开具发票和计算预付款。最终结算时多退少补。",
+    "start_position": 955,
+    "end_position": 1016
+  },
+  {
+    "id": "clause-32994281",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 23,
+    "clause_type": "价格与结算",
+    "original_text": "7. 锁价交易：经双方书面同意，个别批次可采用固定价交易，价格由双方在补充协议中另行约定。",
+    "start_position": 1016,
+    "end_position": 1062
+  },
+  {
+    "id": "clause-32994282",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 24,
+    "clause_type": "交付与验收",
+    "original_text": "第四条 交付与运输",
+    "start_position": 1062,
+    "end_position": 1073
+  },
+  {
+    "id": "clause-32994283",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 25,
+    "clause_type": "主体与资质",
+    "original_text": "1. 交货地点：甲方指定仓库（上海保税区/鹰潭工厂仓库），乙方自提或委托甲方代办运输。",
+    "start_position": 1073,
+    "end_position": 1118
+  },
+  {
+    "id": "clause-32994284",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 26,
+    "clause_type": "交付与验收",
+    "original_text": "2. 交货期限：自合同生效之日起至2026年12月31日止，按月均约850吨均衡交货。允许月度间±20%浮动，但年度总交付量不得低于合同总量的95%。",
+    "start_position": 1118,
+    "end_position": 1194
+  },
+  {
+    "id": "clause-32994285",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 27,
+    "clause_type": "主体与资质",
+    "original_text": "3. 运输方式：公路运输（厢式货车或集装箱运输），由甲方统一安排具有危险品运输资质的物流公司承运至乙方佛山工厂，运费由乙方承担并由甲方代收代付。",
+    "start_position": 1194,
+    "end_position": 1267
+  },
+  {
+    "id": "clause-32994286",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 28,
+    "clause_type": "主体与资质",
+    "original_text": "4. 风险转移：货物风险自乙方或其指定承运人在甲方仓库提货并签署提货确认单之时起转移至乙方。甲方代办运输的，货物风险自货物交付第一承运人之时起转移，但甲方须为货物投保运输险。",
+    "start_position": 1267,
+    "end_position": 1355
+  },
+  {
+    "id": "clause-32994287",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 29,
+    "clause_type": "主体与资质",
+    "original_text": "5. 保险：甲方代办运输的，甲方按货值的110%投保综合运输险（含偷窃/提货不着险），保险费由乙方承担。保单受益人为乙方。",
+    "start_position": 1355,
+    "end_position": 1417
+  },
+  {
+    "id": "clause-32994288",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 30,
+    "clause_type": "交付与验收",
+    "original_text": "第五条 验收与质量异议",
+    "start_position": 1417,
+    "end_position": 1430
+  },
+  {
+    "id": "clause-32994289",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 31,
+    "clause_type": "交付与验收",
+    "original_text": "1. 验收标准：以GB/T 467-2010和合同第二条约定的指标为准。",
+    "start_position": 1430,
+    "end_position": 1468
+  },
+  {
+    "id": "clause-32994290",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 32,
+    "clause_type": "其他",
+    "original_text": "2. 质量检验：",
+    "start_position": 1468,
+    "end_position": 1477
+  },
+  {
+    "id": "clause-32994291",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 33,
+    "clause_type": "主体与资质",
+    "original_text": "（1）每批次交货由甲方委托上海期货交易所指定质检机构（如中检集团CCIC或上海有色金属检测中心）出具质量检验报告，检验费用由甲方承担。",
+    "start_position": 1477,
+    "end_position": 1548
+  },
+  {
+    "id": "clause-32994292",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 34,
+    "clause_type": "主体与资质",
+    "original_text": "（2）乙方有权在收到到货通知后3个工作日内派员到交货地点共同取样。乙方放弃共同取样权利的，视为认可甲方的取样程序。",
+    "start_position": 1548,
+    "end_position": 1609
+  },
+  {
+    "id": "clause-32994293",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 35,
+    "clause_type": "质量与违约",
+    "original_text": "3. 质量异议：",
+    "start_position": 1609,
+    "end_position": 1618
+  },
+  {
+    "id": "clause-32994294",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 36,
+    "clause_type": "主体与资质",
+    "original_text": "（1）乙方发现铜含量或杂质含量不符合合同约定的，应在收到质检报告后15个工作日内书面通知甲方，并附第三方权威检测机构（须具备CNAS或CMA资质）出具的复检报告。",
+    "start_position": 1618,
+    "end_position": 1703
+  },
+  {
+    "id": "clause-32994295",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 37,
+    "clause_type": "主体与资质",
+    "original_text": "（2）甲方收到质量异议通知后10个工作日内有权要求以双方共同委托的第三家检测机构进行终裁复检，终裁复检费用由结果不利方承担。",
+    "start_position": 1703,
+    "end_position": 1769
+  },
+  {
+    "id": "clause-32994296",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 38,
+    "clause_type": "质量与违约",
+    "original_text": "（3）逾期未提出质量异议的，视为对质量无异议。",
+    "start_position": 1769,
+    "end_position": 1796
+  },
+  {
+    "id": "clause-32994297",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 39,
+    "clause_type": "质量与违约",
+    "original_text": "4. 质量违约处理：",
+    "start_position": 1796,
+    "end_position": 1807
+  },
+  {
+    "id": "clause-32994298",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 40,
+    "clause_type": "价格与结算",
+    "original_text": "（1）铜含量低于99.99%但高于99.95%的，按合同价的98折结算。",
+    "start_position": 1807,
+    "end_position": 1847
+  },
+  {
+    "id": "clause-32994299",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 41,
+    "clause_type": "主体与资质",
+    "original_text": "（2）铜含量低于99.95%的，乙方有权拒收该批货物。",
+    "start_position": 1847,
+    "end_position": 1878
+  },
+  {
+    "id": "clause-32994300",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 42,
+    "clause_type": "主体与资质",
+    "original_text": "（3）单项杂质含量超过上限但未超过上限2倍的，按合同价的97折结算；超过上限2倍的，乙方有权拒收。",
+    "start_position": 1878,
+    "end_position": 1931
+  },
+  {
+    "id": "clause-32994301",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 43,
+    "clause_type": "主体与资质",
+    "original_text": "5. 数量验收：以甲方仓库地磅称重为准，乙方可派员监磅。计量误差超过±3‰时由双方协商解决，协商不成的以第三方计量机构校准结果为准。",
+    "start_position": 1931,
+    "end_position": 1998
+  },
+  {
+    "id": "clause-32994302",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 44,
+    "clause_type": "价格与结算",
+    "original_text": "第六条 支付与结算",
+    "start_position": 1998,
+    "end_position": 2009
+  },
+  {
+    "id": "clause-32994303",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 45,
+    "clause_type": "价格与结算",
+    "original_text": "1. 预付款：合同签订后5个工作日内，乙方向甲方预付合同暂定总价的20%。预付款在每月结算时按当月实际提货量的对应比例逐月抵扣。",
+    "start_position": 2009,
+    "end_position": 2075
+  },
+  {
+    "id": "clause-32994304",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 46,
+    "clause_type": "价格与结算",
+    "original_text": "2. 结算周期：每月结算一次。甲方于每月末汇总当月全部交货明细，按每批次的最终点价价格计算结算金额，扣除预付款抵扣额后3个工作日内向乙方开具增值税专用发票。",
+    "start_position": 2075,
+    "end_position": 2154
+  },
+  {
+    "id": "clause-32994305",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 47,
+    "clause_type": "主体与资质",
+    "original_text": "3. 尾款支付：乙方应在收到甲方发票后15个工作日内支付结算差额。乙方不得以产品质量异议为由拒绝或迟延支付，除非该批次已按第五条第4款约定进入质量违约处理程序。",
+    "start_position": 2154,
+    "end_position": 2235
+  },
+  {
+    "id": "clause-32994306",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 48,
+    "clause_type": "质量与违约",
+    "original_text": "4. 逾期付款违约金：乙方逾期支付任何款项的，每逾期一日按逾期金额的日万分之三支付违约金。逾期超过30日的，甲方有权暂停后续交货并保留单方解除合同的权利。",
+    "start_position": 2235,
+    "end_position": 2313
+  },
+  {
+    "id": "clause-32994307",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 49,
+    "clause_type": "担保与保证金",
+    "original_text": "第七条 履约保证金",
+    "start_position": 2313,
+    "end_position": 2324
+  },
+  {
+    "id": "clause-32994308",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 50,
+    "clause_type": "主体与资质",
+    "original_text": "1. 合同签订后5个工作日内，乙方向甲方支付履约保证金人民币500万元。",
+    "start_position": 2324,
+    "end_position": 2362
+  },
+  {
+    "id": "clause-32994309",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 51,
+    "clause_type": "主体与资质",
+    "original_text": "2. 合同期满后，如乙方完全履约且无任何违约行为，甲方在合同期满后30个工作日内将履约保证金无息全额退还。",
+    "start_position": 2362,
+    "end_position": 2416
+  },
+  {
+    "id": "clause-32994310",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 52,
+    "clause_type": "主体与资质",
+    "original_text": "3. 如乙方发生逾期付款、逾期提货等违约行为，甲方有权从履约保证金中直接扣除违约金，不足部分仍可向乙方追偿。",
+    "start_position": 2416,
+    "end_position": 2471
+  },
+  {
+    "id": "clause-32994311",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 53,
+    "clause_type": "质量与违约",
+    "original_text": "第八条 违约责任",
+    "start_position": 2471,
+    "end_position": 2481
+  },
+  {
+    "id": "clause-32994312",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 54,
+    "clause_type": "主体与资质",
+    "original_text": "1. 质量违约：按第五条第4款处理。甲方交付的电解铜不符合合同约定标准且乙方选择拒收的，甲方应在15个工作日内重新交付合格的电解铜，逾期未能重新交付的按逾期交货处理。",
+    "start_position": 2481,
+    "end_position": 2566
+  },
+  {
+    "id": "clause-32994313",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 55,
+    "clause_type": "主体与资质",
+    "original_text": "2. 逾期交货：因甲方原因导致月度交付率低于80%的，差额部分每吨扣罚20元，从当月结算款中直接扣除。连续两个月供货不足约定量70%的，乙方有权单方解除合同。",
+    "start_position": 2566,
+    "end_position": 2646
+  },
+  {
+    "id": "clause-32994314",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 56,
+    "clause_type": "主体与资质",
+    "original_text": "3. 逾期提货：因乙方原因未按期提货的，每逾期一日按未提货量的货值的日千分之一支付仓储费，且货物风险自约定提货日起转移至乙方。",
+    "start_position": 2646,
+    "end_position": 2710
+  },
+  {
+    "id": "clause-32994315",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 57,
+    "clause_type": "质量与违约",
+    "original_text": "4. 违约金上限：任何一方累计支付的违约金不超过合同总价的10%。但违约金不足以弥补守约方实际损失的，守约方仍可就超出部分主张赔偿。",
+    "start_position": 2710,
+    "end_position": 2777
+  },
+  {
+    "id": "clause-32994316",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 58,
+    "clause_type": "不可抗力",
+    "original_text": "第九条 不可抗力",
+    "start_position": 2777,
+    "end_position": 2787
+  },
+  {
+    "id": "clause-32994317",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 59,
+    "clause_type": "不可抗力",
+    "original_text": "1. 不可抗力事件包括：地震、洪水、台风、战争、政府禁令/征收、矿山事故导致停产、主要铁路干线中断、重大公共卫生事件。",
+    "start_position": 2787,
+    "end_position": 2848
+  },
+  {
+    "id": "clause-32994318",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 60,
+    "clause_type": "其他",
+    "original_text": "2. 受影响方应在事件发生后48小时内通知对方，7日内提供政府部门、商会或行业协会出具的书面证明。",
+    "start_position": 2848,
+    "end_position": 2898
+  },
+  {
+    "id": "clause-32994319",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 61,
+    "clause_type": "价格与结算",
+    "original_text": "3. 不可抗力持续超过30日的，双方应协商调整交货计划或合同条款。",
+    "start_position": 2898,
+    "end_position": 2932
+  },
+  {
+    "id": "clause-32994320",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 62,
+    "clause_type": "质量与违约",
+    "original_text": "4. 不可抗力持续超过60日的，任何一方有权书面通知对方解除合同，双方互不承担违约责任，但应就已交付部分进行最终结算。",
+    "start_position": 2932,
+    "end_position": 2992
+  },
+  {
+    "id": "clause-32994321",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 63,
+    "clause_type": "不可抗力",
+    "original_text": "5. 不可抗力导致的间接损失（利润损失、停工损失、商誉损失等），双方各自承担。",
+    "start_position": 2992,
+    "end_position": 3032
+  },
+  {
+    "id": "clause-32994322",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 64,
+    "clause_type": "争议解决",
+    "original_text": "第十条 争议解决",
+    "start_position": 3032,
+    "end_position": 3042
+  },
+  {
+    "id": "clause-32994323",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 65,
+    "clause_type": "争议解决",
+    "original_text": "1. 凡因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。",
+    "start_position": 3042,
+    "end_position": 3082
+  },
+  {
+    "id": "clause-32994324",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 66,
+    "clause_type": "争议解决",
+    "original_text": "2. 协商不成的，任何一方均可提交中国国际经济贸易仲裁委员会（CIETAC）按其届时有效的仲裁规则在上海仲裁。",
+    "start_position": 3082,
+    "end_position": 3138
+  },
+  {
+    "id": "clause-32994325",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 67,
+    "clause_type": "争议解决",
+    "original_text": "3. 仲裁裁决是终局的，对双方均有约束力。",
+    "start_position": 3138,
+    "end_position": 3160
+  },
+  {
+    "id": "clause-32994326",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 68,
+    "clause_type": "其他",
+    "original_text": "4. 本合同适用中华人民共和国法律。",
+    "start_position": 3160,
+    "end_position": 3179
+  },
+  {
+    "id": "clause-32994327",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 69,
+    "clause_type": "其他",
+    "original_text": "第十一条 附则",
+    "start_position": 3179,
+    "end_position": 3188
+  },
+  {
+    "id": "clause-32994328",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 70,
+    "clause_type": "其他",
+    "original_text": "1. 本合同自双方盖章之日起生效。",
+    "start_position": 3188,
+    "end_position": 3207
+  },
+  {
+    "id": "clause-32994329",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 71,
+    "clause_type": "其他",
+    "original_text": "2. 本合同一式四份，甲乙双方各执两份，具有同等法律效力。",
+    "start_position": 3207,
+    "end_position": 3237
+  },
+  {
+    "id": "clause-32994330",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 72,
+    "clause_type": "交付与验收",
+    "original_text": "3. 本合同附件包括：\n   - 附件一：SHFE注册品牌清单\n   - 附件二：质检取样操作规范\n   - 附件三：货物运输及保险细则",
+    "start_position": 3237,
+    "end_position": 3306
+  },
+  {
+    "id": "clause-32994331",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 73,
+    "clause_type": "其他",
+    "original_text": "4. 本合同任何修改、补充均须以书面形式经双方盖章确认。",
+    "start_position": 3306,
+    "end_position": 3335
+  },
+  {
+    "id": "clause-32994332",
+    "contract_id": "contracts-B1B2EA9F",
+    "clause_no": 74,
+    "clause_type": "争议解决",
+    "original_text": "5. 本合同不应包含\"最终解释权\"类条款——双方对本合同条款的解释发生争议时，应依据《中华人民共和国民法典》第498条按通常理解解释，并作出不利于格式条款提供方的解释。",
+    "start_position": 3335,
+    "end_position": 3420
+  },
+  {
+    "id": "clause-32994333",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 1,
+    "clause_type": "主体与资质",
+    "original_text": "第一条 合同双方\n甲方（买方）：宝山钢铁股份有限公司\n地址：上海市宝山区富锦路885号\n法定代表人：邹继新\n乙方（卖方）：力拓矿业集团（Rio Tinto Iron Ore）\n地址：澳大利亚西澳大利亚州珀斯市圣乔治街152号\n法定代表人：（以乙方授权签字人为准）\n双方依照《中华人民共和国民法典》及相关法律法规、国际贸易惯例（INCOTERMS 2020），本着平等互利的原则，就铁矿石采购事宜达成如下协议。",
+    "start_position": 7,
+    "end_position": 213
+  },
+  {
+    "id": "clause-32994334",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 2,
+    "clause_type": "标的与数量",
+    "original_text": "第二条 标的物",
+    "start_position": 213,
+    "end_position": 222
+  },
+  {
+    "id": "clause-32994335",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 3,
+    "clause_type": "标的与数量",
+    "original_text": "1. 标的物名称：皮尔巴拉混合粉矿（Pilbara Blend Fines，简称PBF）",
+    "start_position": 222,
+    "end_position": 268
+  },
+  {
+    "id": "clause-32994336",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 4,
+    "clause_type": "其他",
+    "original_text": "2. 产地：澳大利亚西澳大利亚州皮尔巴拉地区",
+    "start_position": 268,
+    "end_position": 291
+  },
+  {
+    "id": "clause-32994337",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 5,
+    "clause_type": "其他",
+    "original_text": "3. 执行标准：ISO 3082《铁矿石取样和制样方法》、ISO 2596《铁矿石 分析试样中湿存水的测定》、ISO 9516-1《铁矿石 用X射线荧光光谱法测定各种元素》。",
+    "start_position": 291,
+    "end_position": 379
+  },
+  {
+    "id": "clause-32994338",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 6,
+    "clause_type": "标的与数量",
+    "original_text": "4. 规格指标：",
+    "start_position": 379,
+    "end_position": 387
+  },
+  {
+    "id": "clause-32994339",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 7,
+    "clause_type": "价格与结算",
+    "original_text": "| 指标 | 基准值 | 拒收值 | 允许波动范围 |\n|------|--------|--------|------------|\n| 铁含量（Fe） | 61.5% | <58.0% | ±1.0%（正常波动，不触发价格调整） |\n| 二氧化硅（SiO2） | 4.2% | >8.0% | ≤基准值+2.0%（正常波动） |\n| 三氧化二铝（Al2O3） | 2.4% | >4.0% | ≤基准值+1.0%（正常波动） |\n| 磷（P） | 0.085% | >0.150% | ≤基准值+0.030%（正常波动） |\n| 硫（S） | 0.025% | >0.100% | ≤基准值+0.020%（正常波动） |\n| 水分（H2O） | 8.0%（免费水分） | >12.0% | 超出8.0%部分按重量扣减 |\n| 粒度（<6.3mm） | 35% | >45% | — |\n| 粒度（>31.5mm） | 5% | >15% | — |",
+    "start_position": 389,
+    "end_position": 815
+  },
+  {
+    "id": "clause-32994340",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 8,
+    "clause_type": "标的与数量",
+    "original_text": "5. 数量：全年720万吨（+10%/-10%，由卖方选择）。月度均量60万吨，允许月度间±15%浮动，但季度总交付量不得低于季度均量的85%。",
+    "start_position": 816,
+    "end_position": 890
+  },
+  {
+    "id": "clause-32994341",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 9,
+    "clause_type": "价格与结算",
+    "original_text": "6. 溢短装：单船装载量允许±10%浮动，按实际装载量结算。",
+    "start_position": 890,
+    "end_position": 921
+  },
+  {
+    "id": "clause-32994342",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 10,
+    "clause_type": "价格与结算",
+    "original_text": "第三条 价格与作价机制",
+    "start_position": 921,
+    "end_position": 934
+  },
+  {
+    "id": "clause-32994343",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 11,
+    "clause_type": "其他",
+    "original_text": "1. 作价方式：Platts指数月均价定价。",
+    "start_position": 934,
+    "end_position": 958
+  },
+  {
+    "id": "clause-32994344",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 12,
+    "clause_type": "价格与结算",
+    "original_text": "2. 价格公式：最终结算价（美元/干公吨，CFR中国主要港口）= Platts 62% Fe CFR China月度均价（以交货月前一个月的Platts Iron Ore & Steel Index发布的日均价的算术平均值）+ 品质升贴水调整。",
+    "start_position": 958,
+    "end_position": 1081
+  },
+  {
+    "id": "clause-32994345",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 13,
+    "clause_type": "价格与结算",
+    "original_text": "3. 品质升贴水调整（以美元/干公吨计）：",
+    "start_position": 1081,
+    "end_position": 1103
+  },
+  {
+    "id": "clause-32994346",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 14,
+    "clause_type": "主体与资质",
+    "original_text": "（一）铁含量调整：\n- Fe > 62.0%：每增加0.1%加价（基准价×0.1/62）美元/干公吨。\n- 60.0% ≤ Fe < 61.5%：每减少0.1%扣减（基准价×0.12/62）美元/干公吨。\n- 58.0% ≤ Fe < 60.0%：每减少0.1%扣减（基准价×0.15/62）美元/干公吨。\n- Fe < 58.0%：甲方有权拒收。",
+    "start_position": 1103,
+    "end_position": 1279
+  },
+  {
+    "id": "clause-32994347",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 15,
+    "clause_type": "主体与资质",
+    "original_text": "（二）二氧化硅调整：\n- SiO2 > 6.2%：每增加0.1%扣减0.15美元/干公吨。\n- SiO2 > 8.0%：甲方有权拒收。",
+    "start_position": 1279,
+    "end_position": 1348
+  },
+  {
+    "id": "clause-32994348",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 16,
+    "clause_type": "主体与资质",
+    "original_text": "（三）三氧化二铝调整：\n- Al2O3 > 3.4%：每增加0.1%扣减0.20美元/干公吨。\n- Al2O3 > 4.0%：甲方有权拒收。",
+    "start_position": 1348,
+    "end_position": 1420
+  },
+  {
+    "id": "clause-32994349",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 17,
+    "clause_type": "主体与资质",
+    "original_text": "（四）磷调整：\n- P > 0.115%：每增加0.001%扣减0.05美元/干公吨。\n- P > 0.150%：甲方有权拒收。",
+    "start_position": 1420,
+    "end_position": 1486
+  },
+  {
+    "id": "clause-32994350",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 18,
+    "clause_type": "价格与结算",
+    "original_text": "4. 粒度调整：\n- 粒度（<6.3mm）> 40%：每增加1%扣减0.10美元/干公吨。\n- 粒度（>31.5mm）> 10%：每增加1%扣减0.10美元/干公吨。",
+    "start_position": 1486,
+    "end_position": 1571
+  },
+  {
+    "id": "clause-32994351",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 19,
+    "clause_type": "其他",
+    "original_text": "5. 水分扣减：实际水分超出8.0%免费水分基准的部分，按实际重量扣除（以湿公吨换算干公吨）。",
+    "start_position": 1571,
+    "end_position": 1620
+  },
+  {
+    "id": "clause-32994352",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 20,
+    "clause_type": "价格与结算",
+    "original_text": "6. 计价单位：美元/干公吨。汇率以付款日中国人民银行公布的美元兑人民币中间价为准。",
+    "start_position": 1620,
+    "end_position": 1664
+  },
+  {
+    "id": "clause-32994353",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 21,
+    "clause_type": "交付与验收",
+    "original_text": "第四条 交付与运输",
+    "start_position": 1664,
+    "end_position": 1675
+  },
+  {
+    "id": "clause-32994354",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 22,
+    "clause_type": "其他",
+    "original_text": "1. 贸易术语：CFR中国主要港口（INCOTERMS 2020）。",
+    "start_position": 1675,
+    "end_position": 1711
+  },
+  {
+    "id": "clause-32994355",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 23,
+    "clause_type": "其他",
+    "original_text": "2. 装货港：澳大利亚丹皮尔港（Port Dampier）或黑德兰港（Port Hedland），由卖方选择。",
+    "start_position": 1711,
+    "end_position": 1767
+  },
+  {
+    "id": "clause-32994356",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 24,
+    "clause_type": "主体与资质",
+    "original_text": "3. 卸货港：中国日照港、曹妃甸港、湛江港，每船次由甲方在船舶装货前15日通知乙方具体卸货港。",
+    "start_position": 1767,
+    "end_position": 1815
+  },
+  {
+    "id": "clause-32994357",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 25,
+    "clause_type": "主体与资质",
+    "original_text": "4. 船期安排：每月装船不少于5船次，每船次装载量10-15万吨（好望角型散货船Capesize）。甲方应于每月15日前向乙方提供次月的初步提货计划，最终确认不晚于装船前10个工作日。",
+    "start_position": 1815,
+    "end_position": 1908
+  },
+  {
+    "id": "clause-32994358",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 26,
+    "clause_type": "主体与资质",
+    "original_text": "5. 卸货速率：甲方保证卸货港的卸货速率不低于35,000公吨/天（良好天气工作日）。因甲方原因导致卸货速率低于此标准的，产生的滞期费由甲方承担。",
+    "start_position": 1908,
+    "end_position": 1982
+  },
+  {
+    "id": "clause-32994359",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 27,
+    "clause_type": "交付与验收",
+    "original_text": "6. 滞期费：船舶到达卸货港后，免费卸货时间为36小时（自递交卸货准备就绪通知书起算）。超出免费时间后的滞期费率为2.5万美元/天（按比例计算到分钟）。",
+    "start_position": 1982,
+    "end_position": 2059
+  },
+  {
+    "id": "clause-32994360",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 28,
+    "clause_type": "主体与资质",
+    "original_text": "7. 速遣费：卸货时间少于免费时间的，甲方向乙方收取速遣费，费率为滞期费率的50%（1.25万美元/天）。",
+    "start_position": 2059,
+    "end_position": 2113
+  },
+  {
+    "id": "clause-32994361",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 29,
+    "clause_type": "交付与验收",
+    "original_text": "第五条 质量检验与验收",
+    "start_position": 2113,
+    "end_position": 2126
+  },
+  {
+    "id": "clause-32994362",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 30,
+    "clause_type": "其他",
+    "original_text": "1. 装港检验：",
+    "start_position": 2126,
+    "end_position": 2136
+  },
+  {
+    "id": "clause-32994363",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 31,
+    "clause_type": "其他",
+    "original_text": "（1）装货港由卖方委托SGS或AHK（Alfred H Knight）等国际独立检验机构在装船过程中进行机械取样和检测。",
+    "start_position": 2136,
+    "end_position": 2200
+  },
+  {
+    "id": "clause-32994364",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 32,
+    "clause_type": "其他",
+    "original_text": "（2）取样方法：按ISO 3082标准进行，从装船皮带上每30秒截取一次样本，全船次合并为一个综合样品。",
+    "start_position": 2200,
+    "end_position": 2256
+  },
+  {
+    "id": "clause-32994365",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 33,
+    "clause_type": "争议解决",
+    "original_text": "（3）综合样品分为四份：卖方留存一份、买方留存一份、仲裁备用两份（由双方共同指定的第三方实验室封存）。",
+    "start_position": 2256,
+    "end_position": 2311
+  },
+  {
+    "id": "clause-32994366",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 34,
+    "clause_type": "其他",
+    "original_text": "2. 卸港检验：",
+    "start_position": 2311,
+    "end_position": 2321
+  },
+  {
+    "id": "clause-32994367",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 35,
+    "clause_type": "主体与资质",
+    "original_text": "（1）卸货港由甲方委托CCIC（中国检验认证集团）等独立检验机构在卸船过程中进行机械取样和检测。",
+    "start_position": 2321,
+    "end_position": 2373
+  },
+  {
+    "id": "clause-32994368",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 36,
+    "clause_type": "其他",
+    "original_text": "（2）取样方法和标准与装港一致。",
+    "start_position": 2373,
+    "end_position": 2393
+  },
+  {
+    "id": "clause-32994369",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 37,
+    "clause_type": "价格与结算",
+    "original_text": "3. 结算依据：",
+    "start_position": 2393,
+    "end_position": 2403
+  },
+  {
+    "id": "clause-32994370",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 38,
+    "clause_type": "价格与结算",
+    "original_text": "（1）铁含量以装港检测结果为准，作为临时结算依据。",
+    "start_position": 2403,
+    "end_position": 2432
+  },
+  {
+    "id": "clause-32994371",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 39,
+    "clause_type": "交付与验收",
+    "original_text": "（2）水分以卸港检测结果为准，用于最终水分扣减计算（因运输过程中水分可能发生变化）。",
+    "start_position": 2432,
+    "end_position": 2478
+  },
+  {
+    "id": "clause-32994372",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 40,
+    "clause_type": "其他",
+    "original_text": "（3）如装港与卸港铁含量检测结果差异在0.3%以内（含），以装港结果为准。",
+    "start_position": 2478,
+    "end_position": 2519
+  },
+  {
+    "id": "clause-32994373",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 41,
+    "clause_type": "争议解决",
+    "original_text": "（4）如差异超过0.3%，双方协商解决；协商不成的，以双方共同委托的第三家独立检验机构（Umpire）对仲裁样品进行检测的结果为终裁依据，终裁费用由结果不利方承担。",
+    "start_position": 2519,
+    "end_position": 2605
+  },
+  {
+    "id": "clause-32994374",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 42,
+    "clause_type": "主体与资质",
+    "original_text": "4. 质量异议：甲方应在卸港检验报告出具后30日内书面通知乙方。逾期视为对质量无异议。",
+    "start_position": 2605,
+    "end_position": 2650
+  },
+  {
+    "id": "clause-32994375",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 43,
+    "clause_type": "价格与结算",
+    "original_text": "第六条 付款与结算",
+    "start_position": 2650,
+    "end_position": 2661
+  },
+  {
+    "id": "clause-32994376",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 44,
+    "clause_type": "主体与资质",
+    "original_text": "1. 临时付款：每船次装船后，乙方凭临时发票（Provisional Invoice，按装港检测结果和装船日Platts指数计算）、提单副本、装港质检报告向甲方收取货值的95%作为临时付款。甲方应在收到齐全单据后5个工作日内以电汇（T/T）支付。",
+    "start_position": 2661,
+    "end_position": 2786
+  },
+  {
+    "id": "clause-32994377",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 45,
+    "clause_type": "价格与结算",
+    "original_text": "2. 最终结算：卸货后，双方按第三条约定的最终结算公式确认最终价格。乙方开具最终发票（Final Invoice）和贷方/借方票据（Credit/Debit Note），差额在5个工作日内结清。",
+    "start_position": 2786,
+    "end_position": 2884
+  },
+  {
+    "id": "clause-32994378",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 46,
+    "clause_type": "价格与结算",
+    "original_text": "3. 付款货币：美元。",
+    "start_position": 2884,
+    "end_position": 2896
+  },
+  {
+    "id": "clause-32994379",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 47,
+    "clause_type": "主体与资质",
+    "original_text": "4. 乙方须在临时付款后15日内向甲方开具形式发票（Commercial Invoice），以满足中国海关进口报关要求。",
+    "start_position": 2896,
+    "end_position": 2957
+  },
+  {
+    "id": "clause-32994380",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 48,
+    "clause_type": "担保与保证金",
+    "original_text": "第七条 履约保证金与母公司担保",
+    "start_position": 2957,
+    "end_position": 2974
+  },
+  {
+    "id": "clause-32994381",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 49,
+    "clause_type": "主体与资质",
+    "original_text": "1. 乙方须在合同签订后10个工作日内提供力拓集团（Rio Tinto plc）出具的母公司履约担保函（Performance Guarantee），担保金额为合同总价的15%。",
+    "start_position": 2974,
+    "end_position": 3065
+  },
+  {
+    "id": "clause-32994382",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 50,
+    "clause_type": "价格与结算",
+    "original_text": "2. 担保期限覆盖整个合同履行期加上所有质量异议期和尾款结算期。",
+    "start_position": 3065,
+    "end_position": 3098
+  },
+  {
+    "id": "clause-32994383",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 51,
+    "clause_type": "不可抗力",
+    "original_text": "第八条 不可抗力",
+    "start_position": 3098,
+    "end_position": 3108
+  },
+  {
+    "id": "clause-32994384",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 52,
+    "clause_type": "交付与验收",
+    "original_text": "1. 不可抗力事件定义：包括但不限于地震、洪水、飓风/台风、战争（包括宣战或未宣战的战争行为）、港口封锁、政府禁令/征收/禁运、矿山事故或塌方、主要铁路干线中断、流行病/大流行病导致港口或矿山关闭、装货港或卸货港严重拥堵（船舶等待超过15天）。",
+    "start_position": 3108,
+    "end_position": 3232
+  },
+  {
+    "id": "clause-32994385",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 53,
+    "clause_type": "不可抗力",
+    "original_text": "2. 通知与证明：受影响方应在事件发生后48小时内通知对方，7日内提供由事件发生地政府部门或商会出具的不可抗力证明文件。",
+    "start_position": 3232,
+    "end_position": 3293
+  },
+  {
+    "id": "clause-32994386",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 54,
+    "clause_type": "其他",
+    "original_text": "3. 后果处理：",
+    "start_position": 3293,
+    "end_position": 3302
+  },
+  {
+    "id": "clause-32994387",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 55,
+    "clause_type": "交付与验收",
+    "original_text": "（1）不可抗力持续不超过30日的，交货期限相应顺延。",
+    "start_position": 3302,
+    "end_position": 3332
+  },
+  {
+    "id": "clause-32994388",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 56,
+    "clause_type": "标的与数量",
+    "original_text": "（2）不可抗力持续超过30日但不超过60日的，双方协商调整交货计划和月度数量。",
+    "start_position": 3332,
+    "end_position": 3375
+  },
+  {
+    "id": "clause-32994389",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 57,
+    "clause_type": "质量与违约",
+    "original_text": "（3）不可抗力持续超过60日的，任何一方有权书面通知对方就受影响部分解除合同，双方互不追究违约责任。",
+    "start_position": 3375,
+    "end_position": 3429
+  },
+  {
+    "id": "clause-32994390",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 58,
+    "clause_type": "不可抗力",
+    "original_text": "4. 不可抗力导致的间接损失（利润损失、停工损失、商誉损失等），双方各自承担。",
+    "start_position": 3429,
+    "end_position": 3469
+  },
+  {
+    "id": "clause-32994391",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 59,
+    "clause_type": "争议解决",
+    "original_text": "第九条 争议解决",
+    "start_position": 3469,
+    "end_position": 3479
+  },
+  {
+    "id": "clause-32994392",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 60,
+    "clause_type": "争议解决",
+    "original_text": "1. 凡因本合同引起的或与本合同有关的任何争议，双方应首先通过友好协商解决。",
+    "start_position": 3479,
+    "end_position": 3519
+  },
+  {
+    "id": "clause-32994393",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 61,
+    "clause_type": "争议解决",
+    "original_text": "2. 协商不成的，任何一方均可提交香港国际仲裁中心（HKIAC）按其届时有效的仲裁规则在香港仲裁。",
+    "start_position": 3519,
+    "end_position": 3569
+  },
+  {
+    "id": "clause-32994394",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 62,
+    "clause_type": "争议解决",
+    "original_text": "3. 仲裁语言为英文，仲裁庭由三名仲裁员组成（双方各指定一名，第三名由双方共同指定或由HKIAC指定）。",
+    "start_position": 3569,
+    "end_position": 3622
+  },
+  {
+    "id": "clause-32994395",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 63,
+    "clause_type": "争议解决",
+    "original_text": "4. 仲裁裁决是终局的，对双方均有约束力。",
+    "start_position": 3622,
+    "end_position": 3644
+  },
+  {
+    "id": "clause-32994396",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 64,
+    "clause_type": "其他",
+    "original_text": "5. 本合同适用英国法（English Law），但不包括其冲突法规则。",
+    "start_position": 3644,
+    "end_position": 3681
+  },
+  {
+    "id": "clause-32994397",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 65,
+    "clause_type": "其他",
+    "original_text": "第十条 附则",
+    "start_position": 3681,
+    "end_position": 3689
+  },
+  {
+    "id": "clause-32994398",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 66,
+    "clause_type": "其他",
+    "original_text": "1. 本合同以英文版本为准，中文版本仅供参考。双方签署英文版和中文版各两份，两种版本具有同等法律效力（但在解释发生冲突时以英文版为准）。",
+    "start_position": 3689,
+    "end_position": 3759
+  },
+  {
+    "id": "clause-32994399",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 67,
+    "clause_type": "主体与资质",
+    "original_text": "2. 本合同自双方授权代表签署并加盖公章（或公司印章）之日起生效。",
+    "start_position": 3759,
+    "end_position": 3793
+  },
+  {
+    "id": "clause-32994400",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 68,
+    "clause_type": "价格与结算",
+    "original_text": "3. 本合同有效期自生效之日起至2026年12月31日止（交货期限），结算和质保条款在合同期满后继续有效至完全履行完毕。",
+    "start_position": 3793,
+    "end_position": 3854
+  },
+  {
+    "id": "clause-32994401",
+    "contract_id": "contracts-A868BCCE",
+    "clause_no": 69,
+    "clause_type": "其他",
+    "original_text": "4. 本合同不得包含\"最终解释权\"类条款。",
+    "start_position": 3854,
+    "end_position": 3876
+  },
+  {
+    "id": "clause-32994402",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 1,
+    "clause_type": "主体与资质",
+    "original_text": "第一条 合同双方\n甲方（卖方）：恒力石化（大连）有限公司\n地址：辽宁省大连长兴岛经济区长松路299号\n法定代表人：范红卫\n乙方（买方）：桐昆集团股份有限公司\n地址：浙江省桐乡市洲泉镇工业园区\n法定代表人：陈士良\n双方依照《中华人民共和国民法典》及相关法律法规，经友好协商，就PTA（精对苯二甲酸）买卖事宜达成如下协议。",
+    "start_position": 15,
+    "end_position": 176
+  },
+  {
+    "id": "clause-32994403",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 2,
+    "clause_type": "标的与数量",
+    "original_text": "第二条 标的物",
+    "start_position": 176,
+    "end_position": 185
+  },
+  {
+    "id": "clause-32994404",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 3,
+    "clause_type": "标的与数量",
+    "original_text": "1. 标的物名称：精对苯二甲酸（Purified Terephthalic Acid，简称PTA）。",
+    "start_position": 185,
+    "end_position": 237
+  },
+  {
+    "id": "clause-32994405",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 4,
+    "clause_type": "其他",
+    "original_text": "2. 执行标准：SH/T 1612.1-2005《工业用精对苯二甲酸》。",
+    "start_position": 237,
+    "end_position": 274
+  },
+  {
+    "id": "clause-32994406",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 5,
+    "clause_type": "标的与数量",
+    "original_text": "3. 规格指标：",
+    "start_position": 274,
+    "end_position": 282
+  },
+  {
+    "id": "clause-32994407",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 6,
+    "clause_type": "其他",
+    "original_text": "| 指标 | 单位 | 保证值 | 拒收值 |\n|------|------|--------|--------|\n| 纯度（PTA含量） | %（质量分数） | ≥99.50 | <99.00 |\n| 酸值 | mg KOH/g | 675±2 | <670或>680 |\n| 4-羧基苯甲醛（4-CBA） | mg/kg | ≤25 | >50 |\n| 对甲基苯甲酸（p-TOL） | mg/kg | ≤150 | >300 |\n| 总重金属（钼、钴、锰等） | mg/kg | ≤5 | >10 |\n| 水分 | %（质量分数） | ≤0.20 | >0.50 |\n| 灰分 | mg/kg | ≤15 | >30 |\n| 色度（5% DMF溶液）b值 | — | ≤1.0 | >2.0 |\n| 平均粒径 | μm | 120±30 | — |",
+    "start_position": 284,
+    "end_position": 660
+  },
+  {
+    "id": "clause-32994408",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 7,
+    "clause_type": "交付与验收",
+    "original_text": "4. 包装：1,000kg/袋（吨袋），内衬防潮PE袋，外覆聚丙烯编织袋。包装须满足长途公路运输和仓库堆存12个月以上的防护要求。",
+    "start_position": 661,
+    "end_position": 728
+  },
+  {
+    "id": "clause-32994409",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 8,
+    "clause_type": "标的与数量",
+    "original_text": "5. 数量：年度总量36万吨（±10%，由买方选择）。月度均量3万吨，允许月度间±20%浮动。",
+    "start_position": 728,
+    "end_position": 776
+  },
+  {
+    "id": "clause-32994410",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 9,
+    "clause_type": "标的与数量",
+    "original_text": "6. 溢短装：每批次交货数量的允许偏差为±3%（单车次）。月累计交货数量的允许偏差为±10%。",
+    "start_position": 776,
+    "end_position": 824
+  },
+  {
+    "id": "clause-32994411",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 10,
+    "clause_type": "价格与结算",
+    "original_text": "第三条 价格与作价机制",
+    "start_position": 824,
+    "end_position": 837
+  },
+  {
+    "id": "clause-32994412",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 11,
+    "clause_type": "其他",
+    "original_text": "1. 作价方式：郑州商品交易所（ZCE）PTA期货点价 + 现货升贴水。",
+    "start_position": 837,
+    "end_position": 875
+  },
+  {
+    "id": "clause-32994413",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 12,
+    "clause_type": "价格与结算",
+    "original_text": "2. 价格公式：结算价 = 点价价格 + 升贴水。",
+    "start_position": 875,
+    "end_position": 901
+  },
+  {
+    "id": "clause-32994414",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 13,
+    "clause_type": "主体与资质",
+    "original_text": "3. 点价基准：以郑州商品交易所PTA期货主力合约的日盘结算价为准。乙方可在作价期内选择任一日进行点价。",
+    "start_position": 901,
+    "end_position": 954
+  },
+  {
+    "id": "clause-32994415",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 14,
+    "clause_type": "价格与结算",
+    "original_text": "4. 升贴水：合同签订日升贴水为+80元/吨（升水，含运输至桐乡地区运费）。在作价期内固定不变。如运输市场发生重大变化（涨跌幅超过30%），双方另行协商调整。",
+    "start_position": 954,
+    "end_position": 1034
+  },
+  {
+    "id": "clause-32994416",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 15,
+    "clause_type": "其他",
+    "original_text": "5. 作价期：",
+    "start_position": 1034,
+    "end_position": 1042
+  },
+  {
+    "id": "clause-32994417",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 16,
+    "clause_type": "主体与资质",
+    "original_text": "（1）乙方有权在合同签订后至交货月前一个月的最后一个交易日内进行点价。",
+    "start_position": 1042,
+    "end_position": 1081
+  },
+  {
+    "id": "clause-32994418",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 17,
+    "clause_type": "其他",
+    "original_text": "（2）每批次点价不得少于500吨。",
+    "start_position": 1081,
+    "end_position": 1102
+  },
+  {
+    "id": "clause-32994419",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 18,
+    "clause_type": "价格与结算",
+    "original_text": "（3）逾期未点价部分，按交货月第一个交易日的结算价确定。",
+    "start_position": 1102,
+    "end_position": 1134
+  },
+  {
+    "id": "clause-32994420",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 19,
+    "clause_type": "主体与资质",
+    "original_text": "（4）点价确认函在甲方收到乙方点价通知后当日发出。",
+    "start_position": 1134,
+    "end_position": 1163
+  },
+  {
+    "id": "clause-32994421",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 20,
+    "clause_type": "其他",
+    "original_text": "6. 基准交割库：郑州商品交易所指定PTA交割仓库。如采用非交割库提货，升贴水另行协商。",
+    "start_position": 1163,
+    "end_position": 1208
+  },
+  {
+    "id": "clause-32994422",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 21,
+    "clause_type": "交付与验收",
+    "original_text": "第四条 交付与运输",
+    "start_position": 1208,
+    "end_position": 1219
+  },
+  {
+    "id": "clause-32994423",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 22,
+    "clause_type": "主体与资质",
+    "original_text": "1. 交货方式：甲方代办公路运输至乙方指定工厂（浙江省桐乡市洲泉镇工业园区）。",
+    "start_position": 1219,
+    "end_position": 1260
+  },
+  {
+    "id": "clause-32994424",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 23,
+    "clause_type": "主体与资质",
+    "original_text": "2. 贸易术语：DAP（Delivered at Place，INCOTERMS 2020）乙方工厂。",
+    "start_position": 1260,
+    "end_position": 1312
+  },
+  {
+    "id": "clause-32994425",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 24,
+    "clause_type": "交付与验收",
+    "original_text": "3. 运输车辆：须使用配备GPS定位系统的厢式货车或高栏货车，具备防雨、防潮措施。运输车辆应专车专用，不得与化学品、农药、化肥等混装。",
+    "start_position": 1312,
+    "end_position": 1380
+  },
+  {
+    "id": "clause-32994426",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 25,
+    "clause_type": "主体与资质",
+    "original_text": "4. 交货期限：自2026年7月1日起至2027年6月30日止。每月交货不少于2.5万吨，甲方应于每月25日前向乙方提交次月交货计划，经乙方确认后执行。",
+    "start_position": 1380,
+    "end_position": 1457
+  },
+  {
+    "id": "clause-32994427",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 26,
+    "clause_type": "主体与资质",
+    "original_text": "5. 风险转移：货物风险自货物运抵乙方工厂、乙方签署收货确认单之时起转移至乙方。",
+    "start_position": 1457,
+    "end_position": 1498
+  },
+  {
+    "id": "clause-32994428",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 27,
+    "clause_type": "主体与资质",
+    "original_text": "6. 保险：甲方按货值的110%投保公路运输综合险（含盗窃/提货不着险/雨淋险），保险费由甲方承担。保单受益人为乙方。",
+    "start_position": 1498,
+    "end_position": 1558
+  },
+  {
+    "id": "clause-32994429",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 28,
+    "clause_type": "交付与验收",
+    "original_text": "第五条 质量验收与异议",
+    "start_position": 1558,
+    "end_position": 1571
+  },
+  {
+    "id": "clause-32994430",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 29,
+    "clause_type": "其他",
+    "original_text": "1. 取样方法：",
+    "start_position": 1571,
+    "end_position": 1581
+  },
+  {
+    "id": "clause-32994431",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 30,
+    "clause_type": "其他",
+    "original_text": "（1）每批次（单车次，约32吨）为一个取样单元。",
+    "start_position": 1581,
+    "end_position": 1609
+  },
+  {
+    "id": "clause-32994432",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 31,
+    "clause_type": "其他",
+    "original_text": "（2）按SH/T 1612.1-2005附录A规定的取样方法，从吨袋中分层取样（上部、中部、下部各取约100g），合并为一个综合样品。",
+    "start_position": 1609,
+    "end_position": 1680
+  },
+  {
+    "id": "clause-32994433",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 32,
+    "clause_type": "主体与资质",
+    "original_text": "（3）综合样品缩分为三份：乙方留存一份、甲方留存一份、仲裁备用一份（双方共同指定的第三方实验室封存，保存期不少于90日）。",
+    "start_position": 1680,
+    "end_position": 1745
+  },
+  {
+    "id": "clause-32994434",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 33,
+    "clause_type": "主体与资质",
+    "original_text": "2. 验收：乙方在收到货物后5个工作日内完成外观检验（包装是否完好、是否有污染或受潮迹象），15个工作日内完成质量检测并出具检验报告。检测方法按SH/T 1612.1-2005执行。",
+    "start_position": 1745,
+    "end_position": 1838
+  },
+  {
+    "id": "clause-32994435",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 34,
+    "clause_type": "质量与违约",
+    "original_text": "3. 质量异议：",
+    "start_position": 1838,
+    "end_position": 1848
+  },
+  {
+    "id": "clause-32994436",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 35,
+    "clause_type": "主体与资质",
+    "original_text": "（1）乙方发现任何指标不符合合同约定的，应在15个工作日内书面通知甲方，并提供详细检测数据。",
+    "start_position": 1848,
+    "end_position": 1898
+  },
+  {
+    "id": "clause-32994437",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 36,
+    "clause_type": "主体与资质",
+    "original_text": "（2）甲方收到异议通知后7个工作日内有权要求复检。双方共同委托具有CNAS资质的第三方检测机构对仲裁备用样品进行终裁复检。",
+    "start_position": 1898,
+    "end_position": 1963
+  },
+  {
+    "id": "clause-32994438",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 37,
+    "clause_type": "其他",
+    "original_text": "（3）终裁复检费用由结果不利方承担。",
+    "start_position": 1963,
+    "end_position": 1985
+  },
+  {
+    "id": "clause-32994439",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 38,
+    "clause_type": "其他",
+    "original_text": "（4）逾期未提出异议的，视为对质量无异议。",
+    "start_position": 1985,
+    "end_position": 2010
+  },
+  {
+    "id": "clause-32994440",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 39,
+    "clause_type": "质量与违约",
+    "original_text": "4. 质量违约处理：",
+    "start_position": 2010,
+    "end_position": 2022
+  },
+  {
+    "id": "clause-32994441",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 40,
+    "clause_type": "价格与结算",
+    "original_text": "（1）PTA纯度低于99.50%但高于99.00%的，每减少0.1%扣减结算价15元/吨。",
+    "start_position": 2022,
+    "end_position": 2071
+  },
+  {
+    "id": "clause-32994442",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 41,
+    "clause_type": "价格与结算",
+    "original_text": "（2）4-CBA含量超过25mg/kg但不超过50mg/kg的，每增加5mg/kg扣减结算价5元/吨。",
+    "start_position": 2071,
+    "end_position": 2126
+  },
+  {
+    "id": "clause-32994443",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 42,
+    "clause_type": "价格与结算",
+    "original_text": "（3）水分超过0.20%但不超过0.50%的，超出部分按实际重量扣除后结算。",
+    "start_position": 2126,
+    "end_position": 2168
+  },
+  {
+    "id": "clause-32994444",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 43,
+    "clause_type": "主体与资质",
+    "original_text": "（4）任何指标超过拒收值的，乙方有权拒收该批货物，并由甲方承担退货运输费用。",
+    "start_position": 2168,
+    "end_position": 2210
+  },
+  {
+    "id": "clause-32994445",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 44,
+    "clause_type": "主体与资质",
+    "original_text": "5. 保质期：PTA自生产日期起保质期为12个月。甲方交付的PTA剩余保质期不得少于9个月（以交付日计算）。剩余保质期不足9个月的，乙方有权拒收或按合同价的95%折价结算。",
+    "start_position": 2210,
+    "end_position": 2298
+  },
+  {
+    "id": "clause-32994446",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 45,
+    "clause_type": "价格与结算",
+    "original_text": "第六条 支付与结算",
+    "start_position": 2298,
+    "end_position": 2309
+  },
+  {
+    "id": "clause-32994447",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 46,
+    "clause_type": "发票与税务",
+    "original_text": "1. 付款条件：每批次货物运抵乙方工厂并验收合格后7个工作日内，甲方向乙方开具增值税专用发票（税率13%）。乙方收到发票后30日内支付该批次的全部货款。",
+    "start_position": 2309,
+    "end_position": 2387
+  },
+  {
+    "id": "clause-32994448",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 47,
+    "clause_type": "主体与资质",
+    "original_text": "2. 结算顺序：先票后款。甲方须在开具发票后2个工作日内将发票扫描件发送至乙方指定邮箱，发票正本通过EMS或顺丰快递寄送。",
+    "start_position": 2387,
+    "end_position": 2449
+  },
+  {
+    "id": "clause-32994449",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 48,
+    "clause_type": "价格与结算",
+    "original_text": "3. 批量折扣：月度提货量超过3.5万吨的部分，超出部分享受10元/吨的批量折扣，在当月结算时直接扣减。",
+    "start_position": 2449,
+    "end_position": 2502
+  },
+  {
+    "id": "clause-32994450",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 49,
+    "clause_type": "主体与资质",
+    "original_text": "4. 逾期付款：乙方逾期付款的，每逾期一日按逾期金额的日万分之一支付违约金。逾期超过60日的，甲方有权暂停后续交货。",
+    "start_position": 2502,
+    "end_position": 2561
+  },
+  {
+    "id": "clause-32994451",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 50,
+    "clause_type": "担保与保证金",
+    "original_text": "第七条 履约保证金",
+    "start_position": 2561,
+    "end_position": 2572
+  },
+  {
+    "id": "clause-32994452",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 51,
+    "clause_type": "主体与资质",
+    "original_text": "1. 合同签订后7个工作日内，乙方向甲方支付履约保证金人民币300万元。",
+    "start_position": 2572,
+    "end_position": 2610
+  },
+  {
+    "id": "clause-32994453",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 52,
+    "clause_type": "主体与资质",
+    "original_text": "2. 合同期满后，如乙方完全履约，甲方在合同期满后30个工作日内将履约保证金无息全额退还。",
+    "start_position": 2610,
+    "end_position": 2656
+  },
+  {
+    "id": "clause-32994454",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 53,
+    "clause_type": "主体与资质",
+    "original_text": "3. 乙方发生逾期付款、逾期提货或单方取消已确认订单的，甲方有权从履约保证金中扣除相应违约金。",
+    "start_position": 2656,
+    "end_position": 2704
+  },
+  {
+    "id": "clause-32994455",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 54,
+    "clause_type": "其他",
+    "original_text": "第八条 供应稳定性保证",
+    "start_position": 2704,
+    "end_position": 2717
+  },
+  {
+    "id": "clause-32994456",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 55,
+    "clause_type": "主体与资质",
+    "original_text": "1. 甲方应确保PTA的稳定供应。因甲方装置检修、故障等原因导致供应量减少的，须至少提前15日书面通知乙方，并提供替代供应方案。",
+    "start_position": 2717,
+    "end_position": 2783
+  },
+  {
+    "id": "clause-32994457",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 56,
+    "clause_type": "主体与资质",
+    "original_text": "2. 甲方计划内停车检修：须至少提前45日书面通知乙方，双方协商调整该期间的供货计划。",
+    "start_position": 2783,
+    "end_position": 2827
+  },
+  {
+    "id": "clause-32994458",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 57,
+    "clause_type": "主体与资质",
+    "original_text": "3. 甲方计划外停车/故障：须在事件发生后24小时内通知乙方。",
+    "start_position": 2827,
+    "end_position": 2859
+  },
+  {
+    "id": "clause-32994459",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 58,
+    "clause_type": "主体与资质",
+    "original_text": "4. 因甲方原因导致月度供货量低于约定量80%的，低出部分每吨扣罚10元。连续两个月低于70%的，乙方有权单方解除合同并向外采购，差价由甲方承担。",
+    "start_position": 2859,
+    "end_position": 2933
+  },
+  {
+    "id": "clause-32994460",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 59,
+    "clause_type": "不可抗力",
+    "original_text": "第九条 不可抗力",
+    "start_position": 2933,
+    "end_position": 2943
+  },
+  {
+    "id": "clause-32994461",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 60,
+    "clause_type": "交付与验收",
+    "original_text": "1. 不可抗力事件：地震、洪水、台风、战争、政府禁令/征收、主要原料（PX/对二甲苯）供应中断导致装置停车的、港口封锁、重大公共卫生事件导致物流中断。",
+    "start_position": 2943,
+    "end_position": 3020
+  },
+  {
+    "id": "clause-32994462",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 61,
+    "clause_type": "其他",
+    "original_text": "2. 通知时限：受影响方应在事件发生后48小时内通知对方，7日内提供证明文件。",
+    "start_position": 3020,
+    "end_position": 3060
+  },
+  {
+    "id": "clause-32994463",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 62,
+    "clause_type": "价格与结算",
+    "original_text": "3. 后果处理：\n   - 不可抗力持续不超过15日的，交货期限顺延。\n   - 不可抗力持续超过15日但不超过45日的，双方协商调整交货计划。\n   - 不可抗力持续超过45日的，任何一方有权书面通知对方就受影响部分解除合同。",
+    "start_position": 3060,
+    "end_position": 3175
+  },
+  {
+    "id": "clause-32994464",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 63,
+    "clause_type": "其他",
+    "original_text": "4. 间接损失各自承担。",
+    "start_position": 3175,
+    "end_position": 3188
+  },
+  {
+    "id": "clause-32994465",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 64,
+    "clause_type": "争议解决",
+    "original_text": "第十条 争议解决",
+    "start_position": 3188,
+    "end_position": 3198
+  },
+  {
+    "id": "clause-32994466",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 65,
+    "clause_type": "争议解决",
+    "original_text": "1. 因本合同引起的争议，双方友好协商解决。",
+    "start_position": 3198,
+    "end_position": 3222
+  },
+  {
+    "id": "clause-32994467",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 66,
+    "clause_type": "争议解决",
+    "original_text": "2. 协商不成的，任何一方可向甲方所在地有管辖权的人民法院提起诉讼。",
+    "start_position": 3222,
+    "end_position": 3257
+  },
+  {
+    "id": "clause-32994468",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 67,
+    "clause_type": "其他",
+    "original_text": "3. 本合同适用中华人民共和国法律。",
+    "start_position": 3257,
+    "end_position": 3276
+  },
+  {
+    "id": "clause-32994469",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 68,
+    "clause_type": "其他",
+    "original_text": "第十一条 附则",
+    "start_position": 3276,
+    "end_position": 3285
+  },
+  {
+    "id": "clause-32994470",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 69,
+    "clause_type": "其他",
+    "original_text": "1. 本合同自双方盖章之日起生效。",
+    "start_position": 3285,
+    "end_position": 3304
+  },
+  {
+    "id": "clause-32994471",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 70,
+    "clause_type": "其他",
+    "original_text": "2. 本合同一式四份，甲乙双方各执两份。",
+    "start_position": 3304,
+    "end_position": 3325
+  },
+  {
+    "id": "clause-32994472",
+    "contract_id": "contracts-D763ECAF",
+    "clause_no": 71,
+    "clause_type": "争议解决",
+    "original_text": "3. 本合同不得包含\"最终解释权归XX所有\"类条款。合同条款解释发生争议的，依据《民法典》第498条按通常理解解释。",
+    "start_position": 3325,
+    "end_position": 3384
+  },
+  {
+    "id": "clause-32994473",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 1,
+    "clause_type": "主体与资质",
+    "original_text": "第一条 合同双方\n甲方（买方）：中粮集团有限公司（COFCO Corporation）\n地址：北京市朝阳区朝阳门南大街8号中粮福临门大厦\n法定代表人：吕军\n乙方（卖方）：嘉吉公司（Cargill, Incorporated）\n地址：美国明尼苏达州韦扎塔市麦金蒂路西15407号\n双方依照《中华人民共和国民法典》、国际贸易惯例（INCOTERMS 2020）以及国际油籽贸易商协会（FOSFA）标准合同条款，就大豆进口采购事宜达成如下协议。",
+    "start_position": 8,
+    "end_position": 229
+  },
+  {
+    "id": "clause-32994474",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 2,
+    "clause_type": "标的与数量",
+    "original_text": "第二条 标的物",
+    "start_position": 229,
+    "end_position": 238
+  },
+  {
+    "id": "clause-32994475",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 3,
+    "clause_type": "标的与数量",
+    "original_text": "1. 标的物名称：美国2号黄豆（U.S. No.2 Yellow Soybeans）。",
+    "start_position": 238,
+    "end_position": 283
+  },
+  {
+    "id": "clause-32994476",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 4,
+    "clause_type": "其他",
+    "original_text": "2. 产地：美国（主要产区：伊利诺伊州、艾奥瓦州、明尼苏达州）。允许包含美国其他产区的同等级大豆，但禁止混入非美国原产大豆。",
+    "start_position": 283,
+    "end_position": 346
+  },
+  {
+    "id": "clause-32994477",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 5,
+    "clause_type": "其他",
+    "original_text": "3. 执行标准：USDA（美国农业部）谷物检验标准 + FOSFA（国际油籽贸易商协会）标准合同条款。",
+    "start_position": 346,
+    "end_position": 398
+  },
+  {
+    "id": "clause-32994478",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 6,
+    "clause_type": "标的与数量",
+    "original_text": "4. 规格指标：",
+    "start_position": 398,
+    "end_position": 406
+  },
+  {
+    "id": "clause-32994479",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 7,
+    "clause_type": "其他",
+    "original_text": "| 指标 | 基准值 | 拒收值 |\n|------|--------|--------|\n| 容重（Test Weight） | ≥54 lbs/bu | <52 lbs/bu |\n| 水分（Moisture） | ≤13.5% | >15.0% |\n| 杂质总量（Foreign Material） | ≤2.0% | >4.0% |\n| 破损粒（Total Damaged Kernels） | ≤2.0% | >5.0% |\n| 其中：热损粒（Heat Damaged） | ≤0.5% | >1.5% |\n| 劈裂粒（Splits） | ≤20% | >30% |\n| 蛋白含量（Protein，干基） | ≥34.5% | <33.0% |\n| 含油率（Oil Content，干基） | ≥18.5% | <17.5% |\n| 黄曲霉毒素B1（Aflatoxin B1） | ≤20 ppb | >20 ppb（中国强制性标准） |\n| 转基因（GMO） | 须为批准的转基因事件 | — |",
+    "start_position": 408,
+    "end_position": 861
+  },
+  {
+    "id": "clause-32994480",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 8,
+    "clause_type": "标的与数量",
+    "original_text": "5. 数量：全年180万吨（±8%，由卖方选择）。按季度拆分：Q1-Q4季度均量为45万吨，允许季度间±20%浮动。单船装载量为6万吨至7万吨（巴拿马型散货船Panamax）。",
+    "start_position": 862,
+    "end_position": 952
+  },
+  {
+    "id": "clause-32994481",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 9,
+    "clause_type": "价格与结算",
+    "original_text": "6. 溢短装：单船装载量允许±5%浮动，按实际装载量结算。",
+    "start_position": 952,
+    "end_position": 982
+  },
+  {
+    "id": "clause-32994482",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 10,
+    "clause_type": "价格与结算",
+    "original_text": "第三条 价格与作价机制",
+    "start_position": 982,
+    "end_position": 995
+  },
+  {
+    "id": "clause-32994483",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 11,
+    "clause_type": "其他",
+    "original_text": "1. 作价方式：芝加哥期货交易所（CBOT）大豆期货点价 + CNF升贴水。",
+    "start_position": 995,
+    "end_position": 1035
+  },
+  {
+    "id": "clause-32994484",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 12,
+    "clause_type": "价格与结算",
+    "original_text": "2. 价格公式：最终结算价（美元/公吨，CNF中国主要港口）= （CBOT点价价格 × 36.7437 蒲式耳/公吨） + CNF升贴水。",
+    "start_position": 1035,
+    "end_position": 1105
+  },
+  {
+    "id": "clause-32994485",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 13,
+    "clause_type": "价格与结算",
+    "original_text": "3. 点价基准：以芝加哥期货交易所（CBOT）大豆期货主力合约（最近交割月份的期货合约价格）为基准。",
+    "start_position": 1105,
+    "end_position": 1156
+  },
+  {
+    "id": "clause-32994486",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 14,
+    "clause_type": "其他",
+    "original_text": "4. 升贴水：在合同签订日固化（Fixed），CNF升贴水为+120美分/蒲式耳。升贴水包含所有海运费、保险费、装港杂费和卖方利润。",
+    "start_position": 1156,
+    "end_position": 1223
+  },
+  {
+    "id": "clause-32994487",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 15,
+    "clause_type": "其他",
+    "original_text": "5. 作价规则：",
+    "start_position": 1223,
+    "end_position": 1232
+  },
+  {
+    "id": "clause-32994488",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 16,
+    "clause_type": "其他",
+    "original_text": "（1）买方有权在合同签订之日起至每船次装船日（Bill of Lading Date）前5个工作日止进行点价。",
+    "start_position": 1232,
+    "end_position": 1291
+  },
+  {
+    "id": "clause-32994489",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 17,
+    "clause_type": "标的与数量",
+    "original_text": "（2）买方每船次可进行一次点价，点价数量为该船次的全部装载量。",
+    "start_position": 1291,
+    "end_position": 1326
+  },
+  {
+    "id": "clause-32994490",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 18,
+    "clause_type": "其他",
+    "original_text": "（3）买方应在美国中部时间（CST）交易日下午13:30前向卖方发出点价通知。逾时通知视为下一交易日发出。",
+    "start_position": 1326,
+    "end_position": 1383
+  },
+  {
+    "id": "clause-32994491",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 19,
+    "clause_type": "其他",
+    "original_text": "（4）CBOT非交易日的点价通知自动顺延至下一交易日。",
+    "start_position": 1383,
+    "end_position": 1414
+  },
+  {
+    "id": "clause-32994492",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 20,
+    "clause_type": "其他",
+    "original_text": "（5）如买方未在期限前点价，卖方有权在装船日前3个工作日以当日收盘价强制点价（Pricing Unfixed to Fixed）。",
+    "start_position": 1414,
+    "end_position": 1483
+  },
+  {
+    "id": "clause-32994493",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 21,
+    "clause_type": "其他",
+    "original_text": "6. 计价货币：美元。汇率风险由买方自行管理（买方可通过远期结售汇或期权对冲汇率风险）。",
+    "start_position": 1483,
+    "end_position": 1529
+  },
+  {
+    "id": "clause-32994494",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 22,
+    "clause_type": "交付与验收",
+    "original_text": "第四条 交付与运输",
+    "start_position": 1529,
+    "end_position": 1540
+  },
+  {
+    "id": "clause-32994495",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 23,
+    "clause_type": "其他",
+    "original_text": "1. 贸易术语：CNF中国主要港口（INCOTERMS 2020）。",
+    "start_position": 1540,
+    "end_position": 1576
+  },
+  {
+    "id": "clause-32994496",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 24,
+    "clause_type": "其他",
+    "original_text": "2. 装货港：美国墨西哥湾港口（以新奥尔良港为主，由卖方在合同中指定具体装货港）。",
+    "start_position": 1576,
+    "end_position": 1618
+  },
+  {
+    "id": "clause-32994497",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 25,
+    "clause_type": "交付与验收",
+    "original_text": "3. 卸货港：中国日照港、青岛港、连云港、南通港。每船次由买方在装船前15日通知卖方具体卸货港。",
+    "start_position": 1618,
+    "end_position": 1667
+  },
+  {
+    "id": "clause-32994498",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 26,
+    "clause_type": "其他",
+    "original_text": "4. 船期安排：\n   - 每月装船不少于3船次。\n   - 卖方应在每船次装船前15日向买方发出装船通知（包括船名、预计装船日期、预计到达日期、装载量）。",
+    "start_position": 1667,
+    "end_position": 1746
+  },
+  {
+    "id": "clause-32994499",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 27,
+    "clause_type": "交付与验收",
+    "original_text": "5. 卸货速率：买方保证卸货港的卸货速率不低于12,000公吨/天（良好天气工作日）。因买方原因导致卸货速率低于此标准的，产生的滞期费由买方承担。",
+    "start_position": 1746,
+    "end_position": 1820
+  },
+  {
+    "id": "clause-32994500",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 28,
+    "clause_type": "交付与验收",
+    "original_text": "6. 滞期费：船舶到达卸货港后，免费卸货时间为72小时（自递交卸货准备就绪通知书起算，NOR递交后）。超出免费时间后的滞期费率为1.8万美元/天（按小时比例计算）。",
+    "start_position": 1820,
+    "end_position": 1903
+  },
+  {
+    "id": "clause-32994501",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 29,
+    "clause_type": "交付与验收",
+    "original_text": "7. 速遣费：卸货时间少于免费时间的，买方向卖方收取速遣费，费率为滞期费率的50%。",
+    "start_position": 1903,
+    "end_position": 1946
+  },
+  {
+    "id": "clause-32994502",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 30,
+    "clause_type": "交付与验收",
+    "original_text": "8. 目的港船舶排队：因目的港拥堵导致的等泊时间不计入卸货时间和滞期时间，此风险由买方承担。",
+    "start_position": 1946,
+    "end_position": 1993
+  },
+  {
+    "id": "clause-32994503",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 31,
+    "clause_type": "交付与验收",
+    "original_text": "第五条 质量检验与验收",
+    "start_position": 1993,
+    "end_position": 2006
+  },
+  {
+    "id": "clause-32994504",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 32,
+    "clause_type": "其他",
+    "original_text": "1. 装港检验：",
+    "start_position": 2006,
+    "end_position": 2016
+  },
+  {
+    "id": "clause-32994505",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 33,
+    "clause_type": "其他",
+    "original_text": "（1）装货港由卖方委托SGS或Intertek Agri等国际独立检验机构在装船过程中进行取样和检测。",
+    "start_position": 2016,
+    "end_position": 2071
+  },
+  {
+    "id": "clause-32994506",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 34,
+    "clause_type": "其他",
+    "original_text": "（2）取样方法按FOSFA标准，从装船皮带上每60秒截取一次样本，全船次合并为一个综合样品。",
+    "start_position": 2071,
+    "end_position": 2121
+  },
+  {
+    "id": "clause-32994507",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 35,
+    "clause_type": "其他",
+    "original_text": "（3）综合样品分为四份。",
+    "start_position": 2121,
+    "end_position": 2137
+  },
+  {
+    "id": "clause-32994508",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 36,
+    "clause_type": "其他",
+    "original_text": "2. 卸港检验：",
+    "start_position": 2137,
+    "end_position": 2147
+  },
+  {
+    "id": "clause-32994509",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 37,
+    "clause_type": "交付与验收",
+    "original_text": "（1）卸货港由买方委托CCIC（中国检验认证集团）在卸船过程中进行取样和检测。",
+    "start_position": 2147,
+    "end_position": 2190
+  },
+  {
+    "id": "clause-32994510",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 38,
+    "clause_type": "其他",
+    "original_text": "（2）取样方法应与装港一致。",
+    "start_position": 2190,
+    "end_position": 2208
+  },
+  {
+    "id": "clause-32994511",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 39,
+    "clause_type": "价格与结算",
+    "original_text": "3. 结算依据与差异处理：",
+    "start_position": 2208,
+    "end_position": 2223
+  },
+  {
+    "id": "clause-32994512",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 40,
+    "clause_type": "价格与结算",
+    "original_text": "（1）装港检测结果作为临时结算依据。",
+    "start_position": 2223,
+    "end_position": 2245
+  },
+  {
+    "id": "clause-32994513",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 41,
+    "clause_type": "其他",
+    "original_text": "（2）卸港检测结果与装港检测结果的差异范围：\n       - 水分差异≤0.5%：以装港结果为准。\n       - 蛋白含量差异≤0.5%：以装港结果为准。\n       - 含油率差异≤0.5%：以装港结果为准。",
+    "start_position": 2245,
+    "end_position": 2358
+  },
+  {
+    "id": "clause-32994514",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 42,
+    "clause_type": "主体与资质",
+    "original_text": "（3）差异超出上述范围的，双方协商处理。如协商不成，以双方共同委托的第三家独立检验机构（Umpire，须具备FOSFA认证资质）对仲裁样品进行检测的结果为终裁依据。终裁费用由结果不利方承担。",
+    "start_position": 2358,
+    "end_position": 2457
+  },
+  {
+    "id": "clause-32994515",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 43,
+    "clause_type": "质量与违约",
+    "original_text": "4. 质量异议：买方应在卸港检验报告出具后30日内书面通知卖方。逾期视为对质量无异议。",
+    "start_position": 2457,
+    "end_position": 2502
+  },
+  {
+    "id": "clause-32994516",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 44,
+    "clause_type": "其他",
+    "original_text": "5. 黄曲霉毒素：黄曲霉毒素B1超过中国强制性标准（20ppb）的，买方有权拒收整批货物，一切损失由卖方承担（包括退回运费、熏蒸处理费、销毁费用等）。",
+    "start_position": 2502,
+    "end_position": 2579
+  },
+  {
+    "id": "clause-32994517",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 45,
+    "clause_type": "交付与验收",
+    "original_text": "第六条 进口单据\n\n卖方须在船舶到达卸货港前提供以下完整单据：",
+    "start_position": 2579,
+    "end_position": 2612
+  },
+  {
+    "id": "clause-32994518",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 46,
+    "clause_type": "其他",
+    "original_text": "1. 正本清洁已装船海运提单（3份正本 + 3份副本）。",
+    "start_position": 2612,
+    "end_position": 2642
+  },
+  {
+    "id": "clause-32994519",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 47,
+    "clause_type": "发票与税务",
+    "original_text": "2. 商业发票（正本3份）。",
+    "start_position": 2642,
+    "end_position": 2657
+  },
+  {
+    "id": "clause-32994520",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 48,
+    "clause_type": "其他",
+    "original_text": "3. 装箱单/重量单（正本3份）。",
+    "start_position": 2657,
+    "end_position": 2675
+  },
+  {
+    "id": "clause-32994521",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 49,
+    "clause_type": "其他",
+    "original_text": "4. 装港质量检验报告（SGS或Intertek出具，正本1份 + 副本2份）。",
+    "start_position": 2675,
+    "end_position": 2716
+  },
+  {
+    "id": "clause-32994522",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 50,
+    "clause_type": "其他",
+    "original_text": "5. 原产地证明（美国商会出具）。",
+    "start_position": 2716,
+    "end_position": 2734
+  },
+  {
+    "id": "clause-32994523",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 51,
+    "clause_type": "其他",
+    "original_text": "6. 植物检疫证书（Phytosanitary Certificate，USDA APHIS出具）。",
+    "start_position": 2734,
+    "end_position": 2785
+  },
+  {
+    "id": "clause-32994524",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 52,
+    "clause_type": "其他",
+    "original_text": "7. 熏蒸/消毒证明（Fumigation Certificate）。",
+    "start_position": 2785,
+    "end_position": 2821
+  },
+  {
+    "id": "clause-32994525",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 53,
+    "clause_type": "其他",
+    "original_text": "8. GMO转基因证书（证明大豆为已获中国农业部批准的转基因事件）。",
+    "start_position": 2821,
+    "end_position": 2856
+  },
+  {
+    "id": "clause-32994526",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 54,
+    "clause_type": "价格与结算",
+    "original_text": "9. 卖方保函（Letter of Indemnity，承诺承担因单据不符导致的买方全部损失）。\n\n如任何必需单据缺失或与合同不符，买方有权拒绝付款提货，由此产生的船舶滞期费等全部费用由卖方承担。",
+    "start_position": 2856,
+    "end_position": 2955
+  },
+  {
+    "id": "clause-32994527",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 55,
+    "clause_type": "价格与结算",
+    "original_text": "第七条 付款与结算",
+    "start_position": 2955,
+    "end_position": 2966
+  },
+  {
+    "id": "clause-32994528",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 56,
+    "clause_type": "价格与结算",
+    "original_text": "1. 结算方式：不可撤销即期信用证（Irrevocable At-Sight Letter of Credit，L/C）。",
+    "start_position": 2966,
+    "end_position": 3029
+  },
+  {
+    "id": "clause-32994529",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 57,
+    "clause_type": "其他",
+    "original_text": "2. 开证银行：中国银行或工商银行（由买方选择，须为卖方可接受的国际一流银行）。",
+    "start_position": 3029,
+    "end_position": 3070
+  },
+  {
+    "id": "clause-32994530",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 58,
+    "clause_type": "其他",
+    "original_text": "3. 开证期限：买方须在每船次装船前15个工作日开立以卖方为受益人的即期L/C，金额为该船次预估货值的105%。",
+    "start_position": 3070,
+    "end_position": 3127
+  },
+  {
+    "id": "clause-32994531",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 59,
+    "clause_type": "其他",
+    "original_text": "4. 议付单据：L/C项下凭第六条所列单据（除保函外）议付。",
+    "start_position": 3127,
+    "end_position": 3158
+  },
+  {
+    "id": "clause-32994532",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 60,
+    "clause_type": "价格与结算",
+    "original_text": "5. 付款时间：开证银行收到相符单据后5个银行工作日内付款。",
+    "start_position": 3158,
+    "end_position": 3189
+  },
+  {
+    "id": "clause-32994533",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 61,
+    "clause_type": "其他",
+    "original_text": "6. L/C费用：开证费由买方承担，议付费由卖方承担，通知费各自承担。",
+    "start_position": 3189,
+    "end_position": 3225
+  },
+  {
+    "id": "clause-32994534",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 62,
+    "clause_type": "不可抗力",
+    "original_text": "第八条 不可抗力",
+    "start_position": 3225,
+    "end_position": 3235
+  },
+  {
+    "id": "clause-32994535",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 63,
+    "clause_type": "交付与验收",
+    "original_text": "1. 不可抗力事件（大豆贸易特有）：严重干旱/洪水导致美国大豆大幅减产（USDA确认减产率超过20%）、密西西比河水位过低导致驳船运输中断、装货港因飓风关闭、港口封锁、战争、政府禁运/出口禁令、大流行病导致港口或物流设施关闭。",
+    "start_position": 3235,
+    "end_position": 3350
+  },
+  {
+    "id": "clause-32994536",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 64,
+    "clause_type": "其他",
+    "original_text": "2. 通知时限：受影响方应在事件发生后48小时内通知对方，7日内提供证明。",
+    "start_position": 3350,
+    "end_position": 3388
+  },
+  {
+    "id": "clause-32994537",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 65,
+    "clause_type": "质量与违约",
+    "original_text": "3. 后果处理：\n   - 不可抗力持续不超过30日的：交货期限顺延。\n   - 持续超过30日但不超过60日的：双方协商调整交货计划。\n   - 持续超过60日的：任何一方有权解除受影响部分合同，不追究违约责任。",
+    "start_position": 3388,
+    "end_position": 3496
+  },
+  {
+    "id": "clause-32994538",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 66,
+    "clause_type": "争议解决",
+    "original_text": "第九条 争议解决",
+    "start_position": 3496,
+    "end_position": 3506
+  },
+  {
+    "id": "clause-32994539",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 67,
+    "clause_type": "争议解决",
+    "original_text": "1. 凡因本合同引起的争议，双方友好协商解决。",
+    "start_position": 3506,
+    "end_position": 3531
+  },
+  {
+    "id": "clause-32994540",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 68,
+    "clause_type": "争议解决",
+    "original_text": "2. 协商不成的，提交FOSFA（国际油籽贸易商协会）在伦敦进行仲裁。",
+    "start_position": 3531,
+    "end_position": 3567
+  },
+  {
+    "id": "clause-32994541",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 69,
+    "clause_type": "争议解决",
+    "original_text": "3. 仲裁按FOSFA仲裁规则进行，仲裁语言为英文。",
+    "start_position": 3567,
+    "end_position": 3594
+  },
+  {
+    "id": "clause-32994542",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 70,
+    "clause_type": "争议解决",
+    "original_text": "4. 仲裁裁决是终局的，对双方均有约束力。",
+    "start_position": 3594,
+    "end_position": 3616
+  },
+  {
+    "id": "clause-32994543",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 71,
+    "clause_type": "其他",
+    "original_text": "5. 本合同适用英国法（English Law）。",
+    "start_position": 3616,
+    "end_position": 3642
+  },
+  {
+    "id": "clause-32994544",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 72,
+    "clause_type": "其他",
+    "original_text": "第十条 附则",
+    "start_position": 3642,
+    "end_position": 3650
+  },
+  {
+    "id": "clause-32994545",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 73,
+    "clause_type": "其他",
+    "original_text": "1. 本合同受FOSFA标准合同条款约束，FOSFA条款为本合同不可分割的组成部分。本合同条款与FOSFA标准条款冲突时，以本合同条款为准。",
+    "start_position": 3650,
+    "end_position": 3722
+  },
+  {
+    "id": "clause-32994546",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 74,
+    "clause_type": "其他",
+    "original_text": "2. 本合同以英文版本为准，中文版本仅供参考。",
+    "start_position": 3722,
+    "end_position": 3746
+  },
+  {
+    "id": "clause-32994547",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 75,
+    "clause_type": "主体与资质",
+    "original_text": "3. 本合同自双方授权代表签署之日起生效。",
+    "start_position": 3746,
+    "end_position": 3768
+  },
+  {
+    "id": "clause-32994548",
+    "contract_id": "contracts-CE88391C",
+    "clause_no": 76,
+    "clause_type": "价格与结算",
+    "original_text": "4. 本合同有效期覆盖全部交货、结算和质量异议期。",
+    "start_position": 3768,
+    "end_position": 3794
   }
 ]

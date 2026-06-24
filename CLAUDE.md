@@ -27,7 +27,6 @@
 ```
 da-zong-project/          # 仓库根目录
   .venv/                  # 根虚拟环境（仅 fastapi，IDE 勿选）
-  pyproject.toml          # 根配置
   frontend/
     ...
   backend/                # 后端项目目录（所有开发在这进行）
@@ -38,19 +37,20 @@ da-zong-project/          # 仓库根目录
       core/         # 配置 (pydantic-settings)
       mock/         # Mock 数据存储和种子数据
       rag/          # RAG 引擎 (LangChain + Chroma)
-      review/       # 审查引擎
       schemas/      # Pydantic 模型
       services/     # 业务逻辑层
-    mock/           # Mock JSON 数据文件（10 张"表"）
+    mock/           # Mock JSON 数据文件
     chroma/         # Chroma 持久化目录
     reports/        # 导出的审查报告文件
-    sample_contracts/  # 可上传的示例合同文件
+    sample_contracts/  # 可上传的示例合同文件（7 份，覆盖 7 品类）
+    knowledge_imports/  # 知识库扩充文档和脚本
     tests/
     .env
 
 docs/
   DEVELOPMENT_DOCUMENT.md
   WEEKLY_PROGRESS.md
+  superpowers/    # 设计文档与实现计划
 ```
 
 ## 核心约束
@@ -142,6 +142,8 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 - **Week 1** (06/22): 基础框架、合同录入、条款拆分、初版风险审查 + SSE 闭环、异步存储重写、审查并发优化 ✅ 已完成
 - **Week 2** (06/22): RAG 知识库 + LLM 审查引擎升级、知识库 UX 改造、知识文档删除 + 向量清理 ✅ 已完成
 - **Week 3** (06/22-06/23): 报告导出、人工复核、审计留痕、前端全栈开发、报告仪表盘 + 合同删除、审查-清单融合 ✅ 已完成
+- **06/24**: 知识库与合同数据扩充、enum schema 修复、chunk_count 修正、Chroma 数据同步 ✅ 已完成
+- **后续**: 生产部署准备、性能优化、大规模 KB 评测、安全加固
 
 ## 当前状态
 
@@ -351,36 +353,46 @@ npm run dev
 ```
 前端运行在 `http://127.0.0.1:5173`（端口被占用时自动递增到 5174），后端需运行在 `http://127.0.0.1:8000`。
 
-### Mock 数据完整清单（2026-06-22）
-
-**10 张"表" + 2 个报告目录 = 完整 demo 数据集**
+### Mock 数据（2026-06-24 已清理孤儿数据）
 
 ```
 backend/
   mock/
-    contracts.json          — 3 份合同（CT-0001 审查完成 + CT-0002 待解析 + 大唐电力 审查中）
-    clauses.json            — CT-0001(10条) + 大唐电力合约(41条) 的条款拆分
-    review_tasks.json       — 2 个审查任务（1 完成 + 1 审查中）
-    review_results.json     — 10 条预置 + LLM 实时生成的审查结果（含合规证据）
-    checklists.json         — 17 项预置 + LLM 实时生成的角色清单
-    audit_logs.json         — 6 条预置 + 运行时追加的审计日志
-    report_tasks.json       — 2 个预置 + 运行时创建的报告任务
+    contracts.json          — 6 份合同（覆盖 6 品类，状态"已解析"）
+    clauses.json            — 369 条条款
+    review_tasks.json       — 空（重新发起审查即生成）
+    review_results.json     — 空（重新发起审查即生成）
+    checklists.json         — 空（重新发起审查即生成）
+    audit_logs.json         — 68 条审计记录（只追加，不修改不删除）
+    report_tasks.json       — 空
     users.json              — 4 个演示用户（法务/采购/财务/管理员）
-    knowledge_documents.json — 3 份知识文档，含完整正文，已索引
+    knowledge_documents.json — 13 份知识文档（通过 expand_kb.py 一键同步）
   chroma/
-    chroma.sqlite3          — 385KB，4 个向量块（Qwen embedding → Chroma）
-  reports/
-    RP-001.md / RP-002.docx — 预生成的审查报告
-  sample_contracts/
-    钢材销售合同_宝钢热轧卷板.txt     — 可上传的钢材合同样例（含 3 高风险点）
-    铜精矿进口采购合同_江西铜业.txt   — 可上传的有色金属合同样例（含 2 高风险点）
-    煤炭采购合同_大唐电力.txt         — 可上传的煤炭合同样例（含 3 高风险点）
+    chroma.sqlite3          — 68 chunks（Qwen embedding → Chroma，13 份文档）
+  reports/                  — 运行时生成报告目录
+  sample_contracts/         — 7 份示例合同，覆盖 7 品类：
+    钢材销售合同_宝钢热轧卷板.txt       — 钢材
+    铜精矿进口采购合同_江西铜业.txt     — 有色金属（铜精矿）
+    煤炭采购合同_大唐电力.txt           — 煤炭
+    电解铜现货买卖合同_江西铜业.txt     — 有色金属（电解铜，SHFE点价）
+    铁矿石采购合同_宝钢力拓.txt         — 铁矿（Platts指数+品位扣款+CFR）
+    PTA购销合同_恒力石化_桐昆集团.txt   — 化工（ZCE点价+保质期约束）
+    大豆进口采购合同_中粮_嘉吉.txt     — 农产品（CBOT点价+FOSFA仲裁）
+  knowledge_imports/        — 知识库文档源文件和扩充脚本
+    大宗商品贸易合同审查实务手册.txt
+    民法典合同编核心审查条文.txt
+    大宗商品合同纠纷典型案例与裁判要旨.txt
+    国资委十不准贸易合规解读与实操指南.txt        — 国资发财评规〔2023〕74号
+    国内贸易交易指引2026核心要点.txt              — 商务部+17家协会联合发布
+    大宗商品贸易仓单管理与货权风险防控实务.txt    — 民法典+GB/T 30332+真实案例
+    大宗商品合同风险全生命周期管理规范.txt        — T/GXDSL 233-2025
+    expand_kb.py             — 一键索引全部文档并同步到 knowledge_documents.json
 ```
 
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `4cdc840` — feat: auto-save Ragas evaluation results to ragas_results_latest.md（2026-06-24）
+- 最新提交: `6b73d26` — chore: remove unused files and update docs（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -470,15 +482,19 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
   - 新增 `_tokenize()`: 中文按字符 + 连续字母数字混合分词，无需 sklearn 依赖
   - 索引构建/增删改为直接操作 tokenized corpus + BM25Okapi 模型
 
-**知识库扩充脚本：**
-- `backend/knowledge_imports/expand_kb.py`: 一键生成 6 份专业文档并索引到 Chroma
+**知识库扩充脚本（2026-06-24 更新）：**
+- `backend/knowledge_imports/expand_kb.py`: 一键索引全部 10 份文档（6 硬编码 + 4 TXT）到 Chroma 并同步 knowledge_documents.json
   - KD-0004: 钢材产品质量标准与验收规范汇编（GB/T 14977、HRB400E 等）
   - KD-0005: 大宗商品支付结算与票据管理合规指引（银行承兑汇票、增值税发票等）
   - KD-0006: 大宗商品定价机制与价格风险管理实务（我的钢铁网、指数联动等）
   - KD-0007: 合同担保与履约保证金制度法律适用指引（保证金、定金、保函等）
   - KD-0008: 合同违约责任与解除法律适用实务（违约金、合同解除等）
   - KD-0009: 大宗商品货物交付与运输风险管控指引（交货方式、风险转移、保险等）
-- KB 从 9 chunks / 2 份文档扩展至 34 chunks / 7 份文档
+  - KD-0010: 国资委"十不准"贸易合规解读与实操指南（国资发财评规〔2023〕74号）
+  - KD-0011: 国内贸易交易指引（2026）核心审查要点（商务部+17家协会联合发布）
+  - KD-0012: 大宗商品贸易仓单管理与货权风险防控实务（民法典+GB/T 30332+真实案例）
+  - KD-0013: 大宗商品合同风险全生命周期管理规范（T/GXDSL 233-2025）
+- KB 从 34 chunks / 7 份文档扩展至 68 chunks / 13 份文档
 - 运行方式: `cd backend && uv run python knowledge_imports/expand_kb.py`
 
 **评测数据更新：**
@@ -600,15 +616,64 @@ class ContractCreate(BaseModel):
 sse_manager = SSEManager()
 ```
 
-## 项目清理（2026-06-24）
+## 项目清理与数据扩充（2026-06-24）
 
-清理废弃文件和目录，不影响项目运行：
-
-**删除项：**
-- 根目录 `main.py`、`pyproject.toml`、`uv.lock` — 冗余桩代码和配置，真正入口在 `backend/`
+### 文件清理
+废弃文件和目录已删除，不影响项目运行：
+- 根目录 `main.py`、`pyproject.toml`、`uv.lock` — 冗余桩代码和配置
 - `backend/app/review/` — 空目录，审查逻辑在 `services/review_service.py`
 - `backend/da_zong_backend.egg-info/` — pip 安装残留
 - `backend/storage/` — 废弃 Chroma 路径（实际路径为 `backend/chroma/`）
-- `ANGENT.md` — 历史拼写错误遗留，正版为 `AGENT.MD`
 - `frontend/dist/` — 构建产物，随时可重新生成
 - 全部 `__pycache__/`、`.pytest_cache/`、`.superpowers/brainstorm/`、`.agents/` — 缓存和旧会话数据
+
+### Mock 数据清理
+清理引用已删除合同的孤儿数据：
+- `review_tasks.json`: 6→0（全部为孤儿，引用不存在的合同）
+- `review_results.json`: 248→0（全部为孤儿）
+- `checklists.json`: 152→0（全部为孤儿）
+- 保留 2 份合同 + 79 条条款，重新发起审查即可重新生成
+- 审计日志按"只追加不修改不删除"原则保留
+
+### 知识库扩充
+新增 4 份基于真实官方来源的知识文档，KB 从 34 chunks/7 docs 扩展至 68 chunks/13 docs：
+- KD-0010: 国资委"十不准"贸易合规解读（国资发财评规〔2023〕74号）— 7 chunks
+- KD-0011: 国内贸易交易指引（2026）（商务部+17家协会）— 9 chunks
+- KD-0012: 仓单管理与货权风险防控（民法典+GB/T 30332+真实案例）— 8 chunks
+- KD-0013: 合同风险全生命周期管理（T/GXDSL 233-2025）— 10 chunks
+- `expand_kb.py` 已更新：索引后自动同步到 `knowledge_documents.json`，前端直接可见
+
+### 合同样本扩充
+新增 4 份真实合同模板，覆盖至 7 个品类：
+- 电解铜（SHFE期货点价+升贴水+LME品牌注册）
+- 铁矿石（Platts指数月均价+品位扣款公式+CFR+滞期费）
+- PTA化工（ZCE期货点价+4-CBA品质指标+保质期约束）
+- 大豆进口（CBOT点价+FOSFA仲裁+GMO证书+黄曲霉毒素）
+
+## 2026-06-24 修复
+
+### chunk_count -1 修正
+- **根因**: `expand_kb.py:_sync_to_mock_store()` 写死 `"chunk_count": -1`
+- **修复**: 新增 `doc_counts` 参数，从 Chroma 元数据统计各文档真实分块数
+- 13 份文档 chunk_count 已修正为 3~10（KD-0001/KD-0003 各 4 chunks 保留）
+
+### 合同导入
+- **根因**: 4 份新合同仅存在于 `sample_contracts/`，未导入 `contracts.json`
+- **修复**: 读取 TXT → 创建合同记录 → 条款拆分 → 持久化
+- 合同从 2 份扩展至 6 份（79 条 → 369 条条款），覆盖 6 品类
+
+### Enum Schema 修复
+- **`CommodityType`**: 新增 `铁矿`、`农产品`（6 品类覆盖）
+- **`KnowledgeSourceType`**: 新增 `行业指引`、`标准`（KD-0012/KD-0013）
+- **合同数据**: `化工` → `化工品`、`购销合同` → `销售合同`（对齐已有 enum 值）
+
+### 涉及文件
+```
+修改:
+  backend/app/schemas/contract.py          — CommodityType 新增 铁矿/农产品
+  backend/app/schemas/knowledge.py         — KnowledgeSourceType 新增 行业指引/标准
+  backend/knowledge_imports/expand_kb.py   — _sync_to_mock_store 传入真实 chunk_count
+  backend/mock/contracts.json              — 2→6 份合同
+  backend/mock/clauses.json                — 79→369 条条款
+  backend/mock/knowledge_documents.json    — chunk_count -1→真实值
+```
