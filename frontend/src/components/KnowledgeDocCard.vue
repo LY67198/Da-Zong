@@ -14,15 +14,22 @@
       <span v-if="doc.chunk_count" class="text-[12px] text-text-placeholder font-numbers">{{ doc.chunk_count }} 个分块</span>
     </div>
     <div class="flex items-center gap-2" @click.stop>
-      <label class="text-[12px] text-text-placeholder hover:text-text-secondary cursor-pointer transition-colors">
+      <label
+        :class="[
+          'text-[12px] transition-colors',
+          isAdmin ? 'text-text-placeholder hover:text-text-secondary cursor-pointer' : 'text-text-placeholder/40 cursor-not-allowed'
+        ]"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
+      >
         {{ doc.indexed ? '重新上传' : '上传文件' }}
-        <input type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
+        <input v-if="isAdmin" type="file" accept=".txt,.docx,.pdf" class="hidden" @change="handleUpload" />
       </label>
       <button
         v-if="doc.has_file && !doc.indexed"
         @click="handleIndex"
-        :disabled="indexing"
-        class="text-[13px] text-accent-link hover:underline"
+        :disabled="indexing || !isAdmin"
+        :title="!isAdmin ? '仅管理员可操作' : ''"
+        :class="['text-[13px]', isAdmin ? 'text-accent-link hover:underline' : 'text-text-placeholder/40 cursor-not-allowed']"
       >
         {{ indexing ? '索引中...' : '索引' }}
       </button>
@@ -31,9 +38,13 @@
     <!-- 删除按钮 — hover 时显示 -->
     <button
       v-if="!indexing"
-      @click.stop="showConfirm = true"
-      class="absolute top-2 right-2 w-7 h-7 rounded-btn text-text-placeholder hover:text-risk-high hover:bg-risk-high/10 transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center"
-      title="删除文档"
+      @click.stop="isAdmin && (showConfirm = true)"
+      :disabled="!isAdmin"
+      :class="[
+        'absolute top-2 right-2 w-7 h-7 rounded-btn transition-all opacity-0 group-hover:opacity-100 flex items-center justify-center',
+        isAdmin ? 'text-text-placeholder hover:text-risk-high hover:bg-risk-high/10 cursor-pointer' : 'text-text-placeholder/30 cursor-not-allowed'
+      ]"
+      :title="isAdmin ? '删除文档' : '仅管理员可操作'"
     >
       <PhX :size="14" />
     </button>
@@ -80,12 +91,15 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useKnowledgeStore } from '../stores/knowledge'
+import { useUserStore } from '../stores/user'
 import { PhX } from '@phosphor-icons/vue'
 import Toast from './Toast.vue'
 
 const props = defineProps({ doc: Object })
 defineEmits(['click'])
 const store = useKnowledgeStore()
+const userStore = useUserStore()
+const isAdmin = computed(() => userStore.currentUser.role === '管理员')
 const indexing = ref(false)
 const showConfirm = ref(false)
 const deleting = ref(false)
