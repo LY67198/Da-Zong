@@ -40,10 +40,10 @@ async def create_review_task(contract_id: str) -> ReviewTaskResponse:
 
 @router.post("/api/contracts/{contract_id}/review-tasks/ensure", response_model=ReviewTaskResponse, status_code=201)
 async def ensure_review_task(contract_id: str) -> ReviewTaskResponse:
-    """获取或创建合同的审查任务（幂等端点）。
+    """获取合同当前的活跃审查任务（用于前端重连 SSE）。
 
-    如果已有运行中或待处理的审查任务，直接返回现有任务并重建 SSE 队列；
-    否则创建新任务并启动审查。前端刷新页面或重连时调用此端点。
+    如果已有运行中或待处理的审查任务，返回现有任务并重建 SSE 队列；
+    如果没有活跃任务，返回 404，前端自行处理（加载已持久化的结果或提示用户）。
 
     Args:
         contract_id: 合同唯一标识
@@ -60,14 +60,8 @@ async def ensure_review_task(contract_id: str) -> ReviewTaskResponse:
                 asyncio.create_task(review_service.run_review_task(task.id))
         return task
 
-    # 没有活跃任务，创建新任务
-    task = await review_service.create_review_task(contract_id)
-    if not task:
-        raise HTTPException(status_code=404, detail="合同不存在或无条款可审查")
-
-    sse_manager.create_queue(task.id)
-    asyncio.create_task(review_service.run_review_task(task.id))
-    return task
+    # 没有活跃任务，返回 404 让前端自行处理
+    raise HTTPException(status_code=404, detail="无活跃的审查任务")
 
 
 @router.get("/api/review-tasks/{task_id}", response_model=ReviewTaskResponse)
