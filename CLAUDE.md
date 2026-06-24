@@ -392,7 +392,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `c6d5618` — fix: prevent ensure endpoint from auto-creating review tasks（2026-06-24）
+- 最新提交: `27f7d9f` — feat: add re-review button for failed review contracts（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -720,6 +720,20 @@ sse_manager = SSEManager()
 ```
 修改:
   backend/app/api/review.py  — ensure 端点去掉自动创建逻辑，返回 404
+```
+
+### 审查失败合同重新审查（2026-06-24）
+
+审查失败的合同（`status === "审查失败"`）现在可以重新审查：
+
+- **无结果时**：显示"审查任务失败，可重新发起审查" + "重新审查"按钮
+- **有部分结果时**：结果上方显示琥珀色提示条 + "重新审查"按钮
+- 点击后创建新审查任务，清理旧数据和失败状态
+
+**涉及文件：**
+```
+修改:
+  frontend/src/views/ReviewTab.vue  — 新增 contractFailed 计算属性 + 重新审查按钮
 ```
 
 ### 角色权限控制（2026-06-24）
