@@ -33,6 +33,9 @@ from ragas import evaluate as ragas_evaluate  # noqa: E402
 # 评测数据路径
 EVAL_DATA_PATH = Path(__file__).parent / "eval_data.json"
 
+# 每次评测自动输出的结果文档
+RESULTS_REPORT_PATH = Path(__file__).parent / "ragas_results_latest.md"
+
 
 def load_eval_data() -> list[dict]:
     """加载评测数据集。"""
@@ -235,10 +238,18 @@ class TestRagasEvaluation:
         )
 
         # ── 同时跑简化 MRR/Hit@3 作为参考 ──
-        self._print_simple_metrics(data, chroma_contexts, upgraded_contexts)
+        simple = self._collect_simple_metrics(data, chroma_contexts, upgraded_contexts)
 
-    def _print_simple_metrics(self, data, chroma_contexts, upgraded_contexts):
-        """输出简化 MRR/Hit@3 作为 Ragas 之外的补充参考。"""
+        # ── 写入结果文档 ──
+        self._write_results_report(data, {
+            "chroma_cp": chroma_cp, "chroma_cr": chroma_cr,
+            "upgraded_cp": upgraded_cp, "upgraded_cr": upgraded_cr,
+            "chroma_mrr": simple["chroma_mrr"], "chroma_hits": simple["chroma_hits"],
+            "upgraded_mrr": simple["upgraded_mrr"], "upgraded_hits": simple["upgraded_hits"],
+        })
+
+    def _collect_simple_metrics(self, data, chroma_contexts, upgraded_contexts) -> dict:
+        """收集简化 MRR/Hit@3 指标（子串匹配），返回 dict 供结果文档使用。"""
         from app.core.config import settings
 
         chroma_mrr = 0.0
@@ -250,23 +261,19 @@ class TestRagasEvaluation:
         for item, c_ctxs, u_ctxs in zip(data, chroma_contexts, upgraded_contexts):
             ref_key = item["reference"][:15]
 
-            # Chroma MRR
             for rank, ctx in enumerate(c_ctxs, 1):
                 if ref_key in ctx:
                     chroma_mrr += 1.0 / rank
                     break
-            # Chroma Hit@3
             for ctx in c_ctxs[:3]:
                 if ref_key in ctx:
                     chroma_hits += 1
                     break
 
-            # Upgraded MRR
             for rank, ctx in enumerate(u_ctxs, 1):
                 if ref_key in ctx:
                     upgraded_mrr += 1.0 / rank
                     break
-            # Upgraded Hit@3
             for ctx in u_ctxs[:3]:
                 if ref_key in ctx:
                     upgraded_hits += 1
@@ -276,3 +283,58 @@ class TestRagasEvaluation:
         print(f"  Chroma-Only:  MRR={chroma_mrr/n:.3f}  Hit@3={chroma_hits}/{n}")
         print(f"  Upgraded:     MRR={upgraded_mrr/n:.3f}  Hit@3={upgraded_hits}/{n}")
         print(f"  ({settings.qwen_rank_model})")
+
+        return {
+            "chroma_mrr": chroma_mrr, "chroma_hits": chroma_hits,
+            "upgraded_mrr": upgraded_mrr, "upgraded_hits": upgraded_hits,
+        }
+
+    def _write_results_report(self, data, scores: dict) -> None:
+        """将本次评测结果写入 markdown 文件，方便查看和对比。"""
+        from datetime import datetime
+        from app.core.config import settings
+        from app.rag.engine import rag_engine
+
+        n = len(data)
+        n_chunks = len(rag_engine._bm25_retriever._documents)
+        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        chroma_cp = scores["chroma_cp"]
+        chroma_cr = scores["chroma_cr"]
+        upgraded_cp = scores["upgraded_cp"]
+        upgraded_cr = scores["upgraded_cr"]
+        chroma_mrr = scores["chroma_mrr"]
+        chroma_hits = scores["chroma_hits"]
+        upgraded_mrr = scores["upgraded_mrr"]
+        upgraded_hits = scores["upgraded_hits"]
+
+        lines: list[str] = []
+        lines.append("# Ragas 检索质量评估结果\n")
+        lines.append(f"**评测时间：** {now}  ")
+        lines.append(f"**LLM Judge：** {settings.model}  ")
+        lines.append(f"**Reranker：** {settings.qwen_rank_model}  ")
+        lines.append(f"**KB：** {n_chunks} chunks | 评测样本：{n} 条  \n")
+
+        lines.append("## Ragas 指标\n")
+        lines.append("| 指标 | Chroma-Only | Upgraded | 改善 |")
+        lines.append("|---|---|---|---|")
+        lines.append(f"| context_precision | {chroma_cp:.4f} | {upgraded_cp:.4f} | {upgraded_cp - chroma_cp:+.4f} |")
+        lines.append(f"| context_recall | {chroma_cr:.4f} | {upgraded_cr:.4f} | {upgraded_cr - chroma_cr:+.4f} |\n")
+
+        lines.append("## 简化 MRR/Hit@3\n")
+        lines.append("| 指标 | Chroma-Only | Upgraded |")
+        lines.append("|---|---|")
+        lines.append(f"| MRR | {chroma_mrr/n:.3f} | {upgraded_mrr/n:.3f} |")
+        lines.append(f"| Hit@3 | {chroma_hits}/{n} ({100*chroma_hits/n:.1f}%) | {upgraded_hits}/{n} ({100*upgraded_hits/n:.1f}%) |\n")
+
+        lines.append("## 逐样本\n")
+        lines.append("| # | 条款类型 | 查询摘要 | Chroma | Upgraded |")
+        lines.append("|---|---|---|---|---|")
+        for i, item in enumerate(data):
+            query_short = item["query"][:45].replace("|", "/")
+            lines.append(f"| {i+1} | {item['clause_type']} | {query_short}... | 3 条 | 3 条 |")
+
+        lines.append("")
+
+        RESULTS_REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
+        print(f"\n结果文档已写入: {RESULTS_REPORT_PATH}")
