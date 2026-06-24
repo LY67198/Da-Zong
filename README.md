@@ -260,7 +260,7 @@ SSE_HEARTBEAT_SECONDS=15
 - **4 个用户**: 李法务 (USER-001)、张采购 (USER-002)、王财务 (USER-003)、陈管理 (USER-004)
 - **1 份合同**: 山西焦煤集团煤炭采购合同（待解析状态）
 - **7 份知识文档** (34 chunks): 采购审查指引、民法典合同编、煤炭纠纷案例汇编 + 4 份新增专业文档（钢材质量标准、支付结算指南、定价机制实务、担保制度指引、违约责任实务、交付风险管控）
-- **Ragas 评测**: 12 条查询对比 Chroma-Only vs BM25+RRF+Rerank，运行 `pytest tests/test_rag_evaluation.py -v -s`
+- **Ragas 评测**: 12 条查询对比 Chroma-Only vs BM25+RRF+Rerank，运行 `pytest tests/test_rag_evaluation.py -v -s`，结果自动写入 `tests/ragas_results_latest.md`
 
 ## 前端页面
 
@@ -295,4 +295,6 @@ SSE_HEARTBEAT_SECONDS=15
 
 **性能优化（2026-06-22）：** MockDataStore 重写为异步内存缓存（AsyncMockDataStore），41 条条款审查从 230s 降至 51s（4.5x），进度实时可见。
 
-**RAG 检索管线升级（2026-06-23）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 34 chunks。评测脚本见 `tests/test_rag_evaluation.py`。
+**RAG 检索管线升级（2026-06-23）：** BM25 关键词检索 + Chroma 语义检索 → RRF 双路融合 → qwen3-rerank Cross-Encoder 重排序，三阶段精排。BM25Retriever 改用 `rank_bm25` 直接调用输出真实分数，知识库从 9 chunks 扩展至 34 chunks。
+
+**Ragas 评估体系（2026-06-24）：** context_precision + context_recall 双指标评估，直接构造 `InstructorLLM(max_tokens=4096)` 修复长文本结构化输出截断 Bug。评测脚本 `tests/test_rag_evaluation.py` 每次运行后自动输出结果文档 `tests/ragas_results_latest.md`。

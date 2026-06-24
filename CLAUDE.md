@@ -380,7 +380,7 @@ backend/
 ### 仓库信息
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `5bc15f5` — fix: switch reranker to qwen3-rerank, add real BM25 scores, expand eval KB（2026-06-23）
+- 最新提交: `4cdc840` — feat: auto-save Ragas evaluation results to ragas_results_latest.md（2026-06-24）
 - dev 已合并到 main，main 含全部功能
 - 所有后端方法已改为 async/await，MockDataStore 重写为 AsyncMockDataStore（内存缓存 + asyncio.Lock + 异步刷盘）
 - `.gitignore` 已排除 `.env`、`chroma/`、`.venv/`，克隆后按下方步骤即可运行
@@ -598,4 +598,52 @@ class ContractCreate(BaseModel):
 ```python
 # 全局 SSE 管理器单例
 sse_manager = SSEManager()
+```
+
+## 进行中的工作（未提交）
+
+### Reranker 模型切换 ✅ 已提交 (b2b8cd4)
+
+`qwen3-vl-rerank` → `qwen3-rerank`（纯文本专用模型），评测提升明显：
+- MRR: 0.605 → 0.708, Hit@3: 7/12 → 11/12
+- 修改文件: `config.py`, `reranker.py`, `CLAUDE.md`, `README.md`
+
+### Ragas 评估框架改造 ✅ 已提交 (55f2415)
+
+**目标：** 用 Ragas `context_precision` + `context_recall` 替代子串匹配 MRR/Hit@3。
+
+**已完成：**
+- `tests/eval_data.json` — 新增 `ground_truth` 字段（完整答案文本）
+- `tests/test_rag_evaluation.py` — 重写为 Ragas 评测脚本
+  - 自动初始化 RAG 引擎（不再依赖 FastAPI lifespan）
+  - 使用旧版 `ragas.metrics._context_precision.ContextPrecision`（兼容 `evaluate()`）
+  - 同时保留简化 MRR/Hit@3 作为补充参考
+- `pyproject.toml` / `uv.lock` — 新增 `langchain-google-vertexai` 依赖（解决 Ragas 0.4.3 导入兼容性）
+
+**Bug 修复 (55f2415)：**
+- `ContextRecall` 返回 `nan` — 根因：`llm_factory(model_args={"max_tokens": 4096})` 与 `InstructorAdapter.create_llm()` 内部硬编码的 `model_args=InstructorModelArgs()` 冲突，自定义配置未生效
+- 修复：`_create_judge_llm()` 直接用 `instructor.from_openai(client)` + `InstructorLLM(model_args=InstructorModelArgs(max_tokens=4096))` 绕过 `llm_factory`
+- 评测从短 `reference` 切换为完整 `ground_truth`
+
+**评测结果（12 样本 / 34 chunks）：**
+
+| 指标 | Chroma-Only | Upgraded | 改善 |
+|---|---|---|---|
+| context_precision | 0.5000 | 1.0000 | +0.5000 |
+| context_recall | 0.5000 | 0.5000 | — |
+| MRR (简化) | 0.569 | 0.708 | +0.139 |
+| Hit@3 (简化) | 8/12 | 11/12 | +3 |
+
+- 设计文档: `docs/superpowers/specs/2026-06-24-ragas-eval-fix-design.md`
+
+**待处理文件：**
+```
+modified:   CLAUDE.md
+modified:   backend/mock/*.json (6 个)
+modified:   backend/pyproject.toml
+modified:   backend/uv.lock
+modified:   backend/tests/eval_data.json
+modified:   backend/tests/test_reranker.py
+modified:   backend/uv.lock
+untracked:  AGENT.MD
 ```
