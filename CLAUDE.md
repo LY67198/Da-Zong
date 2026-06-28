@@ -159,7 +159,7 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 
 - 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
 - 当前分支: `dev`
-- 最新提交: `27f7d9f` — feat: add re-review button for failed review contracts（2026-06-24）
+- 最新提交: `2ec4ec2` — feat: add 2 sample contracts (Word/PDF) and 6 category knowledge documents（2026-06-28）
 - dev 已合并到 main，main 含全部功能
 
 ### 他人拉取后启动步骤
