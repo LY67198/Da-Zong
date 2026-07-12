@@ -1,7 +1,7 @@
 """RAG engine — LangChain + DashScope (Qwen) + Chroma 向量检索管线。
 
 检索管道：BM25 稀疏检索 + Chroma 稠密检索 → RRF 融合 → DashScope 重排序。
-对外 retrieve() 签名不变，review_service 零改动。
+
 """
 
 from typing import Optional

@@ -157,16 +157,18 @@ pnpm dev --host 127.0.0.1 --port 5173 # 启动
 
 ## 仓库信息
 
-- 远程仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
-- 当前分支: `dev`
-- 最新提交: `2ec4ec2` — feat: add 2 sample contracts (Word/PDF) and 6 category knowledge documents（2026-06-28）
+- GitHub 仓库: `https://github.com/LY67198/Da-Zong.git`
+- 原 Gitee 仓库: `https://gitee.com/lingering-yesterday/da-zong-project.git`
+- 本地开发分支: `dev`
+- GitHub 发布分支: `main`
+- 最新提交: 以 `git log -1 --oneline` 为准
 - dev 已合并到 main，main 含全部功能
 
 ### 他人拉取后启动步骤
 
 ```bash
-git clone https://gitee.com/lingering-yesterday/da-zong-project.git
-cd da-zong-project && git checkout dev
+git clone https://github.com/LY67198/Da-Zong.git
+cd Da-Zong
 cd backend
 cp .env.example .env                        # 编辑 .env 填写千问和 DeepSeek API Key
 uv sync --dev

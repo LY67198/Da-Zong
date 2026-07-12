@@ -12,20 +12,8 @@
     "updated_at": "2026-06-28T02:50:07.079936"
   },
   {
-    "contract_id": "contracts-05F2A6CF",
-    "status": "已完成",
-    "total_clauses": 50,
-    "completed_clauses": 50,
-    "high_risk_count": 14,
-    "medium_risk_count": 29,
-    "low_risk_count": 3,
-    "id": "review_tasks-DEDBD766",
-    "created_at": "2026-06-28T02:51:29.443569",
-    "updated_at": "2026-06-28T02:52:43.995514"
-  },
-  {
     "contract_id": "contracts-EFD5EA97",
-    "status": "审查中",
+    "status": "已完成",
     "total_clauses": 42,
     "completed_clauses": 42,
     "high_risk_count": 19,
@@ -33,6 +21,42 @@
     "low_risk_count": 2,
     "id": "review_tasks-93162475",
     "created_at": "2026-06-28T02:52:59.025613",
-    "updated_at": "2026-06-28T02:54:00.183999"
+    "updated_at": "2026-06-28T02:54:00.194142"
+  },
+  {
+    "contract_id": "contracts-14858825",
+    "status": "已完成",
+    "total_clauses": 76,
+    "completed_clauses": 76,
+    "high_risk_count": 33,
+    "medium_risk_count": 39,
+    "low_risk_count": 2,
+    "id": "review_tasks-4FDE39AB",
+    "created_at": "2026-06-28T03:01:07.554043",
+    "updated_at": "2026-06-28T03:03:10.521965"
+  },
+  {
+    "contract_id": "contracts-D543BC9F",
+    "status": "已完成",
+    "total_clauses": 50,
+    "completed_clauses": 50,
+    "high_risk_count": 14,
+    "medium_risk_count": 29,
+    "low_risk_count": 4,
+    "id": "review_tasks-E3CDA752",
+    "created_at": "2026-06-28T12:41:04.400321",
+    "updated_at": "2026-06-28T12:42:38.657740"
+  },
+  {
+    "contract_id": "contracts-F85E67FA",
+    "status": "已完成",
+    "total_clauses": 28,
+    "completed_clauses": 28,
+    "high_risk_count": 12,
+    "medium_risk_count": 15,
+    "low_risk_count": 1,
+    "id": "review_tasks-52EE75BC",
+    "created_at": "2026-06-29T08:34:54.766289",
+    "updated_at": "2026-06-29T08:35:52.668423"
   }
 ]

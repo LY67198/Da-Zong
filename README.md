@@ -128,7 +128,7 @@ da-zong-project/
 - 知识文档创建与文件上传
 - RAG 索引（文本切分 → 向量化 → 写入 Chroma + BM25）
 - 支持 .txt / .docx / .pdf 格式
-- 一键扩充脚本：`python knowledge_imports/expand_kb.py`（索引全部 10 份专业文档，KB 扩展至 68 chunks）
+- 一键扩充脚本：`python knowledge_imports/expand_kb_v2.py`（索引专业文档，支持 `--save-txt` 导出文本源文件）
 
 ## API 端点
 
@@ -165,16 +165,15 @@ API 文档（Swagger UI）：后端启动后访问 `http://127.0.0.1:8000/docs`
 
 ### 环境要求
 
-- Python 3.12+
+- Python 3.13+
 - Node.js 18+
 - npm 或 pnpm
 
 ### 1. 克隆仓库
 
 ```bash
-git clone https://gitee.com/lingering-yesterday/da-zong-project.git
-cd da-zong-project
-git checkout dev
+git clone https://github.com/LY67198/Da-Zong.git
+cd Da-Zong
 ```
 
 ### 2. 启动后端
@@ -227,7 +226,7 @@ pytest tests/test_rag_evaluation.py -v -s  # RAG 检索质量对比评测
 
 ```bash
 cd backend
-python knowledge_imports/expand_kb.py    # 索引全部 10 份专业文档到 Chroma + BM25
+python knowledge_imports/expand_kb_v2.py    # 索引全部 10 份专业文档到 Chroma + BM25
 ```
 
 ## 环境变量
@@ -259,8 +258,8 @@ SSE_HEARTBEAT_SECONDS=15
 启动时自动填充种子数据：
 
 - **4 个用户**: 李法务 (USER-001)、张采购 (USER-002)、王财务 (USER-003)、陈管理 (USER-004)
-- **1 份合同**: 山西焦煤集团煤炭采购合同（待解析状态）
-- **13 份知识文档** (68 chunks): 采购审查指引、民法典合同编、煤炭纠纷案例汇编 + 钢材质量标准、支付结算指南、定价机制实务、担保制度指引、违约责任实务、交付风险管控 + 国资委十不准、国内贸易交易指引、仓单管理风控、合同全生命周期管理
+- **9 份合同**: 覆盖煤炭、钢材、化工品、有色金属、铁矿石、天然橡胶、铜精矿、大豆等品类，包含 `.txt` / `.docx` / `.pdf` 示例文件
+- **19 份知识文档** (118 chunks): 覆盖通用法规、合规监管、民法典合同编、价格结算、质量标准、担保违约、交付验收、仓单管理，以及钢材、化工品、有色金属、铁矿石、天然橡胶、铜精矿、大豆等品类专章
 - **Ragas 评测**: 12 条查询对比 Chroma-Only vs BM25+RRF+Rerank，运行 `pytest tests/test_rag_evaluation.py -v -s`，结果自动写入 `tests/ragas_results_latest.md`
 
 ## 前端页面
@@ -286,7 +285,7 @@ SSE_HEARTBEAT_SECONDS=15
 
 ## 开发进度
 
-三期开发全部完成（2026-06-22）：
+三期开发全部完成（2026-07-12）：
 
 | 周次 | 日期 | 主题 |
 |---|---|---|
